@@ -98,7 +98,7 @@ export default function CulinaryTeaser() {
                   <CardTitle
                     className={cn(
                       'font-headline text-3xl',
-                      teaser.isFeatured && 'text-accent'
+                      teaser.isFeatured && 'text-[#b89b5e]'
                     )}
                   >
                     {teaser.title}
