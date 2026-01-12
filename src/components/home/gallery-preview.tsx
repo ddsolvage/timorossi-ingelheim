@@ -17,7 +17,7 @@ export default function GalleryPreview() {
         <div className="text-center">
           <h2 className="font-headline text-3xl font-bold md:text-4xl">Galerie</h2>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Einblicke in unser Ambiente und unsere kulinarischen Werke.
+            Einige Impressionen aus unserem Bistro – weil das Auge immer mitisst.
           </p>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -43,7 +43,7 @@ export default function GalleryPreview() {
         </div>
         <div className="mt-12 text-center">
           <Button asChild size="lg">
-            <Link href="/galerie">Zur Galerie</Link>
+            <Link href="/galerie">Mehr Eindrücke</Link>
           </Button>
         </div>
       </div>

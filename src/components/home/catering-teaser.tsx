@@ -25,10 +25,10 @@ export default function CateringTeaser() {
             Catering & Events
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Planen Sie eine private Feier oder ein Firmenevent? Wir bringen den Geschmack von Timorossi zu Ihnen. Lassen Sie uns Ihre Veranstaltung zu einem unvergesslichen kulinarischen Erlebnis machen.
+            Von der Familienfeier bis zum Firmenevent – wir bringen die Kunst des Genießens zu Ihnen. Lassen Sie uns Ihre Veranstaltung mit hochwertigen, lukullischen Gerichten zu einem unvergesslichen Erlebnis machen.
           </p>
           <Button asChild className="mt-8" size="lg">
-            <Link href="/catering-events">Mehr erfahren</Link>
+            <Link href="/catering-events">Catering anfragen</Link>
           </Button>
         </div>
       </div>

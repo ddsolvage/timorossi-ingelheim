@@ -7,9 +7,9 @@ export default function AbholservicePage() {
   return (
     <div className="container py-12 md:py-20">
       <header className="text-center mb-12">
-        <h1 className="font-headline text-4xl font-bold md:text-5xl">Abholservice</h1>
+        <h1 className="font-headline text-4xl font-bold md:text-5xl">Tapasfreuden für zu Hause</h1>
         <p className="mt-4 max-w-3xl mx-auto text-muted-foreground">
-          Genießen Sie Timorossi-Qualität ganz bequem zu Hause.
+          Genießen Sie unsere raffinierten Tapas und mediterranen Köstlichkeiten ganz bequem, wo immer Sie möchten.
         </p>
       </header>
 
@@ -19,32 +19,38 @@ export default function AbholservicePage() {
             <CardHeader>
               <CardTitle className="font-headline text-2xl flex items-center">
                 <ShoppingBag className="w-6 h-6 mr-3 text-primary" />
-                So funktioniert's
+                So einfach geht's
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4 text-muted-foreground">
-              <p><strong>1. Bestellung:</strong> Rufen Sie uns an, um Ihre Bestellung aufzugeben. Unsere aktuelle Abholkarte finden Sie hier in Kürze.</p>
-              <p><strong>2. Abholzeit:</strong> Wir vereinbaren mit Ihnen eine Abholzeit, damit Ihr Essen frisch und heiß auf Sie wartet.</p>
-              <p><strong>3. Abholung:</strong> Kommen Sie zur vereinbarten Zeit in unserem Bistro vorbei und nehmen Sie Ihre Bestellung entgegen. Zahlung ist vor Ort möglich.</p>
+            <CardContent className="space-y-6 text-muted-foreground text-base">
+              <p><strong>1. Auswählen & Anrufen:</strong> Stöbern Sie in unserer Auswahl und geben Sie Ihre Bestellung telefonisch bei uns auf. Wir beraten Sie gerne bei der Auswahl.</p>
+              <p><strong>2. Abholzeit vereinbaren:</strong> Wir besprechen mit Ihnen, wann Ihre "Tapasfreuden" frisch für Sie zubereitet und abholbereit sind.</p>
+              <p><strong>3. Abholen & Genießen:</strong> Holen Sie Ihre Bestellung in der <span className="font-semibold text-foreground">Hammergasse 6</span> ab und erleben Sie den Timorossi-Genuss zu Hause.</p>
             </CardContent>
           </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl">Unsere Abhol-Highlights</CardTitle>
-            </CardHeader>
-            <CardContent className="grid sm:grid-cols-2 gap-4">
-              {["Tapas-Platte 'Mixta'", "Paella für Zwei", "Frische Salate", "Saisonale Spezialitäten"].map(item => (
-                <div key={item} className="p-4 bg-secondary rounded-lg">
-                  <h3 className="font-semibold">{item}</h3>
-                  <p className="text-sm text-muted-foreground">Fragen Sie nach unseren aktuellen Angeboten.</p>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+           <div className="text-center lg:text-left">
+             <Button size="lg" asChild>
+                <a href={`tel:${CONTACT_INFO.phone1}`}>Jetzt Tapasfreuden bestellen</a>
+            </Button>
+           </div>
         </div>
 
         <div className="space-y-8">
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-headline text-2xl flex items-center">
+                <Clock className="w-6 h-6 mr-3 text-primary" />
+                Bestell- & Abholzeiten
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p><strong>Montag - Samstag:</strong></p>
+              <p className="text-muted-foreground">16:30 - 17:30 Uhr</p>
+              <br />
+              <p><strong>Sonntag:</strong> Ruhetag</p>
+            </CardContent>
+          </Card>
+
           <Card>
             <CardHeader>
               <CardTitle className="font-headline text-2xl flex items-center">
@@ -53,23 +59,10 @@ export default function AbholservicePage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p>Rufen Sie uns an, um zu bestellen:</p>
+              <p>Rufen Sie uns zur Bestellzeit an:</p>
               <Button variant="default" className="w-full" asChild>
                 <a href={`tel:${CONTACT_INFO.phone1}`}>{CONTACT_INFO.phone1}</a>
               </Button>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl flex items-center">
-                <Clock className="w-6 h-6 mr-3 text-primary" />
-                Abholzeiten
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p><strong>Di - Sa:</strong> 17:30 - 21:00 Uhr</p>
-              <p><strong>So & Mo:</strong> Ruhetag</p>
             </CardContent>
           </Card>
         </div>

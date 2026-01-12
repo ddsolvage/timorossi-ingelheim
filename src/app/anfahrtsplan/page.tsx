@@ -4,21 +4,30 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin, Car, Train, ParkingCircle } from "lucide-react";
 
 export default function AnfahrtsplanPage() {
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.address)}`;
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONTACT_INFO.name}, ${CONTACT_INFO.address}`)}`;
 
   return (
     <div className="container py-12 md:py-20">
       <header className="text-center mb-12">
-        <h1 className="font-headline text-4xl font-bold md:text-5xl">Anfahrt</h1>
+        <h1 className="font-headline text-4xl font-bold md:text-5xl">So finden Sie uns in Ingelheim!</h1>
         <p className="mt-4 max-w-3xl mx-auto text-muted-foreground">
-          Finden Sie den schnellsten Weg zu uns ins Bistro Timorossi.
+          Der Weg zum Genuss im Herzen von Ingelheim.
         </p>
       </header>
       
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
         <div className="lg:col-span-3">
-          <div className="aspect-video w-full bg-secondary rounded-lg flex items-center justify-center">
-            <p className="text-muted-foreground">[Karten-Platzhalter]</p>
+          <div className="aspect-video w-full bg-secondary rounded-lg flex flex-col items-center justify-center text-center p-8">
+            <MapPin className="h-12 w-12 text-primary mb-4" />
+            <h3 className="font-headline text-xl font-semibold mb-2">Karte anzeigen</h3>
+            <p className="text-muted-foreground mb-4 text-sm max-w-sm">
+              Aus Datenschutzgründen wird die interaktive Karte von Google Maps erst nach Ihrer Zustimmung geladen.
+            </p>
+            <Button asChild>
+                <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer">
+                  Route in Google Maps öffnen
+                </a>
+            </Button>
           </div>
         </div>
 
@@ -32,10 +41,10 @@ export default function AnfahrtsplanPage() {
             </CardHeader>
             <CardContent>
               <p className="font-semibold">{CONTACT_INFO.name}</p>
-              <p>{CONTACT_INFO.address}</p>
+              <p>{CONTACT_INFO.address.replace(' · ', '\n')}</p>
               <Button asChild className="w-full mt-4">
                 <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer">
-                  Route in Google Maps öffnen
+                  Route öffnen
                 </a>
               </Button>
             </CardContent>
@@ -46,21 +55,21 @@ export default function AnfahrtsplanPage() {
               <Car className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
               <div>
                 <h3 className="font-semibold">Mit dem Auto</h3>
-                <p className="text-sm text-muted-foreground">Eingabe für Navigationssysteme: Hammergasse 6, 55218 Ingelheim am Rhein.</p>
+                <p className="text-sm text-muted-foreground">Geben Sie einfach die <span className="font-semibold text-foreground">Hammergasse 6, 55218 Ingelheim am Rhein</span> in Ihr Navigationssystem ein.</p>
               </div>
             </div>
              <div className="flex items-start">
               <ParkingCircle className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
               <div>
                 <h3 className="font-semibold">Parken</h3>
-                <p className="text-sm text-muted-foreground">Parkmöglichkeiten finden Sie in den umliegenden Straßen sowie im nahegelegenen Parkhaus.</p>
+                <p className="text-sm text-muted-foreground">In den umliegenden Straßen und im nahegelegenen Parkhaus finden Sie ausreichend Parkmöglichkeiten.</p>
               </div>
             </div>
             <div className="flex items-start">
               <Train className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
               <div>
                 <h3 className="font-semibold">Öffentliche Verkehrsmittel</h3>
-                <p className="text-sm text-muted-foreground">Der Bahnhof Ingelheim ist nur wenige Gehminuten entfernt.</p>
+                <p className="text-sm text-muted-foreground">Der Bahnhof Ingelheim ist nur wenige Gehminuten von unserem Bistro entfernt.</p>
               </div>
             </div>
           </div>

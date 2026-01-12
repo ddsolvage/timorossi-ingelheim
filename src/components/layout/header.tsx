@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -13,6 +13,15 @@ import { cn } from '@/lib/utils';
 export default function Header() {
   const pathname = usePathname();
   const [isSheetOpen, setSheetOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const NavLinks = ({ className }: { className?: string }) => (
     <nav className={className}>
@@ -36,7 +45,10 @@ export default function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className={cn(
+        "sticky top-0 z-50 w-full transition-all duration-300",
+        isScrolled ? "border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60" : "bg-transparent"
+      )}>
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="font-headline text-2xl font-bold text-primary">
           Timorossi
@@ -44,7 +56,7 @@ export default function Header() {
 
         <NavLinks className="hidden md:flex" />
 
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-2">
           <Button asChild>
             <Link href="/kontakt">Reservieren</Link>
           </Button>
@@ -56,14 +68,14 @@ export default function Header() {
                 <span className="sr-only">Menü öffnen</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
               <div className="flex h-full flex-col">
                  <div className="flex items-center justify-between p-4 -m-4 mb-4 border-b">
                     <Link href="/" className="font-headline text-2xl font-bold text-primary" onClick={() => setSheetOpen(false)}>
                     Timorossi
                     </Link>
                     <SheetTrigger asChild>
-                        <Button variant="ghost" size="icon">
+                        <Button variant="ghost" size="icon" onClick={() => setSheetOpen(false)}>
                             <X className="h-6 w-6" />
                             <span className="sr-only">Menü schließen</span>
                         </Button>

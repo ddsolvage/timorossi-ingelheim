@@ -1,59 +1,74 @@
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
 
 export default function SpeisenPage() {
   const menuSections = [
     {
       id: "tapas",
-      title: "Tapasfreuden",
+      title: "Wöchentlich wechselnde Tapas",
+      description: "Unsere Leidenschaft gilt den kleinen Köstlichkeiten. Jede Woche stellen wir eine neue, raffinierte Auswahl an Tapas für Sie zusammen – mal klassisch, mal modern interpretiert, aber immer mit den besten Zutaten und einer Prise Kreativität zubereitet. Perfekt zum Teilen, Entdecken und Genießen.",
       items: ["Patatas Bravas", "Gambas al Ajillo", "Pimientos de Padrón", "Chorizo al Vino", "Tortilla Española"]
+    },
+     {
+      id: "mediterran",
+      title: "Mediterrane Gerichte",
+      description: "Neben unseren Tapas servieren wir Ihnen ehrliche, mediterrane Hauptgerichte. Freuen Sie sich auf frischen Fisch, zartes Fleisch und saisonale vegetarische Kreationen, die den Geschmack des Südens auf Ihren Teller bringen. Einfach, aber raffiniert.",
+      items: ["Paella Valenciana (auf Vorbestellung)", "Dorade vom Grill", "Lammkarree in Kräuterkruste", "Veganes Gemüsecurry"]
     },
     {
       id: "weine",
-      title: "Erlesene Weine",
-      items: ["Rioja Crianza", "Verdejo aus Rueda", "Rosado aus Navarra", "Lokaler Riesling", "Primitivo aus Apulien"]
+      title: "Ausgesuchte Weine",
+      description: "Ein gutes Essen verlangt nach einem guten Wein. Unsere sorgfältig zusammengestellte Weinkarte bietet Ihnen eine feine Auswahl an deutschen und internationalen Tropfen. Wir beraten Sie gerne persönlich, um den perfekten Begleiter für Ihre Speisen zu finden.",
+      items: ["Rioja Crianza", "Verdejo aus Rueda", "Lokaler Riesling", "Primitivo aus Apulien"]
     },
-    {
-      id: "hauptgaenge",
-      title: "Hauptgänge",
-      items: ["Paella Valenciana (auf Vorbestellung)", "Dorade vom Grill mit Rosmarinkartoffeln", "Lammkarree in Kräuterkruste", "Veganes Gemüsecurry mit Basmatireis"]
-    },
-    {
-      id: "desserts",
-      title: "Süßer Abschluss",
-      items: ["Crema Catalana", "Tarta de Santiago", "Mousse au Chocolat", "Saisonales Fruchtsorbet"]
-    }
   ];
 
   return (
     <div className="container py-12 md:py-20">
       <header className="text-center mb-12">
-        <h1 className="font-headline text-4xl font-bold md:text-5xl">Unsere Speisen</h1>
+        <h1 className="font-headline text-4xl font-bold md:text-5xl">Die Kunst zu genießen</h1>
         <p className="mt-4 max-w-3xl mx-auto text-muted-foreground">
-          Eine Reise durch die mediterrane Küche, zubereitet mit Leidenschaft und frischen Zutaten.
+          Wir beraten Sie gerne bei der Auswahl Ihrer Speisen und des passenden Weins. Entdecken Sie unsere Leidenschaft für mediterrane Küche.
         </p>
       </header>
 
-      <div className="space-y-12">
+      <div className="space-y-16">
         {menuSections.map((section) => (
           <section key={section.id} id={section.id} className="scroll-mt-20">
-            <h2 className="font-headline text-3xl font-semibold mb-6">{section.title}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {section.items.map((item) => (
-                <Card key={item}>
-                  <CardHeader>
-                    <CardTitle className="text-xl font-body font-semibold">{item}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
+            <div className="grid md:grid-cols-3 gap-8 items-start">
+              <div className="md:col-span-1">
+                <h2 className="font-headline text-3xl font-semibold sticky top-24">{section.title}</h2>
+              </div>
+              <div className="md:col-span-2 space-y-6">
+                <p className="text-muted-foreground">{section.description}</p>
+                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {section.items.slice(0,4).map((item) => (
+                    <Card key={item} className="bg-secondary/50">
+                      <CardHeader className="p-4">
+                        <CardTitle className="text-base font-body font-semibold">{item}</CardTitle>
+                      </CardHeader>
+                    </Card>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
         ))}
       </div>
+      
+      <div className="text-center mt-20 pt-12 border-t">
+        <h2 className="font-headline text-2xl font-bold">Bereit für Ihren Genussmoment?</h2>
+        <div className="mt-8 flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4 justify-center">
+            <Button size="lg" asChild>
+                <Link href="/kontakt">Tisch reservieren</Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+                <Link href="/abholservice">Abholservice (Tapasfreuden)</Link>
+            </Button>
+        </div>
+      </div>
+
     </div>
   );
 }

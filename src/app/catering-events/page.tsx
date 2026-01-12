@@ -11,17 +11,17 @@ export default function CateringEventsPage() {
     {
       icon: PartyPopper,
       title: "Firmenevents",
-      description: "Beeindrucken Sie Kunden und Mitarbeiter mit mediterranen Köstlichkeiten."
+      description: "Verwöhnen Sie Ihre Kunden und Mitarbeiter mit lukullischen Highlights."
     },
     {
       icon: Cake,
-      title: "Private Feiern",
-      description: "Ob Geburtstag, Jubiläum oder Familientreffen – wir machen Ihr Fest besonders."
+      title: "Familienfeiern",
+      description: "Ob Geburtstag, Jubiläum oder Taufe – wir schaffen den kulinarischen Rahmen."
     },
     {
       icon: Users,
-      title: "Geschlossene Gesellschaften",
-      description: "Buchen Sie unser Bistro exklusiv für Ihre Veranstaltung."
+      title: "Besondere Anlässe",
+      description: "Wir entwickeln mit Ihnen das perfekte Menü für unvergessliche Momente."
     }
   ];
 
@@ -39,16 +39,16 @@ export default function CateringEventsPage() {
         )}
         <div className="absolute inset-0 bg-black/60" />
         <div className="container relative h-full flex flex-col justify-center items-center text-center text-white">
-          <h1 className="font-headline text-4xl font-bold md:text-5xl">Catering & Events</h1>
-          <p className="mt-4 max-w-2xl">Wir bringen den Geschmack von Timorossi zu Ihrer Veranstaltung.</p>
+          <h1 className="font-headline text-4xl font-bold md:text-5xl">Ihre Veranstaltung – Unser Catering</h1>
+          <p className="mt-4 max-w-2xl">Wir bringen die Kunst des Genießens zu Ihrem Event.</p>
         </div>
       </section>
 
       <section className="container py-12 md:py-20">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="font-headline text-3xl font-semibold">Ihre Feier, unser Service</h2>
+          <h2 className="font-headline text-3xl font-semibold">Maßgeschneiderter Genuss für jeden Anlass</h2>
           <p className="mt-4 text-muted-foreground">
-            Von der Planung bis zur Durchführung stehen wir Ihnen zur Seite, um Ihre Veranstaltung zu einem kulinarischen Erfolg zu machen. Wir bieten maßgeschneiderte Catering-Lösungen, die auf Ihre Wünsche und Bedürfnisse zugeschnitten sind.
+            Von der kleinen, feinen Familienfeier bis zum repräsentativen Firmenevent – wir komponieren für Sie ein hochwertiges, mediterranes Catering, das Ihre Gäste begeistern wird. Mit besonderen Gerichten und einer Prise Raffinesse machen wir Ihre Veranstaltung zu einem lukullischen Erlebnis.
           </p>
         </div>
 
@@ -67,10 +67,10 @@ export default function CateringEventsPage() {
         </div>
 
         <div className="text-center mt-16 p-8 bg-secondary rounded-lg">
-          <h2 className="font-headline text-2xl font-bold">Lassen Sie uns Ihre nächste Veranstaltung planen!</h2>
-          <p className="mt-2 text-muted-foreground">Kontaktieren Sie uns für ein unverbindliches Angebot.</p>
+          <h2 className="font-headline text-2xl font-bold">Lassen Sie uns gemeinsam Ihr Event planen!</h2>
+          <p className="mt-2 text-muted-foreground">Kontaktieren Sie uns für ein persönliches Gespräch und ein unverbindliches Angebot.</p>
           <Button asChild size="lg" className="mt-6">
-            <Link href="/kontakt">Jetzt anfragen</Link>
+            <Link href="/kontakt?anliegen=Catering">Catering anfragen</Link>
           </Button>
         </div>
       </section>

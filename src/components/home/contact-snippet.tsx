@@ -9,28 +9,32 @@ export default function ContactSnippet() {
       <div className="container text-center">
         <h2 className="font-headline text-3xl font-bold md:text-4xl">Besuchen Sie uns</h2>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-          Wir freuen uns darauf, Sie im Bistro Timorossi begrüßen zu dürfen.
+          Wir freuen uns darauf, Sie im Bistro Timorossi begrüßen zu dürfen und mit Ihnen die Kunst des Genießens zu zelebrieren.
         </p>
 
         <div className="mx-auto mt-8 max-w-md space-y-4 text-left">
             <div className="flex items-start">
                 <MapPin className="mr-4 mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                <span>{CONTACT_INFO.address}</span>
+                <span>{CONTACT_INFO.address.replace(' · ', '<br />')}</span>
             </div>
             <div className="flex items-start">
                 <Phone className="mr-4 mt-1 h-5 w-5 flex-shrink-0 text-primary" />
                 <span>
-                    {CONTACT_INFO.phone1} <br /> {CONTACT_INFO.phone2}
+                   <a href={`tel:${CONTACT_INFO.phone1}`} className="hover:text-primary">{CONTACT_INFO.phone1}</a><br />
+                   <a href={`tel:${CONTACT_INFO.phone2}`} className="hover:text-primary">{CONTACT_INFO.phone2}</a>
                 </span>
             </div>
             <div className="flex items-start">
                 <Mail className="mr-4 mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                <span>{CONTACT_INFO.email}</span>
+                 <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-primary">{CONTACT_INFO.email}</a>
             </div>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-8 flex justify-center space-x-4">
             <Button size="lg" asChild>
+                <Link href="/kontakt">Tisch reservieren</Link>
+            </Button>
+             <Button size="lg" variant="outline" asChild>
                 <Link href="/anfahrtsplan">Anfahrt planen</Link>
             </Button>
         </div>

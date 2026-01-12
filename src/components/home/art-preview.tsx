@@ -31,10 +31,10 @@ export default function ArtPreview() {
               Wo Geschmack auf Pinselstriche trifft
             </h2>
             <p className="mt-6 text-muted-foreground">
-              Wir sind mehr als nur ein Restaurant. Bei Timorossi verschmelzen kulinarische Genüsse mit visueller Inspiration. Entdecken Sie wechselnde Ausstellungen lokaler Künstler, die unser Ambiente bereichern und eine einzigartige Atmosphäre schaffen.
+              Wir sind mehr als nur ein Restaurant. Im Timorossi verschmelzen kulinarische Genüsse mit visueller Inspiration. Entdecken Sie wechselnde Ausstellungen faszinierender Kunstfotografie, die unser Ambiente bereichern und eine einzigartige, kultivierte Atmosphäre schaffen.
             </p>
             <Button variant="outline" asChild className="mt-8">
-              <Link href="/kunst">Kunst entdecken</Link>
+              <Link href="/kunst">Die Kunst entdecken</Link>
             </Button>
           </div>
         </div>

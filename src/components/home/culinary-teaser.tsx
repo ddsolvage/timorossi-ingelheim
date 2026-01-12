@@ -21,22 +21,22 @@ export default function CulinaryTeaser() {
 
   const teasers = [
     {
-      title: 'Tapasfreuden',
-      description: 'Eine Auswahl unserer besten Tapas, perfekt zum Teilen.',
+      title: 'Wöchentlich neue Tapas',
+      description: 'Raffinierte Kleinigkeiten, jede Woche neu für Sie kreiert.',
       image: teaserImages.tapas,
       link: '/speisen#tapas',
     },
     {
-      title: 'Erlesene Weine',
-      description: 'Entdecken Sie unsere Weinkarte mit lokalen und internationalen Tropfen.',
+      title: 'Ausgesuchte Weine',
+      description: 'Entdecken Sie deutsche und internationale Weine, passend zu unseren Speisen.',
       image: teaserImages.wine,
       link: '/speisen#weine',
     },
     {
-      title: 'Frische Kreationen',
-      description: 'Saisonale Gerichte, zubereitet mit den besten Zutaten der Region.',
+      title: 'Mediterrane Küche',
+      description: 'Ehrliche Gerichte mit den besten Zutaten des Südens.',
       image: teaserImages.salad,
-      link: '/speisen',
+      link: '/speisen#mediterran',
     },
   ];
 
@@ -44,9 +44,9 @@ export default function CulinaryTeaser() {
     <section className="py-16 md:py-24">
       <div className="container">
         <div className="text-center">
-          <h2 className="font-headline text-3xl font-bold md:text-4xl">Kulinarik</h2>
+          <h2 className="font-headline text-3xl font-bold md:text-4xl">Die Kunst zu genießen</h2>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Lassen Sie sich von unserer mediterranen Küche verführen.
+            Lassen Sie sich von unserer mediterranen Küche verführen. Frisch, ehrlich und immer mit einer besonderen Note.
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">

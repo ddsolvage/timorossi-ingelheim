@@ -1,47 +1,73 @@
+'use client';
+
 import { CONTACT_INFO } from "@/lib/constants";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Phone, Mail, Clock, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import Link from "next/link";
 
 export default function KontaktPage() {
+  const searchParams = useSearchParams();
+  const anliegen = searchParams.get('anliegen') || 'Reservierung';
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONTACT_INFO.name}, ${CONTACT_INFO.address}`)}`;
+
+
   return (
     <div className="container py-12 md:py-20">
       <header className="text-center mb-12">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Kontakt & Reservierung</h1>
         <p className="mt-4 max-w-3xl mx-auto text-muted-foreground">
-          Wir freuen uns auf Ihre Nachricht oder Ihren Anruf. Reservieren Sie jetzt Ihren Tisch für ein unvergessliches Erlebnis.
+          Wir freuen uns auf Ihre Nachricht, Ihren Anruf oder Ihren Besuch. Die Kunst zu genießen beginnt hier.
         </p>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
         <div className="lg:col-span-2">
           <Card>
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Schreiben Sie uns</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Name</Label>
                   <Input id="name" placeholder="Ihr Name" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">E-Mail</Label>
-                  <Input id="email" type="email" placeholder="ihre@email.de" />
+                  <Label htmlFor="contact">E-Mail oder Telefon</Label>
+                  <Input id="contact" placeholder="E-Mail oder Telefonnummer" />
                 </div>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="subject">Betreff</Label>
-                <Input id="subject" placeholder="Reservierung, Frage, etc." />
+               <div className="space-y-2">
+                <Label htmlFor="subject">Anliegen</Label>
+                 <Select defaultValue={anliegen}>
+                  <SelectTrigger id="subject">
+                    <SelectValue placeholder="Bitte wählen..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Reservierung">Reservierung</SelectItem>
+                    <SelectItem value="Catering">Catering</SelectItem>
+                    <SelectItem value="Kunst">Anfrage zu Kunstwerken</SelectItem>
+                    <SelectItem value="Sonstiges">Sonstiges</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="message">Nachricht</Label>
-                <Textarea id="message" placeholder="Ihre Nachricht an uns..." rows={5} />
+                <Label htmlFor="message">Ihre Nachricht</Label>
+                <Textarea id="message" placeholder="Wie können wir Ihnen helfen?" rows={5} />
               </div>
-              <Button type="submit" className="w-full sm:w-auto">Nachricht senden</Button>
+              <Button type="submit" size="lg" className="w-full sm:w-auto">Nachricht senden</Button>
             </CardContent>
           </Card>
         </div>
@@ -49,33 +75,41 @@ export default function KontaktPage() {
         <div className="space-y-8">
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">Kontaktinformationen</CardTitle>
+              <CardTitle className="font-headline text-2xl">Direkter Draht</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-start">
-                <MapPin className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
-                <span>{CONTACT_INFO.address}</span>
+                <MapPin className="h-5 w-5 mr-4 mt-1 text-primary flex-shrink-0" />
+                <div>
+                    <p className="font-semibold">{CONTACT_INFO.name}</p>
+                    <p>{CONTACT_INFO.address.replace(' · ', '\n')}</p>
+                </div>
               </div>
               <div className="flex items-start">
-                <Phone className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
-                <span>{CONTACT_INFO.phone1}<br/>{CONTACT_INFO.phone2}</span>
+                <Phone className="h-5 w-5 mr-4 mt-1 text-primary flex-shrink-0" />
+                <div>
+                  <a href={`tel:${CONTACT_INFO.phone1}`} className="hover:text-primary">{CONTACT_INFO.phone1}</a><br/>
+                  <a href={`tel:${CONTACT_INFO.phone2}`} className="hover:text-primary">{CONTACT_INFO.phone2}</a>
+                </div>
               </div>
               <div className="flex items-start">
-                <Mail className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
-                <span>{CONTACT_INFO.email}</span>
+                <Mail className="h-5 w-5 mr-4 mt-1 text-primary flex-shrink-0" />
+                <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-primary break-all">{CONTACT_INFO.email}</a>
               </div>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl">Öffnungszeiten</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              <p><strong>Dienstag - Samstag:</strong> 17:30 - 23:00 Uhr</p>
-              <p><strong>Sonntag & Montag:</strong> Ruhetag</p>
-            </CardContent>
-          </Card>
+          <div className="grid grid-cols-1 gap-2">
+             <Button asChild variant="outline">
+                <a href={`tel:${CONTACT_INFO.phone1}`}>Jetzt anrufen</a>
+            </Button>
+             <Button asChild variant="outline">
+                <a href={`mailto:${CONTACT_INFO.email}`}>E-Mail senden</a>
+            </Button>
+             <Button asChild variant="outline">
+                <Link href="/anfahrtsplan">Route öffnen</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </div>

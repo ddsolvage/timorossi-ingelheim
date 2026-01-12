@@ -9,7 +9,7 @@ export default function ImpressumPage() {
         <h2 className="font-headline">Angaben gemäß § 5 TMG</h2>
         <p>Timo Lemnitzer</p>
         <p>{CONTACT_INFO.name}</p>
-        <p>{CONTACT_INFO.address.replace(' · ', '\n')}</p>
+        <p>{CONTACT_INFO.address.replace(' · ', '<br />')}</p>
         
         <h2 className="font-headline">Kontakt</h2>
         <p>Telefon: {CONTACT_INFO.phone1}</p>
@@ -17,11 +17,11 @@ export default function ImpressumPage() {
         <p>E-Mail: {CONTACT_INFO.email}</p>
         
         <h2 className="font-headline">Umsatzsteuer-ID</h2>
-        <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />DE [Bitte hier einfügen]</p>
+        <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />[Hier wird die USt-IdNr. eingetragen, sobald vorhanden]</p>
         
         <h2 className="font-headline">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
         <p>Timo Lemnitzer</p>
-        <p>{CONTACT_INFO.address.replace(' · ', '\n')}</p>
+        <p>{CONTACT_INFO.address.replace(' · ', '<br />')}</p>
         
         <h2 className="font-headline">EU-Streitschlichtung</h2>
         <p>
@@ -52,6 +52,9 @@ export default function ImpressumPage() {
           }
           .prose a:hover {
             text-decoration: underline;
+          }
+          .prose p {
+            line-height: 1.6;
           }
         `}</style>
       </div>

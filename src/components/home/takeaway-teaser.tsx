@@ -11,10 +11,10 @@ export default function TakeawayTeaser() {
       <div className="container grid grid-cols-1 items-center gap-8 md:grid-cols-2">
         <div>
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
-            Tapasfreuden Abholservice
+            Tapasfreuden für zu Hause
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Genießen Sie unsere Spezialitäten auch zu Hause. Einfach bestellen, abholen und schmecken lassen. Perfekt für einen gemütlichen Abend oder die Mittagspause.
+            Holen Sie sich den Geschmack des Timorossi nach Hause. Unsere wöchentlich wechselnden Tapas und mediterranen Spezialitäten gibt es auch zum Mitnehmen. Einfach anrufen, bestellen und abholen.
           </p>
           <Button asChild className="mt-8" size="lg">
             <Link href="/abholservice">Zum Abholservice</Link>
