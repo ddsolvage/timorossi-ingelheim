@@ -45,7 +45,7 @@ export default function CulinaryTeaser() {
   ];
 
   return (
-    <section className="py-16 md:py-32">
+    <section className="py-16 md:py-24">
       <div className="container">
         <div className="text-center">
           <h2 className="font-headline text-3xl font-bold md:text-4xl">Die Kunst zu genießen</h2>
@@ -98,7 +98,7 @@ export default function CulinaryTeaser() {
                   <CardTitle
                     className={cn(
                       'font-headline text-3xl',
-                      teaser.isFeatured && 'text-primary'
+                      teaser.isFeatured && 'text-accent'
                     )}
                   >
                     {teaser.title}
