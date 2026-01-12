@@ -34,11 +34,11 @@ export default function ContactSnippet() {
             </div>
         </div>
 
-        <div className="mt-8 flex justify-center space-x-4">
-            <Button size="lg" onClick={openModal}>
+        <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+            <Button size="lg" onClick={openModal} className="w-full sm:w-auto">
                 Tisch sichern
             </Button>
-             <Button size="lg" variant="outline" asChild>
+             <Button size="lg" variant="outline" asChild className="w-full sm:w-auto">
                 <Link href="/anfahrtsplan">Anfahrt planen</Link>
             </Button>
         </div>
