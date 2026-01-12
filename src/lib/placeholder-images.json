@@ -1,3 +1,70 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A welcoming view of the bistro's interior",
+      "imageUrl": "https://images.unsplash.com/photo-1608020333220-83143920df3c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiaXN0cm8lMjBpbnRlcmlvcnxlbnwwfHx8fDE3NjgyMzA1OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bistro interior"
+    },
+    {
+      "id": "culinary-1",
+      "description": "A delicious plate of tapas",
+      "imageUrl": "https://images.unsplash.com/photo-1614126805335-80140f0107d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0YXBhcyUyMGZvb2R8ZW58MHx8fHwxNzY4MjMwNTk0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tapas food"
+    },
+    {
+      "id": "culinary-2",
+      "description": "A glass of red wine",
+      "imageUrl": "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWQlMjB3aW5lfGVufDB8fHx8MTc2ODE1MTY2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red wine"
+    },
+    {
+      "id": "culinary-3",
+      "description": "A fresh Mediterranean salad",
+      "imageUrl": "https://images.unsplash.com/photo-1563046937-1f82e1a115cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtZWRpdGVycmFuZWFuJTIwc2FsYWR8ZW58MHx8fHwxNzY4MjMwNTk0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mediterranean salad"
+    },
+    {
+      "id": "takeaway",
+      "description": "Takeaway boxes ready for pickup",
+      "imageUrl": "https://images.unsplash.com/photo-1623123096729-26b481292919?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmb29kJTIwdGFrZWF3YXl8ZW58MHx8fHwxNzY4MjMwNTk0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food takeaway"
+    },
+    {
+      "id": "catering",
+      "description": "A beautifully arranged catering buffet",
+      "imageUrl": "https://images.unsplash.com/photo-1604169693131-371f68bc8c00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXRlcmluZyUyMGJ1ZmZldHxlbnwwfHx8fDE3NjgyMzA1OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "catering buffet"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Guests enjoying their time at the bistro",
+      "imageUrl": "https://images.unsplash.com/photo-1592861956120-e524fc739696?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZW9wbGUlMjByZXN0YXVyYW50fGVufDB8fHx8MTc2ODIzMDU5NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "people restaurant"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Close up of a gourmet dish",
+      "imageUrl": "https://images.unsplash.com/photo-1676300185004-c31cf62d3bc8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnb3VybWV0JTIwZGlzaHxlbnwwfHx8fDE3NjgyMjMwMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gourmet dish"
+    },
+    {
+      "id": "gallery-3",
+      "description": "The exterior of the bistro at dusk",
+      "imageUrl": "https://images.unsplash.com/photo-1523368749929-6b2bf370dbf8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZXN0YXVyYW50JTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzY4MTM4NjI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant exterior"
+    },
+    {
+      "id": "gallery-4",
+      "description": "A lively event at Timorossi",
+      "imageUrl": "https://images.unsplash.com/photo-1764592019571-ea7da62b5b6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZXN0YXVyYW50JTIwZXZlbnR8ZW58MHx8fHwxNzY4MjMwNTk0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant event"
+    },
+    {
+      "id": "art",
+      "description": "A piece of art hanging on the bistro wall",
+      "imageUrl": "https://images.unsplash.com/photo-1648295036112-241ac8751be9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcnQlMjB3YWxsfGVufDB8fHx8MTc2ODIzMDU5NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "art wall"
+    }
+  ]
 }

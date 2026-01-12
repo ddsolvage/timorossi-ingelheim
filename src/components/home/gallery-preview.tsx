@@ -1,0 +1,52 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Button } from '@/components/ui/button';
+
+export default function GalleryPreview() {
+  const galleryImages = [
+    PlaceHolderImages.find((img) => img.id === 'gallery-1'),
+    PlaceHolderImages.find((img) => img.id === 'gallery-2'),
+    PlaceHolderImages.find((img) => img.id === 'gallery-3'),
+    PlaceHolderImages.find((img) => img.id === 'gallery-4'),
+  ].filter(Boolean);
+
+  return (
+    <section className="bg-secondary py-16 md:py-24">
+      <div className="container">
+        <div className="text-center">
+          <h2 className="font-headline text-3xl font-bold md:text-4xl">Galerie</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
+            Einblicke in unser Ambiente und unsere kulinarischen Werke.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {galleryImages.map((image, index) =>
+            image ? (
+              <div
+                key={image.id}
+                className={`relative aspect-[3/4] w-full overflow-hidden rounded-lg shadow-lg ${
+                  index === 1 || index === 2 ? 'md:aspect-video' : 'md:aspect-[3/4]'
+                }`}
+              >
+                <Image
+                  src={image.imageUrl}
+                  alt={image.description}
+                  fill
+                  className="object-cover transition-transform duration-300 hover:scale-105"
+                  data-ai-hint={image.imageHint}
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                />
+              </div>
+            ) : null
+          )}
+        </div>
+        <div className="mt-12 text-center">
+          <Button asChild size="lg">
+            <Link href="/galerie">Zur Galerie</Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
