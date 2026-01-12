@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -21,7 +22,7 @@ export default function ArtPreview() {
             </div>
             <div className="text-muted-foreground md:pt-4">
                 <p>
-                    Wir sind mehr als nur ein Restaurant. Im Timorossi verschmelzen kulinarische Genüsse mit visueller Inspiration. Entdecken Sie wechselnde Ausstellungen faszinierender Kunstfotografie, die unser Ambiente bereichern und eine einzigartige, kultivierte Atmosphäre schaffen.
+                    Wir sind mehr als nur ein Restaurant. Im Timorossi verschmelzen kulinarische Genüsse mit visueller Inspiration.
                 </p>
             </div>
         </div>
