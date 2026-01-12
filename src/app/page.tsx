@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <HeroSection />
 
-      <section className="bg-secondary/30">
+      <section className="bg-foreground">
         <div className="container text-center py-6">
           <p className="text-sm md:text-base font-semibold tracking-wider text-[#b89b5e]">
             Mediterrane Küche · Raffinierte, wöchentlich wechselnde Tapas · Ausgesuchte Weine
