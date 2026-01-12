@@ -18,7 +18,7 @@ export default function TakeawayTeaser() {
           <p className="mt-4 text-muted-foreground">
             Holen Sie sich den Geschmack des Timorossi nach Hause. Unsere wöchentlich wechselnden Tapas und mediterranen Spezialitäten gibt es auch zum Mitnehmen. Einfach anrufen, bestellen und abholen.
           </p>
-          <div className="mt-6 flex items-center rounded-lg border border-primary/20 bg-primary/5 p-3 text-sm">
+          <div className="mt-6 flex items-center text-sm">
             <Clock className="h-5 w-5 mr-3 text-primary" />
             <span className="font-medium text-primary">Abholung: 16:30 – 17:30 Uhr</span>
           </div>
