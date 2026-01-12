@@ -71,11 +71,25 @@
       "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/8+uLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAJUlEQVR4nGPY2Nj4n4GBgeH///8YmJiYmJmZGFgY+P/3799/BgUFAO0qDbAZP/k8AAAAAElFTkSuQmCC"
     },
     {
-      "id": "art",
-      "description": "A piece of art hanging on the bistro wall",
-      "imageUrl": "https://images.unsplash.com/photo-1648295036112-241ac8751be9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcnQlMjB3YWxsfGVufDB8fHx8MTc2ODIzMDU5NHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "art wall",
-      "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAAECAYAAACk7+45AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAJElEQVR4nGPYv3//P2YAAjAx/v//HwMDw/fv36dMmDP8//8fAAPzA0s09N5ZAAAAAElFTkSuQmCC"
+      "id": "art-1",
+      "description": "Black and white photo of a misty field",
+      "imageUrl": "https://images.unsplash.com/photo-1722084324091-e822b5dd63eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtaXN0eSUyMGZpZWxkfGVufDB8fHx8MTc2ODI2MDI2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "misty field",
+      "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAAECAYAAACk7+45AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIklEQVR4nGPYv3//P2YAAjAx/v//HwMDw/fv36dMmDP8//8fAAPzA0s09N5ZAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "art-2",
+      "description": "Black and white photo of clouds reflecting in water",
+      "imageUrl": "https://images.unsplash.com/photo-1690547259721-b121f49a62e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjbG91ZCUyMHJlZmxlY3Rpb258ZW58MHx8fHwxNzY4MjYwMjcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cloud reflection",
+      "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/8+uLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAJklEQVR4nGPQ1NT8/P//ZGBgYGBgYGBhYWB4//+/kZGR/f///wMAAJYNDWlG/uIAAAAASUVORK5CYII="
+    },
+    {
+      "id": "art-3",
+      "description": "Black and white portrait of a lioness",
+      "imageUrl": "https://images.unsplash.com/photo-1760544140336-bb4898aafb37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsaW9uZXNzJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzY4MjYwMjY5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lioness portrait",
+      "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/8+uLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAJUlEQVR4nGPY2Nj4n4GBgeH///8YmJiYmJmZGFgY+P/3799/BgUFAO0qDbAZP/k8AAAAAElFTkSuQmCC"
     }
   ]
 }
