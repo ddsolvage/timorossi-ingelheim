@@ -2,8 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
-import { Paintbrush, ArrowRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ArrowRight } from 'lucide-react';
 
 export default function ArtPreview() {
   const artImage1 = PlaceHolderImages.find((img) => img.id === 'art-1');
@@ -27,9 +26,9 @@ export default function ArtPreview() {
             </div>
         </div>
 
-        <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[600px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 md:grid-rows-2 gap-4 md:h-[600px]">
             {artImage1 && (
-                <div className="col-span-1 row-span-2 relative overflow-hidden rounded-lg">
+                <div className="md:col-span-1 md:row-span-2 relative overflow-hidden rounded-lg aspect-[4/5] md:aspect-auto">
                     <Image
                         src={artImage1.imageUrl}
                         alt={artImage1.description}
@@ -41,9 +40,9 @@ export default function ArtPreview() {
                     />
                 </div>
             )}
-             <div className="col-span-1 row-span-1 grid grid-cols-2 gap-4">
+             <div className="md:col-span-1 md:row-span-1 grid grid-cols-2 gap-4">
                 {artImage2 && (
-                    <div className="relative overflow-hidden rounded-lg">
+                    <div className="relative overflow-hidden rounded-lg aspect-square">
                         <Image
                             src={artImage2.imageUrl}
                             alt={artImage2.description}
@@ -56,7 +55,7 @@ export default function ArtPreview() {
                     </div>
                 )}
                 {artImage3 && (
-                    <div className="relative overflow-hidden rounded-lg">
+                    <div className="relative overflow-hidden rounded-lg aspect-square">
                         <Image
                             src={artImage3.imageUrl}
                             alt={artImage3.description}
@@ -69,7 +68,7 @@ export default function ArtPreview() {
                     </div>
                 )}
             </div>
-            <div className="col-span-1 row-span-1 bg-foreground text-background rounded-lg flex flex-col justify-center items-center text-center p-8">
+            <div className="md:col-span-1 md:row-span-1 bg-foreground text-background rounded-lg flex flex-col justify-center items-center text-center p-8 min-h-[250px]">
                  <h3 className="font-headline text-2xl text-[#b89b5e]">Aktuelle Ausstellung</h3>
                  <Button variant="link" asChild className="mt-4 font-semibold tracking-widest text-background">
                     <Link href="/kunst">
