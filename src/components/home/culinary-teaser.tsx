@@ -12,22 +12,7 @@ import { ArrowRight, ChefHat, UtensilsCrossed, Wine } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const CateringIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="h-6 w-6"
-  >
-    <path d="M3 15C3 9.477 7.477 5 13 5a10 10 0 0 1 10 10H3z" />
-    <path d="M8 15v7" />
-    <path d="M18 15v7" />
-  </svg>
+  <ChefHat className="h-6 w-6" />
 );
 
 
