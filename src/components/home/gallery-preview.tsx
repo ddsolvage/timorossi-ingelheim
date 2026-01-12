@@ -15,10 +15,12 @@ export default function GalleryPreview() {
   return (
     <section className="bg-secondary py-16 md:py-24">
       <div className="container">
-        <div className="text-center">
-          <h2 className="font-headline text-3xl font-bold md:text-4xl">Galerie</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Einige Impressionen aus unserem Bistro – weil das Auge immer mitisst.
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="font-headline text-3xl font-bold md:text-4xl">
+            Ingelheims kleines Wohnzimmer
+          </h2>
+          <p className="mt-6 text-muted-foreground text-lg">
+            Bei uns im Timorossi geht es um mehr als nur gutes Essen. Es geht um die Freude am Zusammensein, um herzliche Gastfreundschaft und um die kleinen Momente, die das Leben besonders machen. Fühlen Sie sich wie zu Hause – nur mit besserem Wein.
           </p>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">

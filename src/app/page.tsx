@@ -18,17 +18,6 @@ export default function Home() {
           </p>
         </div>
       </section>
-
-      <section className="py-16 md:py-24 text-center">
-        <div className="container max-w-3xl mx-auto">
-           <h2 className="font-headline text-3xl font-bold md:text-4xl">
-              Ingelheims kleines Wohnzimmer
-            </h2>
-            <p className="mt-6 text-muted-foreground text-lg">
-              Bei uns im Timorossi geht es um mehr als nur gutes Essen. Es geht um die Freude am Zusammensein, um herzliche Gastfreundschaft und um die kleinen Momente, die das Leben besonders machen. Fühlen Sie sich wie zu Hause – nur mit besserem Wein.
-            </p>
-        </div>
-      </section>
       
       <CulinaryTeaser />
       <TakeawayTeaser />
