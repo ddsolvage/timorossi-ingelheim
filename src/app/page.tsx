@@ -12,10 +12,10 @@ export default function Home() {
     <>
       <HeroSection />
 
-      <section className="bg-secondary/50">
+      <section className="bg-secondary/30">
         <div className="container text-center py-6">
           <p className="text-sm md:text-base font-semibold tracking-wider text-muted-foreground">
-            Mediterrane Küche · Wöchentlich wechselnde Tapas · Ausgesuchte Weine
+            Mediterrane Küche · Raffinierte, wöchentlich wechselnde Tapas · Ausgesuchte Weine
           </p>
         </div>
       </section>

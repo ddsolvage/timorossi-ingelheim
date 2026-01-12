@@ -19,7 +19,7 @@ export default function ContactSnippet() {
         <div className="mx-auto mt-8 max-w-md space-y-4 text-left">
             <div className="flex items-start">
                 <MapPin className="mr-4 mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                <span>{CONTACT_INFO.address.replace(' · ', '<br />')}</span>
+                <span dangerouslySetInnerHTML={{ __html: CONTACT_INFO.address.replace(' · ', '<br />') }}></span>
             </div>
             <div className="flex items-start">
                 <Phone className="mr-4 mt-1 h-5 w-5 flex-shrink-0 text-primary" />
@@ -36,7 +36,7 @@ export default function ContactSnippet() {
 
         <div className="mt-8 flex justify-center space-x-4">
             <Button size="lg" onClick={openModal}>
-                Tisch reservieren
+                Tisch sichern
             </Button>
              <Button size="lg" variant="outline" asChild>
                 <Link href="/anfahrtsplan">Anfahrt planen</Link>

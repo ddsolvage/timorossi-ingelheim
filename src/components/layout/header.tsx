@@ -27,7 +27,7 @@ export default function Header() {
 
   const NavLinks = ({ className }: { className?: string }) => (
     <nav className={className}>
-      <ul className="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-6">
+      <ul className="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-8">
         {NAV_LINKS.map((link) => (
           <li key={link.href}>
             <Link
@@ -49,9 +49,9 @@ export default function Header() {
   return (
     <header className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300",
-        isScrolled ? "border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60" : "bg-transparent"
+        isScrolled ? "border-b border-border/40 bg-background/80 backdrop-blur-sm" : "bg-transparent"
       )}>
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container flex h-20 items-center justify-between">
         <Link href="/" className="font-headline text-2xl font-bold text-primary">
           Timorossi
         </Link>
@@ -59,7 +59,7 @@ export default function Header() {
         <NavLinks className="hidden md:flex" />
 
         <div className="flex items-center space-x-2">
-          <Button onClick={openModal}>Reservieren</Button>
+          <Button onClick={openModal}>Tisch sichern</Button>
 
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild className="md:hidden">

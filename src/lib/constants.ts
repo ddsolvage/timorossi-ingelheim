@@ -1,10 +1,10 @@
 export const NAV_LINKS = [
   { href: '/speisen', label: 'Speisen & Weine' },
-  { href: '/abholservice', label: 'Tapasfreuden' },
+  { href: '/abholservice', label: 'Abholservice' },
   { href: '/catering-events', label: 'Catering & Events' },
   { href: '/galerie', label: 'Galerie' },
   { href: '/kunst', label: 'Kunst' },
-  { href: '/kontakt', label: 'Kontakt & Anfahrt' },
+  { href: '/kontakt', label: 'Kontakt' },
 ];
 
 export const CONTACT_INFO = {

@@ -9,12 +9,12 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-secondary text-secondary-foreground">
-      <div className="container pt-12 pb-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+    <footer className="bg-secondary/60 text-secondary-foreground">
+      <div className="container pt-16 pb-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <h3 className="font-headline text-2xl font-bold text-primary">{CONTACT_INFO.name}</h3>
-            <p className="mt-2 text-muted-foreground">{CONTACT_INFO.address.replace(' · ', '<br />')}</p>
+            <p className="mt-2 text-muted-foreground" dangerouslySetInnerHTML={{ __html: CONTACT_INFO.address.replace(' · ', '<br />') }}></p>
             <p className="mt-4 text-muted-foreground">
               <a href={`tel:${CONTACT_INFO.phone1}`} className="hover:text-primary">{CONTACT_INFO.phone1}</a>
             </p>
@@ -27,7 +27,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-headline font-semibold">Navigation</h4>
+            <h4 className="font-headline font-semibold tracking-wider">Navigation</h4>
             <ul className="mt-4 space-y-2">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
@@ -40,7 +40,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-headline font-semibold">Rechtliches</h4>
+            <h4 className="font-headline font-semibold tracking-wider">Rechtliches</h4>
             <ul className="mt-4 space-y-2">
               {legalLinks.map((link) => (
                 <li key={link.href}>
@@ -52,7 +52,7 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <Separator className="my-8 bg-border" />
+        <Separator className="my-8 bg-border/60" />
         <p className="text-center text-xs text-muted-foreground">
           © {new Date().getFullYear()} {CONTACT_INFO.name}. Alle Rechte vorbehalten.
         </p>

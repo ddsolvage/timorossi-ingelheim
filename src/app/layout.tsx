@@ -7,6 +7,19 @@ import MobileCtaBar from '@/components/layout/mobile-cta-bar';
 import { CONTACT_INFO } from '@/lib/constants';
 import { ReservationProvider } from '@/context/reservation-context';
 import ReservationModal from '@/components/layout/reservation-modal';
+import { Fraunces, Inter } from 'next/font/google';
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-fraunces',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+});
 
 const title = 'Bistro Timorossi - Restaurant in Ingelheim';
 const description = 'Genießen Sie mediterrane Küche, Tapasfreuden und erlesene Weine in unserem gemütlichen Bistro in Ingelheim. Wir bieten auch Abholservice und Catering.';
@@ -72,6 +85,7 @@ export default function RootLayout({
         dayOfWeek: [
           'Monday',
           'Tuesday',
+
           'Wednesday',
           'Thursday',
           'Friday',
@@ -85,16 +99,12 @@ export default function RootLayout({
   };
   
   return (
-    <html lang="de" className="scroll-smooth">
+    <html lang="de" className={`${fraunces.variable} ${inter.variable} scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
         <ReservationProvider>

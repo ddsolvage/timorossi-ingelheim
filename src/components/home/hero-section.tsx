@@ -10,7 +10,7 @@ export default function HeroSection() {
   const { openModal } = useReservation();
 
   return (
-    <section className="relative h-[80vh] min-h-[500px] w-full text-white">
+    <section className="relative h-[90vh] min-h-[600px] w-full text-white">
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -23,9 +23,9 @@ export default function HeroSection() {
           blurDataURL={heroImage.blurDataURL}
         />
       )}
-      <div className="absolute inset-0 bg-black/50" />
-      <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center">
-        <h1 className="font-headline text-4xl font-bold md:text-6xl lg:text-7xl">
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
+      <div className="container relative z-10 flex h-full flex-col items-center justify-end pb-24 text-center">
+        <h1 className="font-headline text-5xl font-bold md:text-7xl lg:text-8xl">
           Die Kunst zu genießen
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-primary-foreground/90 md:text-xl">
@@ -33,10 +33,10 @@ export default function HeroSection() {
         </p>
         <div className="mt-8 flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
           <Button size="lg" onClick={openModal}>
-            Tisch reservieren
+            Tisch sichern
           </Button>
           <Button size="lg" variant="secondary" asChild>
-            <Link href="/abholservice">Außer Haus bestellen</Link>
+            <Link href="/abholservice">Tapasfreuden abholen</Link>
           </Button>
         </div>
       </div>

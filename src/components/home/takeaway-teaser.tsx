@@ -7,8 +7,8 @@ export default function TakeawayTeaser() {
   const takeawayImage = PlaceHolderImages.find((img) => img.id === 'takeaway');
 
   return (
-    <section className="bg-secondary py-16 md:py-24">
-      <div className="container grid grid-cols-1 items-center gap-8 md:grid-cols-2">
+    <section className="bg-secondary/60 py-16 md:py-24">
+      <div className="container grid grid-cols-1 items-center gap-12 md:grid-cols-2">
         <div>
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
             Tapasfreuden für zu Hause
@@ -20,7 +20,7 @@ export default function TakeawayTeaser() {
             <Link href="/abholservice">Zum Abholservice</Link>
           </Button>
         </div>
-        <div className="relative aspect-video h-full min-h-[300px] w-full overflow-hidden rounded-lg shadow-lg">
+        <div className="relative aspect-video h-full min-h-[300px] w-full overflow-hidden rounded-md shadow-lg">
           {takeawayImage && (
             <Image
               src={takeawayImage.imageUrl}
