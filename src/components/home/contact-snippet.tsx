@@ -36,7 +36,7 @@ export default function ContactSnippet() {
 
         <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
             <Button size="lg" onClick={openModal} className="w-full sm:w-auto">
-                Tisch sichern
+                Tisch reservieren
             </Button>
              <Button size="lg" variant="outline" asChild className="w-full sm:w-auto">
                 <Link href="/anfahrtsplan">Anfahrt planen</Link>

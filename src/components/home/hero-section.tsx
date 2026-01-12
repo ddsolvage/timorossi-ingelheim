@@ -33,7 +33,7 @@ export default function HeroSection() {
         </p>
         <div className="mt-8 flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
           <Button size="lg" onClick={openModal}>
-            Tisch sichern
+            Tisch reservieren
           </Button>
           <Button size="lg" variant="secondary" asChild>
             <Link href="/abholservice">Tapasfreuden abholen</Link>

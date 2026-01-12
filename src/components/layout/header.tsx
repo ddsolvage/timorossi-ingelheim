@@ -59,7 +59,7 @@ export default function Header() {
         <NavLinks className="hidden md:flex" />
 
         <div className="flex items-center space-x-2">
-          <Button onClick={openModal}>Tisch sichern</Button>
+          <Button onClick={openModal} className="hidden md:inline-flex">Tisch reservieren</Button>
 
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild className="md:hidden">
