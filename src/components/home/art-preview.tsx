@@ -15,7 +15,7 @@ export default function ArtPreview() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-12">
             <div>
                  <p className="text-sm font-semibold tracking-widest text-primary uppercase mb-2">Kultur</p>
-                 <h2 className="font-headline text-4xl font-bold md:text-5xl">
+                 <h2 className="font-headline text-3xl font-bold md:text-4xl">
                     Kunst im Raum
                 </h2>
             </div>
@@ -40,7 +40,7 @@ export default function ArtPreview() {
                     />
                 </div>
             )}
-             <div className="md:col-span-1 md:row-span-1 grid grid-cols-2 gap-4">
+             <div className="md:col-span-1 md:row-span-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {artImage2 && (
                     <div className="relative overflow-hidden rounded-lg aspect-square">
                         <Image
