@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
 import Lightbox from '@/components/layout/lightbox';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
 
 export default function GaleriePage() {
@@ -30,6 +30,15 @@ export default function GaleriePage() {
     setSelectedIndex(index);
     setLightboxOpen(true);
   };
+  
+  const [imageHeights, setImageHeights] = useState<number[]>([]);
+
+  useEffect(() => {
+    // Generate random heights only on the client-side to avoid hydration mismatch
+    const heights = galleryImages.map(() => Math.floor(Math.random() * (750 - 500 + 1)) + 500);
+    setImageHeights(heights);
+  }, [galleryImages.length]);
+
 
   return (
     <>
@@ -53,11 +62,12 @@ export default function GaleriePage() {
                   src={image.imageUrl}
                   alt={image.description}
                   width={500}
-                  height={Math.floor(Math.random() * (750 - 500 + 1)) + 500}
+                  height={imageHeights[index] || 600}
                   className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
                   data-ai-hint={image.imageHint}
                   placeholder="blur"
                   blurDataURL={image.blurDataURL}
+                  priority={index < 4}
                 />
                 <figcaption className="absolute bottom-0 left-0 w-full bg-black/50 p-2 text-white text-xs font-semibold text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   {image.caption}
