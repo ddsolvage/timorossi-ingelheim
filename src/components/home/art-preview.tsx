@@ -19,6 +19,8 @@ export default function ArtPreview() {
                 fill
                 className="object-cover"
                 data-ai-hint={artImage.imageHint}
+                placeholder="blur"
+                blurDataURL={artImage.blurDataURL}
               />
             )}
           </div>

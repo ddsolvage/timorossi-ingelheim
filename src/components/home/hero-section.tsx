@@ -1,10 +1,13 @@
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
+import { useReservation } from '@/context/reservation-context';
 
 export default function HeroSection() {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
+  const { openModal } = useReservation();
 
   return (
     <section className="relative h-[80vh] min-h-[500px] w-full text-white">
@@ -16,6 +19,8 @@ export default function HeroSection() {
           className="object-cover"
           priority
           data-ai-hint={heroImage.imageHint}
+          placeholder="blur"
+          blurDataURL={heroImage.blurDataURL}
         />
       )}
       <div className="absolute inset-0 bg-black/50" />
@@ -27,8 +32,8 @@ export default function HeroSection() {
           Entdecken Sie mediterrane Küche und erlesene Weine in einem Ambiente, das von Kunst inspiriert ist.
         </p>
         <div className="mt-8 flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
-          <Button size="lg" asChild>
-            <Link href="/kontakt">Tisch reservieren</Link>
+          <Button size="lg" onClick={openModal}>
+            Tisch reservieren
           </Button>
           <Button size="lg" variant="secondary" asChild>
             <Link href="/abholservice">Außer Haus bestellen</Link>

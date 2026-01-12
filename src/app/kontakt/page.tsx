@@ -16,11 +16,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import Link from "next/link";
+import { useReservation } from "@/context/reservation-context";
+import { useEffect } from "react";
 
 export default function KontaktPage() {
   const searchParams = useSearchParams();
   const anliegen = searchParams.get('anliegen') || 'Reservierung';
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONTACT_INFO.name}, ${CONTACT_INFO.address}`)}`;
+  const { openModal } = useReservation();
+
+  useEffect(() => {
+    if (window.location.hash === '#reservierung') {
+      openModal();
+    }
+  }, [openModal]);
 
 
   return (

@@ -28,6 +28,8 @@ export default function TakeawayTeaser() {
               fill
               className="object-cover"
               data-ai-hint={takeawayImage.imageHint}
+              placeholder="blur"
+              blurDataURL={takeawayImage.blurDataURL}
             />
           )}
         </div>

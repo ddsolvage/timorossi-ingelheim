@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 export default function KunstPage() {
   const artImage = PlaceHolderImages.find((img) => img.id === 'art');
-  const artistImage = { imageUrl: "https://picsum.photos/seed/artist/400/400", description: "Portrait of an artist", imageHint: "artist portrait"};
+  const artistImage = { imageUrl: "https://picsum.photos/seed/artist/400/400", description: "Portrait of an artist", imageHint: "artist portrait", blurDataURL: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAFUlEQVR4nGP0z8hY8f//P4P/AwMDACiFAw1qkfNnAAAAAElFTkSuQmCC"};
 
   return (
     <div className="container py-12 md:py-20">
@@ -31,6 +31,8 @@ export default function KunstPage() {
                 fill
                 className="object-cover"
                 data-ai-hint={artImage.imageHint}
+                placeholder="blur"
+                blurDataURL={artImage.blurDataURL}
               />
             </div>
           )}
@@ -58,6 +60,8 @@ export default function KunstPage() {
                   fill
                   className="object-cover"
                   data-ai-hint={artistImage.imageHint}
+                  placeholder="blur"
+                  blurDataURL={artistImage.blurDataURL}
                 />
               </div>
               <h4 className="font-bold">Impressionen aus Barcelona</h4>

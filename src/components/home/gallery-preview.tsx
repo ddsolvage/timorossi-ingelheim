@@ -1,3 +1,4 @@
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -36,6 +37,8 @@ export default function GalleryPreview() {
                   className="object-cover transition-transform duration-300 hover:scale-105"
                   data-ai-hint={image.imageHint}
                   sizes="(max-width: 768px) 50vw, 25vw"
+                  placeholder="blur"
+                  blurDataURL={image.blurDataURL}
                 />
               </div>
             ) : null

@@ -1,10 +1,13 @@
+'use client';
 import Link from 'next/link';
 import { Phone, Utensils, Calendar } from 'lucide-react';
-
 import { Button } from '@/components/ui/button';
 import { CONTACT_INFO } from '@/lib/constants';
+import { useReservation } from '@/context/reservation-context';
 
 export default function MobileCtaBar() {
+  const { openModal } = useReservation();
+  
   return (
     <div className="fixed bottom-0 left-0 z-40 w-full border-t bg-background p-2 shadow-lg md:hidden">
       <div className="grid grid-cols-3 gap-2">
@@ -14,11 +17,9 @@ export default function MobileCtaBar() {
             Anrufen
           </a>
         </Button>
-        <Button asChild>
-          <Link href="/kontakt">
-            <Calendar className="mr-2 h-4 w-4" />
-            Reservieren
-          </Link>
+        <Button onClick={openModal}>
+          <Calendar className="mr-2 h-4 w-4" />
+          Reservieren
         </Button>
         <Button variant="outline" asChild>
           <Link href="/abholservice">

@@ -1,10 +1,13 @@
+'use client';
 import { CONTACT_INFO } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin, Car, Train, ParkingCircle } from "lucide-react";
+import { useState } from "react";
 
 export default function AnfahrtsplanPage() {
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONTACT_INFO.name}, ${CONTACT_INFO.address}`)}`;
+  const [mapConsent, setMapConsent] = useState(false);
 
   return (
     <div className="container py-12 md:py-20">
@@ -17,17 +20,29 @@ export default function AnfahrtsplanPage() {
       
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
         <div className="lg:col-span-3">
-          <div className="aspect-video w-full bg-secondary rounded-lg flex flex-col items-center justify-center text-center p-8">
-            <MapPin className="h-12 w-12 text-primary mb-4" />
-            <h3 className="font-headline text-xl font-semibold mb-2">Karte anzeigen</h3>
-            <p className="text-muted-foreground mb-4 text-sm max-w-sm">
-              Aus Datenschutzgründen wird die interaktive Karte von Google Maps erst nach Ihrer Zustimmung geladen.
-            </p>
-            <Button asChild>
-                <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer">
-                  Route in Google Maps öffnen
-                </a>
-            </Button>
+          <div className="aspect-video w-full bg-secondary rounded-lg flex flex-col items-center justify-center text-center p-8 relative overflow-hidden">
+            {mapConsent ? (
+                 <iframe
+                    src={`https://www.google.com/maps/embed/v1/place?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&q=${encodeURIComponent(CONTACT_INFO.address)}`}
+                    width="100%"
+                    height="100%"
+                    className="absolute inset-0 border-0"
+                    allowFullScreen={false}
+                    loading="lazy"
+                    title="Kartenansicht des Bistro Timorossi Standorts"
+                ></iframe>
+            ) : (
+              <>
+                <MapPin className="h-12 w-12 text-primary mb-4" />
+                <h3 className="font-headline text-xl font-semibold mb-2">Karte anzeigen</h3>
+                <p className="text-muted-foreground mb-4 text-sm max-w-sm">
+                  Aus Datenschutzgründen wird die interaktive Karte von Google Maps erst nach Ihrer Zustimmung geladen.
+                </p>
+                <Button onClick={() => setMapConsent(true)}>
+                  Karte laden (Einwilligung)
+                </Button>
+              </>
+            )}
           </div>
         </div>
 
@@ -41,10 +56,11 @@ export default function AnfahrtsplanPage() {
             </CardHeader>
             <CardContent>
               <p className="font-semibold">{CONTACT_INFO.name}</p>
-              <p>{CONTACT_INFO.address.replace(' · ', '\n')}</p>
+              <p>{CONTACT_INFO.address.split('·')[0].trim()}</p>
+              <p>{CONTACT_INFO.address.split('·')[1].trim()}</p>
               <Button asChild className="w-full mt-4">
                 <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer">
-                  Route öffnen
+                  In Karten-App öffnen
                 </a>
               </Button>
             </CardContent>

@@ -1,8 +1,11 @@
+'use client';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { useReservation } from "@/context/reservation-context";
 import Link from "next/link";
 
 export default function SpeisenPage() {
+  const { openModal } = useReservation();
   const menuSections = [
     {
       id: "tapas",
@@ -60,8 +63,8 @@ export default function SpeisenPage() {
       <div className="text-center mt-20 pt-12 border-t">
         <h2 className="font-headline text-2xl font-bold">Bereit für Ihren Genussmoment?</h2>
         <div className="mt-8 flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4 justify-center">
-            <Button size="lg" asChild>
-                <Link href="/kontakt">Tisch reservieren</Link>
+            <Button size="lg" onClick={openModal}>
+                Tisch reservieren
             </Button>
             <Button size="lg" variant="outline" asChild>
                 <Link href="/abholservice">Abholservice (Tapasfreuden)</Link>

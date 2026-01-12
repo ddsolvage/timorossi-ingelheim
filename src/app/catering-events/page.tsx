@@ -35,6 +35,8 @@ export default function CateringEventsPage() {
             fill
             className="object-cover"
             data-ai-hint={cateringImage.imageHint}
+            placeholder="blur"
+            blurDataURL={cateringImage.blurDataURL}
           />
         )}
         <div className="absolute inset-0 bg-black/60" />

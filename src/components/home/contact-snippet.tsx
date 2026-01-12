@@ -1,9 +1,13 @@
+'use client';
 import Link from 'next/link';
 import { CONTACT_INFO } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { MapPin, Phone, Mail } from 'lucide-react';
+import { useReservation } from '@/context/reservation-context';
 
 export default function ContactSnippet() {
+  const { openModal } = useReservation();
+  
   return (
     <section className="border-t py-16 md:py-24">
       <div className="container text-center">
@@ -31,8 +35,8 @@ export default function ContactSnippet() {
         </div>
 
         <div className="mt-8 flex justify-center space-x-4">
-            <Button size="lg" asChild>
-                <Link href="/kontakt">Tisch reservieren</Link>
+            <Button size="lg" onClick={openModal}>
+                Tisch reservieren
             </Button>
              <Button size="lg" variant="outline" asChild>
                 <Link href="/anfahrtsplan">Anfahrt planen</Link>

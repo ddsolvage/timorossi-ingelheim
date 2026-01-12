@@ -60,6 +60,8 @@ export default function CulinaryTeaser() {
                     fill
                     className="object-cover"
                     data-ai-hint={teaser.image.imageHint}
+                    placeholder="blur"
+                    blurDataURL={teaser.image.blurDataURL}
                   />
                 </div>
               )}

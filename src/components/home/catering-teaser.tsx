@@ -17,6 +17,8 @@ export default function CateringTeaser() {
               fill
               className="object-cover"
               data-ai-hint={cateringImage.imageHint}
+              placeholder="blur"
+              blurDataURL={cateringImage.blurDataURL}
             />
           )}
         </div>
