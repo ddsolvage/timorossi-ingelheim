@@ -10,8 +10,9 @@ export default function TakeawayTeaser() {
     <section className="bg-secondary/60 py-16 md:py-24">
       <div className="container grid grid-cols-1 items-center gap-12 md:grid-cols-2">
         <div>
+          <p className="text-sm font-semibold tracking-widest text-primary uppercase mb-2">FÜR ZUHAUSE</p>
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
-            Tapasfreuden für zu Hause
+            Tapasfreuden to go
           </h2>
           <p className="mt-4 text-muted-foreground">
             Holen Sie sich den Geschmack des Timorossi nach Hause. Unsere wöchentlich wechselnden Tapas und mediterranen Spezialitäten gibt es auch zum Mitnehmen. Einfach anrufen, bestellen und abholen.
