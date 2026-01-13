@@ -13,17 +13,17 @@ export default function MobileCtaBar() {
       <div className="grid grid-cols-3 gap-2">
         <Button variant="outline" asChild>
           <a href={`tel:${CONTACT_INFO.phone1}`}>
-            <Phone className="mr-2 h-4 w-4" />
+            <Phone className="mr-1 h-4 w-4" />
             Anrufen
           </a>
         </Button>
         <Button onClick={openModal}>
-          <Calendar className="mr-2 h-4 w-4" />
+          <Calendar className="mr-1 h-4 w-4" />
           Reservieren
         </Button>
         <Button variant="outline" asChild>
           <Link href="/abholservice">
-            <Utensils className="mr-2 h-4 w-4" />
+            <Utensils className="mr-1 h-4 w-4" />
             Abholung
           </Link>
         </Button>
