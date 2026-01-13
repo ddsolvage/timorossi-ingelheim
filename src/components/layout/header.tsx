@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -71,7 +72,7 @@ export default function Header() {
 
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="hover:bg-primary/10 hover:text-primary">
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Menü öffnen</span>
               </Button>
@@ -81,7 +82,7 @@ export default function Header() {
                  <div className="flex items-center justify-between p-4 -m-4 mb-4 border-b">
                     <Logo />
                     <SheetTrigger asChild>
-                        <Button variant="ghost" size="icon" onClick={() => setSheetOpen(false)}>
+                        <Button variant="ghost" size="icon" onClick={() => setSheetOpen(false)} className="hover:bg-primary/10 hover:text-primary">
                             <X className="h-6 w-6" />
                             <span className="sr-only">Menü schließen</span>
                         </Button>
