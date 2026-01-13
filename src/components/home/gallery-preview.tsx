@@ -5,12 +5,20 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 
 export default function GalleryPreview() {
-  const galleryImages = [
+  const galleryPlaceholders = [
     PlaceHolderImages.find((img) => img.id === 'gallery-1'),
     PlaceHolderImages.find((img) => img.id === 'gallery-2'),
     PlaceHolderImages.find((img) => img.id === 'gallery-3'),
     PlaceHolderImages.find((img) => img.id === 'gallery-4'),
   ].filter(Boolean);
+
+  const galleryImages = [
+      { localSrc: '/images/gallery-preview-1.webp', ...galleryPlaceholders[0] },
+      { localSrc: '/images/gallery-preview-2.webp', ...galleryPlaceholders[1] },
+      { localSrc: '/images/gallery-preview-3.webp', ...galleryPlaceholders[2] },
+      { localSrc: '/images/gallery-preview-4.webp', ...galleryPlaceholders[3] },
+  ];
+
 
   return (
     <section className="bg-secondary py-16 md:py-24">
@@ -33,8 +41,8 @@ export default function GalleryPreview() {
                 }`}
               >
                 <Image
-                  src={image.imageUrl}
-                  alt={image.description}
+                  src={image.localSrc}
+                  alt={image.description!}
                   fill
                   className="object-cover transition-transform duration-300 hover:scale-105"
                   data-ai-hint={image.imageHint}
