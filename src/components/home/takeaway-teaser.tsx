@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -18,13 +19,15 @@ export default function TakeawayTeaser() {
           <p className="mt-4 text-muted-foreground">
             Holen Sie sich den Geschmack des Timorossi nach Hause. Unsere wöchentlich wechselnden Tapas und mediterranen Spezialitäten gibt es auch zum Mitnehmen. Einfach anrufen, bestellen und abholen.
           </p>
-          <div className="mt-6 flex items-center text-sm">
-            <Clock className="h-5 w-5 mr-3 text-[#b89b5e]" />
-            <span className="font-medium text-[#b89b5e]">Abholung: 16:30 – 17:30 Uhr</span>
+          <div className="mt-8">
+            <p className="text-xs font-medium text-primary mb-2 flex items-center justify-start">
+              <Clock className="h-4 w-4 mr-2" />
+              Abholung: Mo-Sa, 16:30 – 17:30 Uhr
+            </p>
+            <Button asChild size="lg">
+                <Link href="/abholservice">Zum Abholservice</Link>
+            </Button>
           </div>
-          <Button asChild className="mt-8" size="lg">
-            <Link href="/abholservice">Zum Abholservice</Link>
-          </Button>
         </div>
         <div className="relative aspect-video h-full min-h-[300px] w-full overflow-hidden rounded-md shadow-lg">
           {takeawayImage && (
