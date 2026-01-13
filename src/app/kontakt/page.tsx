@@ -109,13 +109,13 @@ export default function KontaktPage() {
           </Card>
 
           <div className="grid grid-cols-1 gap-2">
-             <Button asChild variant="outline">
+             <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                 <a href={`tel:${CONTACT_INFO.phone1}`}>Jetzt anrufen</a>
             </Button>
-             <Button asChild variant="outline">
+             <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                 <a href={`mailto:${CONTACT_INFO.email}`}>E-Mail senden</a>
             </Button>
-             <Button asChild variant="outline">
+             <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                 <Link href="/anfahrtsplan">Route öffnen</Link>
             </Button>
           </div>
