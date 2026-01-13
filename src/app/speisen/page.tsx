@@ -32,73 +32,71 @@ export default function SpeisenPage() {
   );
   
   return (
-    <div className="bg-card">
-      <div className="container py-12 md:py-20">
-        <div className="max-w-3xl mx-auto">
+    <div className="container py-12 md:py-20">
+      <div className="max-w-3xl mx-auto bg-card rounded-lg shadow-xl overflow-hidden">
+        
+        {/* Tapas Section */}
+        <section className="relative p-8 md:p-12">
+          <div className="absolute top-0 left-0 border-l border-t border-primary w-8 h-8 mt-4 ml-4 opacity-50"></div>
+          <div className="text-center mb-10">
+            <h1 className="font-headline text-5xl text-primary">Tapas</h1>
+            <p className="text-sm font-semibold tracking-widest text-muted-foreground mt-1">WÖCHENTLICH WECHSELND</p>
+          </div>
           
-          {/* Tapas Section */}
-          <section className="relative mb-16">
-            <div className="absolute top-0 left-0 border-l border-t border-primary w-8 h-8 -mt-2 -ml-2 opacity-50"></div>
-            <div className="text-center mb-10">
-              <h1 className="font-headline text-5xl text-primary">Tapas</h1>
-              <p className="text-sm font-semibold tracking-widest text-muted-foreground mt-1">WÖCHENTLICH WECHSELND</p>
-            </div>
-            
-            <div className="space-y-6">
-              {tapas.map((item, index) => (
-                <div key={index}>
-                  <div className="flex justify-between items-baseline">
-                    <h3 className="font-headline text-xl text-foreground">{item.title}</h3>
-                    <div className="flex-1 border-b border-dotted border-muted-foreground mx-4"></div>
-                  </div>
-                  <p className="text-muted-foreground text-sm mt-1">{item.description}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="text-center mt-8">
-              <Button variant="link" asChild className="text-muted-foreground tracking-wider text-sm">
-                <Link href="/abholservice">Auch zum Abholen bestellen</Link>
-              </Button>
-            </div>
-          </section>
-
-          <DecorativeFork />
-
-          {/* Hauptspeisen Section */}
-          <section className="mb-16">
-            <div className="text-center mb-10">
-              <h2 className="font-headline text-5xl text-accent">Hauptspeisen</h2>
-              <p className="text-sm font-semibold tracking-widest text-muted-foreground mt-1">MEDITERRANE KLASSIKER</p>
-            </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {hauptspeisen.map((item, index) => (
-                <div key={index} className="bg-background/50 border border-border/50 rounded-lg p-6">
+          <div className="space-y-6">
+            {tapas.map((item, index) => (
+              <div key={index}>
+                <div className="flex justify-between items-baseline">
                   <h3 className="font-headline text-xl text-foreground">{item.title}</h3>
-                  <p className="text-muted-foreground text-sm mt-2">{item.description}</p>
+                  <div className="flex-1 border-b border-dotted border-muted-foreground mx-4"></div>
                 </div>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
+                <p className="text-muted-foreground text-sm mt-1">{item.description}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-8">
+            <Button variant="link" asChild className="text-muted-foreground tracking-wider text-sm">
+              <Link href="/abholservice">Auch zum Abholen bestellen</Link>
+            </Button>
+          </div>
+        </section>
+
+        <DecorativeFork />
+
+        {/* Hauptspeisen Section */}
+        <section className="p-8 md:p-12 pt-0">
+          <div className="text-center mb-10">
+            <h2 className="font-headline text-5xl text-accent">Hauptspeisen</h2>
+            <p className="text-sm font-semibold tracking-widest text-muted-foreground mt-1">MEDITERRANE KLASSIKER</p>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {hauptspeisen.map((item, index) => (
+              <div key={index} className="bg-background/50 border border-border/50 rounded-lg p-6">
+                <h3 className="font-headline text-xl text-foreground">{item.title}</h3>
+                <p className="text-muted-foreground text-sm mt-2">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       
-      {/* Weine Section */}
-      <section className="bg-foreground text-background">
-        <div className="container py-16 md:py-20 text-center">
-            <Wine className="h-10 w-10 text-[#b89b5e] mx-auto mb-4" />
-            <h2 className="font-headline text-4xl text-[#b89b5e]">Begleitende Weine</h2>
-            <p className="max-w-2xl mx-auto mt-4 text-muted">
-                Unsere Weinkarte umfasst über 40 Positionen aus Rheinhessen, der Pfalz, Spanien und Italien. Fragen Sie uns nach der perfekten Empfehlung.
-            </p>
-            <div className="mt-8">
-                <Button size="lg" variant="outline" onClick={openModal} className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
-                    Tisch reservieren
-                </Button>
-            </div>
-        </div>
-      </section>
+        {/* Weine Section */}
+        <section className="bg-foreground text-background">
+          <div className="container py-16 md:py-20 text-center">
+              <Wine className="h-10 w-10 text-[#b89b5e] mx-auto mb-4" />
+              <h2 className="font-headline text-4xl text-[#b89b5e]">Begleitende Weine</h2>
+              <p className="max-w-2xl mx-auto mt-4 text-muted">
+                  Unsere Weinkarte umfasst über 40 Positionen aus Rheinhessen, der Pfalz, Spanien und Italien. Fragen Sie uns nach der perfekten Empfehlung.
+              </p>
+              <div className="mt-8">
+                  <Button size="lg" variant="outline" onClick={openModal} className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
+                      Tisch reservieren
+                  </Button>
+              </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
