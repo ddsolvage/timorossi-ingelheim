@@ -68,7 +68,7 @@ export default function SpeisenPage() {
         {/* Hauptspeisen Section */}
         <section className="p-8 md:p-12 pt-0">
           <div className="text-center mb-10">
-            <h2 className="font-headline text-4xl text-accent">Hauptspeisen</h2>
+            <h2 className="font-headline text-4xl text-primary">Hauptspeisen</h2>
             <p className="text-sm font-semibold tracking-widest text-muted-foreground mt-1">MEDITERRANE KLASSIKER</p>
           </div>
           
@@ -91,7 +91,7 @@ export default function SpeisenPage() {
                   Unsere Weinkarte umfasst über 40 Positionen aus Rheinhessen, der Pfalz, Spanien und Italien. Fragen Sie uns nach der perfekten Empfehlung.
               </p>
               <div className="mt-8">
-                  <Button size="lg" variant="outline" onClick={openModal} className="border-[#b89b5e] text-[#b89b5e] hover:bg-[#b89b5e] hover:text-accent-foreground">
+                  <Button size="lg" variant="outline" onClick={openModal} className="border-[#b89b5e] text-[#b89b5e] hover:bg-[#b89b5e] hover:text-background">
                       Tisch reservieren
                   </Button>
               </div>
