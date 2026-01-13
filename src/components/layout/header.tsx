@@ -81,12 +81,7 @@ export default function Header() {
               <div className="flex h-full flex-col">
                  <div className="flex items-center justify-between p-4 -m-4 mb-4 border-b">
                     <Logo />
-                    <SheetTrigger asChild>
-                        <Button variant="ghost" size="icon" onClick={() => setSheetOpen(false)} className="hover:bg-primary/10 hover:text-primary">
-                            <X className="h-6 w-6" />
-                            <span className="sr-only">Menü schließen</span>
-                        </Button>
-                    </SheetTrigger>
+                    
                 </div>
                 <div className="mt-8">
                   <NavLinks className="flex flex-col space-y-6 text-lg" />
