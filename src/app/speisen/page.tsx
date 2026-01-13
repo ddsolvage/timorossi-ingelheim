@@ -1,77 +1,104 @@
 'use client';
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { useReservation } from "@/context/reservation-context";
 import Link from "next/link";
+import { Utensils, Wine } from "lucide-react";
 
 export default function SpeisenPage() {
   const { openModal } = useReservation();
-  const menuSections = [
-    {
-      id: "tapas",
-      title: "Wöchentlich wechselnde Tapas",
-      description: "Unsere Leidenschaft gilt den kleinen Köstlichkeiten. Jede Woche stellen wir eine neue, raffinierte Auswahl an Tapas für Sie zusammen – mal klassisch, mal modern interpretiert, aber immer mit den besten Zutaten und einer Prise Kreativität zubereitet. Perfekt zum Teilen, Entdecken und Genießen.",
-      items: ["Patatas Bravas", "Gambas al Ajillo", "Pimientos de Padrón", "Chorizo al Vino", "Tortilla Española"]
-    },
-     {
-      id: "mediterran",
-      title: "Mediterrane Gerichte",
-      description: "Neben unseren Tapas servieren wir Ihnen ehrliche, mediterrane Hauptgerichte. Freuen Sie sich auf frischen Fisch, zartes Fleisch und saisonale vegetarische Kreationen, die den Geschmack des Südens auf Ihren Teller bringen. Einfach, aber raffiniert.",
-      items: ["Paella Valenciana (auf Vorbestellung)", "Dorade vom Grill", "Lammkarree in Kräuterkruste", "Veganes Gemüsecurry"]
-    },
-    {
-      id: "weine",
-      title: "Ausgesuchte Weine",
-      description: "Ein gutes Essen verlangt nach einem guten Wein. Unsere sorgfältig zusammengestellte Weinkarte bietet Ihnen eine feine Auswahl an deutschen und internationalen Tropfen. Wir beraten Sie gerne persönlich, um den perfekten Begleiter für Ihre Speisen zu finden.",
-      items: ["Rioja Crianza", "Verdejo aus Rueda", "Lokaler Riesling", "Primitivo aus Apulien"]
-    },
+
+  const tapas = [
+    { title: "Datteln im Speckmantel", description: "Süße Datteln, krosser Speck, Mandeln" },
+    { title: "Pimientos de Padrón", description: "In Meersalz geschwenkte Bratpaprika" },
+    { title: "Gambas al Ajillo", description: "Garnelen in brutzelndem Knoblauchöl" },
+    { title: "Chorizo al Vino Tinto", description: "Pikante Paprikawurst in Rotweinsud" },
+    { title: "Albóndigas", description: "Hausgemachte Hackbällchen in Tomatensauce" },
+    { title: "Manchego & Oliven", description: "Marinierte Oliven und gereifter Käse" },
   ];
 
-  return (
-    <div className="container py-12 md:py-20">
-      <header className="text-center mb-12">
-        <h1 className="font-headline text-4xl font-bold md:text-5xl">Die Kunst zu genießen</h1>
-        <p className="mt-4 max-w-3xl mx-auto text-muted-foreground">
-          Wir beraten Sie gerne bei der Auswahl Ihrer Speisen und des passenden Weins. Entdecken Sie unsere Leidenschaft für mediterrane Küche.
-        </p>
-      </header>
+  const hauptspeisen = [
+    { title: "Paella Valenciana", description: "Der Klassiker mit Safranreis, Huhn, Kaninchen und grünen Bohnen. (Auf Vorbestellung ab 2 Personen)" },
+    { title: "Lammkarree", description: "Zartes Lamm vom Grill mit Rosmarinkartoffeln und Ratatouille." },
+    { title: "Dorade Royal", description: "Im Ganzen gegrillt mit frischen Kräutern, Zitrone und Salatbouquet." },
+    { title: "Vegetarische Tapas-Platte", description: "Eine bunte Auswahl unserer besten fleischlosen Kreationen." },
+  ];
 
-      <div className="space-y-16">
-        {menuSections.map((section) => (
-          <section key={section.id} id={section.id} className="scroll-mt-20">
-            <div className="grid md:grid-cols-3 gap-8 items-start">
-              <div className="md:col-span-1">
-                <h2 className="font-headline text-3xl font-semibold sticky top-24">{section.title}</h2>
-              </div>
-              <div className="md:col-span-2 space-y-6">
-                <p className="text-muted-foreground">{section.description}</p>
-                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {section.items.slice(0,4).map((item) => (
-                    <Card key={item} className="bg-secondary/50">
-                      <CardHeader className="p-4">
-                        <CardTitle className="text-base font-body font-semibold">{item}</CardTitle>
-                      </CardHeader>
-                    </Card>
-                  ))}
+  const DecorativeFork = () => (
+    <div className="flex justify-center items-center my-8">
+      <div className="w-20 h-px bg-border"></div>
+      <Utensils className="h-5 w-5 mx-4 text-muted-foreground" />
+      <div className="w-20 h-px bg-border"></div>
+    </div>
+  );
+  
+  return (
+    <div className="bg-card">
+      <div className="container py-12 md:py-20">
+        <div className="max-w-3xl mx-auto">
+          
+          {/* Tapas Section */}
+          <section className="relative mb-16">
+            <div className="absolute top-0 left-0 border-l border-t border-primary w-8 h-8 -mt-2 -ml-2 opacity-50"></div>
+            <div className="text-center mb-10">
+              <h1 className="font-headline text-5xl text-primary">Tapas</h1>
+              <p className="text-sm font-semibold tracking-widest text-muted-foreground mt-1">WÖCHENTLICH WECHSELND</p>
+            </div>
+            
+            <div className="space-y-6">
+              {tapas.map((item, index) => (
+                <div key={index}>
+                  <div className="flex justify-between items-baseline">
+                    <h3 className="font-headline text-xl text-foreground">{item.title}</h3>
+                    <div className="flex-1 border-b border-dotted border-muted-foreground mx-4"></div>
+                  </div>
+                  <p className="text-muted-foreground text-sm mt-1">{item.description}</p>
                 </div>
-              </div>
+              ))}
+            </div>
+
+            <div className="text-center mt-8">
+              <Button variant="link" asChild className="text-muted-foreground tracking-wider text-sm">
+                <Link href="/abholservice">Auch zum Abholen bestellen</Link>
+              </Button>
             </div>
           </section>
-        ))}
-      </div>
-      
-      <div className="text-center mt-20 pt-12 border-t">
-        <h2 className="font-headline text-2xl font-bold">Bereit für Ihren Genussmoment?</h2>
-        <div className="mt-8 flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4 justify-center">
-            <Button size="lg" onClick={openModal}>
-                Tisch reservieren
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-                <Link href="/abholservice">Abholservice (Tapasfreuden)</Link>
-            </Button>
+
+          <DecorativeFork />
+
+          {/* Hauptspeisen Section */}
+          <section className="mb-16">
+            <div className="text-center mb-10">
+              <h2 className="font-headline text-5xl text-accent">Hauptspeisen</h2>
+              <p className="text-sm font-semibold tracking-widest text-muted-foreground mt-1">MEDITERRANE KLASSIKER</p>
+            </div>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {hauptspeisen.map((item, index) => (
+                <div key={index} className="bg-background/50 border border-border/50 rounded-lg p-6">
+                  <h3 className="font-headline text-xl text-foreground">{item.title}</h3>
+                  <p className="text-muted-foreground text-sm mt-2">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
       </div>
-
+      
+      {/* Weine Section */}
+      <section className="bg-foreground text-background">
+        <div className="container py-16 md:py-20 text-center">
+            <Wine className="h-10 w-10 text-[#b89b5e] mx-auto mb-4" />
+            <h2 className="font-headline text-4xl text-[#b89b5e]">Begleitende Weine</h2>
+            <p className="max-w-2xl mx-auto mt-4 text-muted">
+                Unsere Weinkarte umfasst über 40 Positionen aus Rheinhessen, der Pfalz, Spanien und Italien. Fragen Sie uns nach der perfekten Empfehlung.
+            </p>
+            <div className="mt-8">
+                <Button size="lg" variant="outline" onClick={openModal} className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
+                    Tisch reservieren
+                </Button>
+            </div>
+        </div>
+      </section>
     </div>
   );
 }
