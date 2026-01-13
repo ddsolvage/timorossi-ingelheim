@@ -47,8 +47,8 @@ export default function Header() {
   );
   
   const Logo = () => (
-    <Link href="/" className="flex flex-col items-center text-primary leading-none -space-y-1" onClick={() => setSheetOpen(false)}>
-      <span className="text-xs font-body font-medium tracking-[0.2em]">BISTRO</span>
+    <Link href="/" className="inline-flex flex-col items-start text-primary leading-none -space-y-1" onClick={() => setSheetOpen(false)}>
+      <span className="text-xs font-body font-medium tracking-[0.2em] opacity-80">BISTRO</span>
       <span className="font-logo text-3xl tracking-wider">TIMOROSSI</span>
     </Link>
   )
