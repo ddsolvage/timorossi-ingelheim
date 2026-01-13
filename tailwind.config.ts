@@ -19,6 +19,7 @@ export default {
       fontFamily: {
         body: ['var(--font-inter)', 'sans-serif'],
         headline: ['var(--font-fraunces)', 'serif'],
+        logo: ['var(--font-anton)', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {

@@ -7,7 +7,7 @@ import MobileCtaBar from '@/components/layout/mobile-cta-bar';
 import { CONTACT_INFO } from '@/lib/constants';
 import { ReservationProvider } from '@/context/reservation-context';
 import ReservationModal from '@/components/layout/reservation-modal';
-import { Fraunces, Inter } from 'next/font/google';
+import { Fraunces, Inter, Anton } from 'next/font/google';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -19,6 +19,13 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
+});
+
+const anton = Anton({
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+  variable: '--font-anton',
 });
 
 const title = 'Bistro Timorossi - Restaurant in Ingelheim';
@@ -99,7 +106,7 @@ export default function RootLayout({
   };
   
   return (
-    <html lang="de" className={`${fraunces.variable} ${inter.variable} scroll-smooth`}>
+    <html lang="de" className={`${fraunces.variable} ${inter.variable} ${anton.variable} scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"

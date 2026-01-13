@@ -45,6 +45,14 @@ export default function Header() {
       </ul>
     </nav>
   );
+  
+  const Logo = () => (
+    <Link href="/" className="flex flex-col items-center text-primary leading-none -space-y-1" onClick={() => setSheetOpen(false)}>
+      <span className="text-xs font-body font-medium tracking-[0.2em]">BISTRO</span>
+      <span className="font-logo text-3xl tracking-wider">TIMOROSSI</span>
+    </Link>
+  )
+
 
   return (
     <header className={cn(
@@ -52,9 +60,7 @@ export default function Header() {
         isScrolled ? "border-b border-border/40 bg-background/80 backdrop-blur-sm" : "bg-transparent"
       )}>
       <div className="container flex h-20 items-center justify-between">
-        <Link href="/" className="font-headline text-2xl font-bold text-primary">
-          Timorossi
-        </Link>
+        <Logo />
 
         <NavLinks className="hidden md:flex" />
 
@@ -71,9 +77,7 @@ export default function Header() {
             <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
               <div className="flex h-full flex-col">
                  <div className="flex items-center justify-between p-4 -m-4 mb-4 border-b">
-                    <Link href="/" className="font-headline text-2xl font-bold text-primary" onClick={() => setSheetOpen(false)}>
-                    Timorossi
-                    </Link>
+                    <Logo />
                     <SheetTrigger asChild>
                         <Button variant="ghost" size="icon" onClick={() => setSheetOpen(false)}>
                             <X className="h-6 w-6" />
