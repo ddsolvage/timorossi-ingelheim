@@ -24,7 +24,7 @@ export default function AbholservicePage() {
         {
             icon: CheckCircle,
             title: "3. Genießen",
-            description: "Abholung zwischen 16:30 und 17:30 Uhr."
+            description: "Abholung zwischen 16:30 und 18:00 Uhr."
         }
     ]
 

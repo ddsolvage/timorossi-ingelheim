@@ -22,7 +22,7 @@ export default function TakeawayTeaser() {
           <div className="mt-8">
             <p className="text-xs font-medium text-primary mb-2 flex items-center justify-start">
               <Clock className="h-4 w-4 mr-2" />
-              Abholung: 16:30 – 17:30 Uhr
+              Abholung: 16:30 – 18:00 Uhr
             </p>
             <Button asChild size="lg">
                 <Link href="/abholservice">Zum Abholservice</Link>

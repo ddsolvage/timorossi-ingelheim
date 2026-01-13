@@ -92,7 +92,7 @@ export default function RootLayout({
           'Saturday'
         ],
         opens: '16:30',
-        closes: '17:30',
+        closes: '18:00',
         description: 'Bestell- & Abholzeiten für Tapasfreuden'
       }
     ]
