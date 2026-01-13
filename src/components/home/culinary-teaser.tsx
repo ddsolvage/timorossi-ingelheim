@@ -12,7 +12,7 @@ import { ArrowRight, ChefHat, UtensilsCrossed, Wine } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const CateringIcon = () => (
-  <ChefHat className="h-6 w-6 text-[#ac1751]" />
+  <ChefHat className="h-6 w-6 text-primary" />
 );
 
 
@@ -98,7 +98,7 @@ export default function CulinaryTeaser() {
                   <CardTitle
                     className={cn(
                       'font-headline text-3xl',
-                      teaser.isFeatured && 'text-[#b89b5e]'
+                      teaser.isFeatured && 'text-accent'
                     )}
                   >
                     {teaser.title}

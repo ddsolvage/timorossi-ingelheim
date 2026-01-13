@@ -70,7 +70,7 @@ export default function ArtPreview() {
                 )}
             </div>
             <div className="md:col-span-1 md:row-span-1 bg-foreground text-background rounded-lg flex flex-col justify-center items-center text-center p-8 min-h-[250px]">
-                 <h3 className="font-headline text-2xl text-[#b89b5e]">Aktuelle Ausstellung</h3>
+                 <h3 className="font-headline text-2xl text-accent">Aktuelle Ausstellung</h3>
                  <Button variant="link" asChild className="mt-4 font-semibold tracking-widest text-background">
                     <Link href="/kunst">
                         Entdecken
