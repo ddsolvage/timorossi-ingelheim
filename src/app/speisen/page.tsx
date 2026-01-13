@@ -1,3 +1,4 @@
+
 'use client';
 import { Button } from "@/components/ui/button";
 import { useReservation } from "@/context/reservation-context";
@@ -90,7 +91,7 @@ export default function SpeisenPage() {
                   Unsere Weinkarte umfasst über 40 Positionen aus Rheinhessen, der Pfalz, Spanien und Italien. Fragen Sie uns nach der perfekten Empfehlung.
               </p>
               <div className="mt-8">
-                  <Button size="lg" variant="outline" onClick={openModal} className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
+                  <Button size="lg" onClick={openModal} className="bg-transparent text-[#b89b5e] border border-[#b89b5e] hover:bg-[#b89b5e] hover:text-accent-foreground">
                       Tisch reservieren
                   </Button>
               </div>
