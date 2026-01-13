@@ -1,28 +1,23 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { useReservation } from '@/context/reservation-context';
 
 export default function HeroSection() {
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
   const { openModal } = useReservation();
 
   return (
     <section className="relative h-[90vh] min-h-[600px] w-full text-white">
-      {heroImage && (
-        <Image
-          src={heroImage.imageUrl}
-          alt={heroImage.description}
-          fill
-          className="object-cover"
-          priority
-          data-ai-hint={heroImage.imageHint}
-          placeholder="blur"
-          blurDataURL={heroImage.blurDataURL}
-        />
-      )}
+      <Image
+        src="/images/timorossi-hero.webp"
+        alt="Einladende Ansicht des Bistro-Innenraums"
+        fill
+        className="object-cover"
+        priority
+        placeholder="blur"
+        blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/8+uLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAJUlEQVR4nGPYv3//P3O4sDA2sLAwMPz/P2ZgYGD78+cPAwwKAAhawyqgWZtAAAAAAElFTkSuQmCC"
+      />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
       <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center">
         <h1 className="font-headline text-5xl font-bold md:text-7xl lg:text-8xl">
