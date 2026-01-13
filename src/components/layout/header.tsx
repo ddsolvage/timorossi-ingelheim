@@ -33,8 +33,10 @@ export default function Header() {
             <Link
               href={link.href}
               className={cn(
-                'text-sm font-medium transition-colors hover:text-primary',
-                pathname === link.href ? 'text-primary' : 'text-foreground/80'
+                'text-sm transition-colors hover:text-primary',
+                pathname === link.href
+                  ? 'font-bold text-primary underline underline-offset-4'
+                  : 'font-medium text-foreground/80'
               )}
               onClick={() => setSheetOpen(false)}
             >
