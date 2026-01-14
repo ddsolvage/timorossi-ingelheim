@@ -72,9 +72,9 @@
     },
     {
       "id": "art-1",
-      "description": "Black and white photo of a misty field",
-      "imageUrl": "https://images.unsplash.com/photo-1722084324091-e822b5dd63eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtaXN0eSUyMGZpZWxkfGVufDB8fHx8MTc2ODI2MDI2OXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "misty field",
+      "description": "Abstract art on a wall",
+      "imageUrl": "https://images.unsplash.com/photo-1583119912267-cc97c911e416?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxOHx8YXJ0fGVufDB8fHx8MTc2ODM5NjQ3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "art wall",
       "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAAECAYAAACk7+45AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIklEQVR4nGPYv3//P2YAAjAx/v//HwMDw/fv36dMmDP8//8fAAPzA0s09N5ZAAAAAElFTkSuQmCC"
     },
     {
