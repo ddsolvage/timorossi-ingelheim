@@ -1,3 +1,5 @@
+'use client';
+
 export default function DatenschutzPage() {
   return (
     <div className="container py-12 md:py-20">

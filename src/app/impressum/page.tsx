@@ -1,3 +1,5 @@
+'use client';
+
 import { CONTACT_INFO } from "@/lib/constants";
 
 export default function ImpressumPage() {
@@ -9,7 +11,7 @@ export default function ImpressumPage() {
         <h2 className="font-headline">Angaben gemäß § 5 TMG</h2>
         <p>Timo Lemnitzer</p>
         <p>{CONTACT_INFO.name}</p>
-        <p>{CONTACT_INFO.address.replace(' · ', '<br />')}</p>
+        <p dangerouslySetInnerHTML={{ __html: CONTACT_INFO.address.replace(' · ', '<br />') }}></p>
         
         <h2 className="font-headline">Kontakt</h2>
         <p>Telefon: {CONTACT_INFO.phone1}</p>
@@ -21,7 +23,7 @@ export default function ImpressumPage() {
         
         <h2 className="font-headline">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
         <p>Timo Lemnitzer</p>
-        <p>{CONTACT_INFO.address.replace(' · ', '<br />')}</p>
+        <p dangerouslySetInnerHTML={{ __html: CONTACT_INFO.address.replace(' · ', '<br />') }}></p>
         
         <h2 className="font-headline">EU-Streitschlichtung</h2>
         <p>
