@@ -1,113 +1,41 @@
+
 'use client';
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose } from "@/components/ui/sheet";
-import { Badge } from "@/components/ui/badge";
-import { MENU_BLOCKS, DISHES, ALLERGENS_MAP, TAGS_MAP, SINGLE_TAPAS_IDS } from '@/lib/menu-data';
-import type { MenuBlock, Dish } from '@/lib/menu-data';
+import { MENU_BLOCKS, DISHES, SINGLE_TAPAS_IDS } from '@/lib/menu-data';
+import type { MenuBlock } from '@/lib/menu-data';
 import { Separator } from '@/components/ui/separator';
 import { useReservation } from '@/context/reservation-context';
-import { Wine, Info } from "lucide-react";
+import { Wine } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-function MenuBlockCard({ block, onDetailsClick }: { block: MenuBlock, onDetailsClick: () => void }) {
+function MenuBlockCard({ block }: { block: MenuBlock }) {
   return (
-    <Card className="flex flex-col h-full bg-card/80 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-shadow duration-300 border-border/50 rounded-lg overflow-hidden group">
-      <CardHeader className="pb-4">
+    <Card className="flex flex-col h-full bg-card shadow-sm rounded-lg overflow-hidden">
+      <CardHeader>
         <div className="flex justify-between items-start gap-4">
           <CardTitle className="font-headline text-2xl md:text-3xl text-primary">{block.title}</CardTitle>
-          <p className="font-mono text-xl font-bold text-foreground whitespace-nowrap bg-primary/10 px-3 py-1 rounded-md">{block.price}</p>
+          <p className="font-mono text-lg font-bold text-foreground pt-1">{block.price}</p>
         </div>
-        <CardDescription className="pt-2 !mt-2">{block.short_de}</CardDescription>
       </CardHeader>
       <CardContent className="flex-grow">
-        <Separator className="mb-4" />
-        <ul className="space-y-4">
-          {block.dishIds.map(dishId => {
-            const dish = DISHES[dishId];
-            if (!dish) return null;
-            return (
-              <li key={dishId} className="text-sm">
-                <p className="font-semibold text-foreground">{dish.name_de}</p>
-                <div className="flex flex-wrap gap-1.5 mt-1.5">
-                  {dish.tags.map(tag => {
-                    const tagInfo = TAGS_MAP[tag];
-                    if(!tagInfo) return null;
-                    return (
-                        <Badge key={tag} variant="outline" className="px-2 py-0.5 text-xs font-normal border-primary/50 text-primary/80 bg-primary/5">
-                            {tagInfo.label}
-                        </Badge>
-                    )
-                  })}
-                </div>
-              </li>
-            );
-          })}
+        <Separator className="mb-6" />
+        <ul className="space-y-3">
+          {block.items.map((item, index) => (
+            <li key={index} className="flex items-start">
+              <span className="text-primary mr-2 mt-1">•</span>
+              <span className="text-muted-foreground">{item}</span>
+            </li>
+          ))}
         </ul>
       </CardContent>
-      <CardFooter className="bg-muted/50 p-4 mt-auto">
-        <Button variant="link" className="font-semibold text-primary p-0 h-auto" onClick={onDetailsClick}>
-            Details & Allergene <Info className="ml-2 h-4 w-4" />
-        </Button>
-      </CardFooter>
     </Card>
-  );
-}
-
-function DishDetailSheet({ block, open, onOpenChange }: { block: MenuBlock | null, open: boolean, onOpenChange: (open: boolean) => void }) {
-  if (!block) return null;
-
-  const allAllergens = new Set<string>();
-  block.dishIds.forEach(id => {
-    DISHES[id]?.allergens.forEach(allergen => allAllergens.add(allergen));
-  });
-
-  return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="max-h-[85vh] flex flex-col rounded-t-lg">
-        <SheetHeader className="text-left">
-          <SheetTitle className="font-headline text-3xl text-primary">{block.title}</SheetTitle>
-          <SheetDescription>{block.short_de}</SheetDescription>
-        </SheetHeader>
-        <div className="flex-grow overflow-y-auto py-4 space-y-6 pr-6">
-          {block.dishIds.map(dishId => {
-            const dish = DISHES[dishId];
-            if (!dish) return null;
-            return (
-              <div key={dishId}>
-                <h4 className="font-headline text-xl font-semibold">{dish.name_de}</h4>
-                <p className="text-muted-foreground mt-1">{dish.desc_de}</p>
-                {dish.allergens.length > 0 && 
-                  <p className="text-xs text-muted-foreground mt-1">Allergene: {dish.allergens.join(', ')}</p>
-                }
-              </div>
-            );
-          })}
-        </div>
-        {allAllergens.size > 0 && (
-          <div className="border-t pt-4">
-            <h5 className="font-semibold mb-2">Allergen-Legende</h5>
-            <p className="text-xs text-muted-foreground grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-1">
-              {Array.from(allAllergens).sort().map(allergen => (
-                 <span key={allergen}><span className="font-bold">{allergen}:</span> {ALLERGENS_MAP[allergen] || 'Unbekannt'}</span>
-              ))}
-            </p>
-          </div>
-        )}
-         <SheetFooter className="mt-4">
-          <SheetClose asChild>
-            <Button>Schließen</Button>
-          </SheetClose>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
   );
 }
 
 // Main Page Component
 export default function SpeisenPage() {
-  const [selectedBlock, setSelectedBlock] = useState<MenuBlock | null>(null);
   const { openModal } = useReservation();
   
   const kalteBlocks = MENU_BLOCKS.filter(b => b.temp === 'cold');
@@ -173,7 +101,7 @@ export default function SpeisenPage() {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {kalteBlocks.map(block => (
-              <MenuBlockCard key={block.id} block={block} onDetailsClick={() => setSelectedBlock(block)} />
+              <MenuBlockCard key={block.id} block={block} />
             ))}
         </div>
       </section>
@@ -188,7 +116,7 @@ export default function SpeisenPage() {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {warmeBlocks.map(block => (
-              <MenuBlockCard key={block.id} block={block} onDetailsClick={() => setSelectedBlock(block)} />
+              <MenuBlockCard key={block.id} block={block} />
             ))}
         </div>
       </section>
@@ -241,7 +169,7 @@ export default function SpeisenPage() {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {dessertBlocks.map(block => (
-              <MenuBlockCard key={block.id} block={block} onDetailsClick={() => setSelectedBlock(block)} />
+              <MenuBlockCard key={block.id} block={block} />
             ))}
         </div>
       </section>
@@ -261,14 +189,6 @@ export default function SpeisenPage() {
             </div>
         </div>
       </section>
-
-      {/* Sheet for details */}
-      <DishDetailSheet
-        block={selectedBlock}
-        open={!!selectedBlock}
-        onOpenChange={(isOpen) => { if (!isOpen) setSelectedBlock(null); }}
-      />
     </>
   );
 }
-    

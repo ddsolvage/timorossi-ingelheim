@@ -1,3 +1,4 @@
+
 export type Tag = 'veg' | 'vegan' | 'fish' | 'meat' | 'spicy' | 'gluten-free' | 'dairy' | 'nuts' | 'garlic';
 export type Allergen = string;
 
@@ -15,7 +16,7 @@ export interface MenuBlock {
   title: string;
   temp: 'cold' | 'warm' | 'dessert';
   price: string;
-  dishIds: string[];
+  items: string[];
   short_de: string;
   sharing_hint?: string;
 }
@@ -166,29 +167,62 @@ export const DISHES: Record<string, Dish> = {
 
 export const MENU_BLOCKS: MenuBlock[] = [
   {
-    id: 'tapas-kalt-block-1',
-    title: 'Clásica',
+    id: 'tapas-kalt-clasica',
+    title: 'CLÁSICA',
     temp: 'cold',
-    price: '24,50 €',
-    dishIds: ['manchego', 'boquerones', 'pimientos'],
-    short_de: 'Der perfekte Einstieg in die Tapas-Welt mit drei unserer beliebtesten kalten Klassiker.',
-    sharing_hint: 'Ideal für 2 Personen zum Teilen.'
+    price: '31,50 €',
+    items: [
+      'Pan con tomate mit Serranoschinken',
+      'Chorizo / luftgetrocknete Paprikasalami',
+      'Manchego mit Feigensenf',
+      'Salsa picante',
+      'Schwarze & grüne Oliven',
+      'Backpflaumen im Speckmantel',
+      'Tortilla española',
+      'Aioli & Brot'
+    ],
+    short_de: '',
   },
   {
-    id: 'tapas-kalt-block-2',
-    title: 'Mar y Tierra',
+    id: 'tapas-kalt-pescado',
+    title: 'PESCADO | FISCH',
     temp: 'cold',
-    price: '26,50 €',
-    dishIds: ['boquerones', 'datteln', 'manchego'],
-    short_de: 'Eine ausgewogene Kombination aus den Aromen des Meeres und des Landes.',
-    sharing_hint: 'Ideal für 2 Personen zum Teilen.'
+    price: '32,50 €',
+    items: [
+      'Pan con tomate mit Anchovis',
+      'Salat von Flusskrebsen',
+      'Mediterraner Pulpo-Salat',
+      'Boquerones in Petersilie-Knoblauch',
+      'Lachstatar auf Guacamole',
+      'Räucherfisch-Kartoffelcreme mit Riesengarnele',
+      'Thunfischcreme',
+      'Zitronenaioli & Brot'
+    ],
+    short_de: '',
+  },
+  {
+    id: 'tapas-kalt-vegetariana',
+    title: 'VEGETARIANA',
+    temp: 'cold',
+    price: '31,50 €',
+    items: [
+      'Tortilla española & Oliven',
+      'Spitzpaprika mit Ziegenfrischkäse',
+      'Ensaladilla rusa mit Ei',
+      'Curry-Dattel-Creme',
+      'Mediterraner Schafskäsesalat',
+      'Hummus-Creme',
+      'Manchego mit Feigensenf',
+      'Trüffelaioli & Brot'
+    ],
+    short_de: '',
   },
   {
     id: 'tapas-warm-block-1',
     title: 'Favoritos',
     temp: 'warm',
     price: '27,50 €',
-    dishIds: ['patatas_bravas', 'croquetas', 'albondigas'],
+    items: ['Patatas Bravas', 'Ibérico-Schinken-Kroketten', 'Albóndigas nach Großmutters Art'],
     short_de: 'Die drei beliebtesten warmen Tapas unserer Gäste in einem unwiderstehlichen Block vereint.',
   },
   {
@@ -196,7 +230,7 @@ export const MENU_BLOCKS: MenuBlock[] = [
     title: 'Fuego',
     temp: 'warm',
     price: '29,50 €',
-    dishIds: ['gambas', 'chorizo', 'pimientos'],
+    items: ['Gambas al Ajillo', 'Chorizo in Apfelwein', 'Pimientos de Padrón'],
     short_de: 'Feurige und würzige Aromen für alle, die es gerne etwas intensiver mögen.',
   },
   {
@@ -204,7 +238,7 @@ export const MENU_BLOCKS: MenuBlock[] = [
     title: 'Dulce Final',
     temp: 'dessert',
     price: '14,50 €',
-    dishIds: ['crema_catalana', 'churros'],
+    items: ['Crema Catalana', 'Churros mit Schokolade'],
     short_de: 'Der süße Abschluss. Zwei spanische Dessert-Klassiker zum gemeinsamen Genießen.',
   }
 ];
