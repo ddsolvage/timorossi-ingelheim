@@ -21,6 +21,12 @@ export interface MenuBlock {
   sharing_hint?: string;
 }
 
+export interface Dessert {
+  name: string;
+  description?: string;
+  price: string;
+}
+
 export const ALLERGENS_MAP: Record<string, string> = {
   '1': 'Glutenhaltiges Getreide',
   '2': 'Krebstiere',
@@ -307,12 +313,24 @@ export const MENU_BLOCKS: MenuBlock[] = [
     ],
     short_de: '',
   },
-  {
-    id: 'postres-block',
-    title: 'Dulce Final',
-    temp: 'dessert',
-    price: '14,50 €',
-    items: ['Crema Catalana', 'Churros mit Schokolade'],
-    short_de: 'Der süße Abschluss. Zwei spanische Dessert-Klassiker zum gemeinsamen Genießen.',
-  }
+];
+
+export const DESSERT_ITEMS: Dessert[] = [
+    {
+        name: 'COLANTE DE CHOCOLATE',
+        description: 'Warmer Schokoladenkuchen',
+        price: '7,50 €'
+    },
+    {
+        name: 'CREMA CATALANA',
+        price: '6,50 €'
+    },
+    {
+        name: 'CHURROS MIT SCHOKOSAUSE',
+        price: '7,50 €'
+    },
+    {
+        name: 'LECHE FRITTA',
+        price: '7,50 €'
+    }
 ];

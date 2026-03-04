@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { MENU_BLOCKS, DISHES } from '@/lib/menu-data';
+import { MENU_BLOCKS, DISHES, DESSERT_ITEMS } from '@/lib/menu-data';
 import type { MenuBlock } from '@/lib/menu-data';
 import { Separator } from '@/components/ui/separator';
 import { useReservation } from '@/context/reservation-context';
@@ -39,7 +39,6 @@ export default function SpeisenPage() {
   
   const kalteBlocks = MENU_BLOCKS.filter(b => b.temp === 'cold');
   const warmeBlocks = MENU_BLOCKS.filter(b => b.temp === 'warm');
-  const dessertBlocks = MENU_BLOCKS.filter(b => b.temp === 'dessert');
 
   return (
     <>
@@ -160,13 +159,18 @@ export default function SpeisenPage() {
       {/* 6. Dessert */}
       <section className="container py-16 md:py-24">
         <div className="text-center mb-12 md:mb-16">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">Süßer Abschluss</h2>
-            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Der krönende Abschluss eines jeden spanischen Festmahls.</p>
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">Postre | Dessert</h2>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {dessertBlocks.map(block => (
-              <MenuBlockCard key={block.id} block={block} />
+        <div className="max-w-2xl mx-auto">
+          <div className="space-y-8 text-center">
+            {DESSERT_ITEMS.map((item) => (
+              <div key={item.name}>
+                <h3 className="text-xl font-headline tracking-wider font-semibold">{item.name}</h3>
+                {item.description && <p className="text-sm text-muted-foreground">{item.description}</p>}
+                <p className="font-mono mt-1">{item.price}</p>
+              </div>
             ))}
+          </div>
         </div>
       </section>
       
