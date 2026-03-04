@@ -1,13 +1,15 @@
-
 'use client';
 import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { MENU_BLOCKS, DISHES, DESSERT_ITEMS } from '@/lib/menu-data';
 import type { MenuBlock } from '@/lib/menu-data';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Separator } from '@/components/ui/separator';
 import { useReservation } from '@/context/reservation-context';
-import { Wine } from "lucide-react";
+import { Wine, Check } from "lucide-react";
 
 function MenuBlockCard({ block }: { block: MenuBlock }) {
   return (
@@ -39,6 +41,12 @@ export default function SpeisenPage() {
   
   const kalteBlocks = MENU_BLOCKS.filter(b => b.temp === 'cold');
   const warmeBlocks = MENU_BLOCKS.filter(b => b.temp === 'warm');
+
+  const collageImages = {
+    large: PlaceHolderImages.find(p => p.id === 'culinary-1'),
+    small1: PlaceHolderImages.find(p => p.id === 'gallery-2'),
+    small2: PlaceHolderImages.find(p => p.id === 'culinary-3'),
+  }
 
   return (
     <>
@@ -87,8 +95,86 @@ export default function SpeisenPage() {
           </CardContent>
         </Card>
       </section>
+
+      {/* 2.5 Immersive Section */}
+      <section className="bg-secondary/50 py-16 md:py-24">
+        <div className="container max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+            
+            <div className="text-left">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold text-foreground mb-6">
+                Spanien am Tisch.
+              </h2>
+              <p className="text-muted-foreground text-lg leading-relaxed mb-8">
+                Tapas sind nicht “ein Gericht”. Tapas sind ein Abend. Man bestellt zusammen, stellt alles in die Mitte, probiert, teilt und bleibt länger sitzen.
+              </p>
+              <ul className="space-y-4 mb-10">
+                <li className="flex items-start">
+                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <span className="text-muted-foreground">Für den Tisch gemacht</span>
+                </li>
+                <li className="flex items-start">
+                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <span className="text-muted-foreground">Perfekt mit Wein & Drinks</span>
+                </li>
+                <li className="flex items-start">
+                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <span className="text-muted-foreground">Ideal für Freunde & Dates</span>
+                </li>
+              </ul>
+              <Button asChild variant="link" className="p-0 h-auto text-base text-primary font-semibold group">
+                <Link href="#tapas-menu">
+                  Tapas auswählen
+                  <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+              </Button>
+            </div>
+
+            {collageImages.large && collageImages.small1 && collageImages.small2 && (
+              <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[450px] lg:h-[500px]">
+                <div className="col-span-1 row-span-2 relative rounded-lg overflow-hidden shadow-md">
+                  <Image
+                      src={collageImages.large.imageUrl}
+                      alt={collageImages.large.description}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1023px) 50vw, 25vw"
+                      data-ai-hint={collageImages.large.imageHint}
+                      placeholder="blur"
+                      blurDataURL={collageImages.large.blurDataURL}
+                    />
+                </div>
+                <div className="col-span-1 row-span-1 relative rounded-lg overflow-hidden shadow-md">
+                  <Image
+                      src={collageImages.small1.imageUrl}
+                      alt={collageImages.small1.description}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1023px) 25vw, 12.5vw"
+                      data-ai-hint={collageImages.small1.imageHint}
+                      placeholder="blur"
+                      blurDataURL={collageImages.small1.blurDataURL}
+                    />
+                </div>
+                <div className="col-span-1 row-span-1 relative rounded-lg overflow-hidden shadow-md">
+                  <Image
+                      src={collageImages.small2.imageUrl}
+                      alt={collageImages.small2.description}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1023px) 25vw, 12.5vw"
+                      data-ai-hint={collageImages.small2.imageHint}
+                      placeholder="blur"
+                      blurDataURL={collageImages.small2.blurDataURL}
+                    />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
       
-      <Separator className="container max-w-5xl mx-auto" />
+      <Separator id="tapas-menu" className="container max-w-5xl mx-auto" />
 
       {/* 3. Kalte Tapas */}
       <section className="container py-16 md:py-24">
