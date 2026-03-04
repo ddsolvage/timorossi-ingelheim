@@ -133,11 +133,20 @@ export default function SpeisenPage() {
       <section className="bg-secondary/50 border-b">
         <div className="container text-center py-16 md:py-24">
           <h1 className="font-headline text-4xl font-bold md:text-5xl lg:text-6xl">
-            Tapas zum Teilen
+            Tapas zum Teilen.
           </h1>
-          <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            Erleben Sie authentische spanische Esskultur. Bei uns steht das gemeinsame Genießen im Mittelpunkt.
+          <p className="mt-6 max-w-3xl mx-auto text-lg text-muted-foreground leading-relaxed">
+            Bei Timorossi bestellt man Tapas für den Tisch.
+            Mehrere kleine Gerichte werden gemeinsam probiert und geteilt.
           </p>
+          <p className="mt-4 max-w-3xl mx-auto text-base text-muted-foreground">
+            Wählen Sie eine unserer Tapas-Auswahlen oder stellen Sie sich Ihre eigenen Favoriten zusammen.
+          </p>
+          <div className="mt-8">
+            <Button size="lg" onClick={openModal}>
+              Tisch reservieren
+            </Button>
+          </div>
         </div>
       </section>
 
