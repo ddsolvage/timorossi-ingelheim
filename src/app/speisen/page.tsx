@@ -1,6 +1,6 @@
 
 'use client';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
@@ -13,10 +13,11 @@ import { useReservation } from '@/context/reservation-context';
 import { Wine, Check, Info } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { cn } from '@/lib/utils';
 
 function MenuBlockCard({ block }: { block: MenuBlock }) {
   return (
-    <Card id={block.id} className="flex flex-col h-full bg-card shadow-sm rounded-lg overflow-hidden scroll-mt-24">
+    <Card id={block.id} className="flex flex-col h-full bg-card shadow-sm rounded-lg overflow-hidden scroll-mt-32">
       <CardHeader className="pb-4">
         <Badge variant="outline" className="w-fit font-normal text-xs mb-2">
             {block.temp === 'cold' ? 'Kalt' : 'Warm'}
@@ -57,6 +58,78 @@ function MenuBlockCard({ block }: { block: MenuBlock }) {
   );
 }
 
+const SubNav = () => {
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const sections = [
+    { id: 'erklrung', label: 'Erklärung' },
+    { id: 'kalte-tapas', label: 'Kalte Tapas' },
+    { id: 'warme-tapas', label: 'Warme Tapas' },
+    { id: 'einzeltapas', label: 'Einzeltapas' },
+    { id: 'dessert', label: 'Dessert' },
+  ];
+  const observer = useRef<IntersectionObserver | null>(null);
+
+  useEffect(() => {
+    observer.current = new IntersectionObserver(
+      (entries) => {
+        const intersectingEntry = entries.find(entry => entry.isIntersecting);
+        if (intersectingEntry) {
+          setActiveSection(intersectingEntry.target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -75% 0px' }
+    );
+
+    const { current: currentObserver } = observer;
+
+    sections.forEach((section) => {
+      const element = document.getElementById(section.id);
+      if (element) {
+        currentObserver.observe(element);
+      }
+    });
+
+    return () => {
+        sections.forEach((section) => {
+            const element = document.getElementById(section.id);
+            if (element) {
+                currentObserver.unobserve(element);
+            }
+        });
+    };
+  }, []);
+
+  return (
+    <div className="sticky top-20 z-40 bg-background/95 backdrop-blur-sm border-b">
+      <nav className="container flex items-center justify-center">
+        <div className="flex gap-4 overflow-x-auto py-3 no-scrollbar md:gap-8 snap-x snap-mandatory">
+          {sections.map((section) => (
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById(section.id)?.scrollIntoView({
+                  behavior: 'smooth'
+                });
+              }}
+              className={cn(
+                'snap-center shrink-0 whitespace-nowrap px-1 text-sm font-medium transition-colors hover:text-primary',
+                activeSection === section.id
+                  ? 'text-primary'
+                  : 'text-muted-foreground'
+              )}
+            >
+              {section.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </div>
+  );
+};
+
+
 // Main Page Component
 export default function SpeisenPage() {
   const { openModal } = useReservation();
@@ -96,6 +169,8 @@ export default function SpeisenPage() {
 
   return (
     <>
+      <SubNav />
+
       {/* 1. Hero Section */}
       <section className="border-b">
         <div className="container text-center py-16 md:py-24">
@@ -118,7 +193,7 @@ export default function SpeisenPage() {
       </section>
 
       {/* 2. Tapas explanation section */}
-      <section className="container py-16 md:py-24">
+      <section id="erklrung" className="container py-16 md:py-24 scroll-mt-32">
         <Card className="max-w-4xl mx-auto shadow-lg bg-card/80 backdrop-blur-sm">
           <CardHeader>
             <CardTitle className="text-center font-headline text-3xl">
@@ -169,7 +244,7 @@ export default function SpeisenPage() {
                 </li>
               </ul>
               <Button asChild variant="link" className="p-0 h-auto text-base text-primary font-semibold group">
-                <Link href="#tapas-menu">
+                <Link href="#kalte-tapas">
                   Tapas auswählen
                   <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
                 </Link>
@@ -249,10 +324,10 @@ export default function SpeisenPage() {
         </div>
       </section>
       
-      <Separator id="tapas-menu" className="container max-w-5xl mx-auto" />
+      <Separator className="container max-w-5xl mx-auto" />
 
       {/* 3. Kalte Tapas */}
-      <section className="container py-16 md:py-24">
+      <section id="kalte-tapas" className="container py-16 md:py-24 scroll-mt-32">
         <div className="text-center mb-12 md:mb-16">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Kalte Tapas</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Beginnen Sie Ihr Geschmackserlebnis mit unseren frischen und leichten kalten Tapas-Blöcken.</p>
@@ -267,7 +342,7 @@ export default function SpeisenPage() {
       <Separator className="container max-w-5xl mx-auto" />
 
       {/* 4. Warme Tapas */}
-      <section className="container py-16 md:py-24">
+      <section id="warme-tapas" className="container py-16 md:py-24 scroll-mt-32">
         <div className="text-center mb-12 md:mb-16">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Warme Tapas</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Setzen Sie Ihre kulinarische Reise mit herzhaften und aromatischen warmen Tapas fort.</p>
@@ -280,7 +355,7 @@ export default function SpeisenPage() {
       </section>
 
       {/* 5. Einzeln & Kombiniert */}
-      <section className="container py-16 md:py-24 my-16 md:my-24">
+      <section id="einzeltapas" className="container py-16 md:py-24 my-16 md:my-24 scroll-mt-32">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Einzeln &amp; Kombiniert</h2>
@@ -318,7 +393,7 @@ export default function SpeisenPage() {
       <Separator className="container max-w-5xl mx-auto" />
       
       {/* 6. Dessert */}
-      <section className="container py-16 md:py-24">
+      <section id="dessert" className="container py-16 md:py-24 scroll-mt-32">
         <div className="text-center mb-12 md:mb-16">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Postre | Dessert</h2>
         </div>
