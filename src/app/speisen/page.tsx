@@ -8,20 +8,8 @@ import { MENU_BLOCKS, DISHES, ALLERGENS_MAP, TAGS_MAP, SINGLE_TAPAS_IDS } from '
 import type { MenuBlock, Dish } from '@/lib/menu-data';
 import { Separator } from '@/components/ui/separator';
 import { useReservation } from '@/context/reservation-context';
-import { Wine, Info, MessageSquareQuote, Check } from "lucide-react";
+import { Wine, Info } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-
-const GuideStep = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
-    <div className="flex items-start gap-4">
-      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 flex-shrink-0">
-        <Icon className="h-5 w-5 text-primary" />
-      </div>
-      <div>
-        <h4 className="font-semibold text-foreground">{title}</h4>
-        <p className="text-sm text-muted-foreground">{description}</p>
-      </div>
-    </div>
-  );
 
 function MenuBlockCard({ block, onDetailsClick }: { block: MenuBlock, onDetailsClick: () => void }) {
   return (
@@ -154,32 +142,23 @@ export default function SpeisenPage() {
       <section className="container py-16 md:py-24">
         <Card className="max-w-4xl mx-auto shadow-lg bg-card/80 backdrop-blur-sm">
           <CardHeader>
-            <CardTitle className="flex items-center gap-3 font-headline text-2xl">
-              <MessageSquareQuote className="h-6 w-6 text-primary"/>
-              So genießt ihr bei uns
+            <CardTitle className="text-center font-headline text-3xl">
+              So funktioniert Tapas bei uns
             </CardTitle>
           </CardHeader>
-          <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-            <GuideStep
-              icon={Check}
-              title="1. Menüblöcke wählen"
-              description="Stellt euch aus kalten, warmen & süßen Blöcken euer Menü zusammen."
-            />
-            <GuideStep
-              icon={Check}
-              title="2. Teilen ist alles"
-              description="Die Tapas werden in die Tischmitte gestellt, damit jeder probieren kann."
-            />
-             <GuideStep
-              icon={Check}
-              title="3. Empfehlung des Hauses"
-              description="Wir empfehlen 3 Tapas pro Person für ein ausgewogenes Geschmackserlebnis."
-            />
-            <GuideStep
-              icon={Check}
-              title="4. Lust auf mehr?"
-              description="Bestellt jederzeit einzelne Tapas aus unserer wechselnden Auswahl dazu."
-            />
+          <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-y-8 md:gap-x-4 pt-6 text-center">
+            <div className="md:px-4">
+              <h3 className="font-headline text-xl font-semibold">Tapas zum Teilen</h3>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">Tapas werden traditionell gemeinsam bestellt und in der Mitte des Tisches geteilt.</p>
+            </div>
+            <div className="md:border-x md:px-8">
+              <h3 className="font-headline text-xl font-semibold">Unsere Tapas-Blöcke</h3>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">Unsere Küchenchefs stellen verschiedene Tapas-Auswahlen zusammen, die perfekt miteinander harmonieren.</p>
+            </div>
+            <div className="md:px-4">
+              <h3 className="font-headline text-xl font-semibold">Auch einzeln möglich</h3>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">Warme Tapas können auch einzeln bestellt werden.</p>
+            </div>
           </CardContent>
         </Card>
       </section>
