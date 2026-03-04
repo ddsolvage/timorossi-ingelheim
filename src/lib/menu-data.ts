@@ -316,5 +316,3 @@ export const MENU_BLOCKS: MenuBlock[] = [
     short_de: 'Der süße Abschluss. Zwei spanische Dessert-Klassiker zum gemeinsamen Genießen.',
   }
 ];
-
-export const SINGLE_TAPAS_IDS = ['manchego', 'boquerones', 'datteln', 'pimientos', 'patatas_bravas', 'croquetas', 'gambas', 'chorizo', 'albondigas'];

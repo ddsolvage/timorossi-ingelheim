@@ -3,12 +3,11 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { MENU_BLOCKS, DISHES, SINGLE_TAPAS_IDS } from '@/lib/menu-data';
+import { MENU_BLOCKS, DISHES } from '@/lib/menu-data';
 import type { MenuBlock } from '@/lib/menu-data';
 import { Separator } from '@/components/ui/separator';
 import { useReservation } from '@/context/reservation-context';
 import { Wine } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 function MenuBlockCard({ block }: { block: MenuBlock }) {
   return (
@@ -41,7 +40,6 @@ export default function SpeisenPage() {
   const kalteBlocks = MENU_BLOCKS.filter(b => b.temp === 'cold');
   const warmeBlocks = MENU_BLOCKS.filter(b => b.temp === 'warm');
   const dessertBlocks = MENU_BLOCKS.filter(b => b.temp === 'dessert');
-  const singleTapas = SINGLE_TAPAS_IDS.map(id => DISHES[id]).filter(Boolean);
 
   return (
     <>
@@ -121,41 +119,39 @@ export default function SpeisenPage() {
         </div>
       </section>
 
-      {/* 5. Einzeltapas */}
+      {/* 5. Einzeln & Kombiniert */}
       <section className="container py-16 md:py-24 bg-muted/50 rounded-lg my-16 md:my-24">
-        <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">Einzelne Tapas</h2>
-            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
-              Noch nicht satt? Oder einfach nur Lust auf eine bestimmte Kleinigkeit? Stellt euch eure Auswahl selbst zusammen oder ergänzt euer Menü.
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">Einzeln &amp; Kombiniert</h2>
+            <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
+              Stellen Sie sich Ihre eigene Auswahl zusammen oder ergänzen Sie Ihr Menü mit einzelnen Favoriten.
             </p>
-        </div>
-        <div className="max-w-3xl mx-auto mt-12">
-           <Accordion type="single" collapsible className="bg-background rounded-lg px-6 shadow">
-                <AccordionItem value="item-1" className="border-b-0">
-                    <AccordionTrigger className="text-lg font-semibold text-foreground hover:no-underline justify-center py-4">
-                       <span className="flex items-center gap-2">
-                         Einzelne Tapas anzeigen
-                       </span>
-                    </AccordionTrigger>
-                    <AccordionContent>
-                       <div className="space-y-8 pt-4 border-t">
-                         {singleTapas.map((dish) => {
-                           if (!dish) return null;
-                            return (
-                                <div key={dish.name_es}>
-                                    <div className="flex justify-between items-baseline gap-4">
-                                        <h3 className="font-headline text-lg md:text-xl text-foreground">{dish.name_de}</h3>
-                                        <div className="flex-1 border-b border-dotted border-border/70"></div>
-                                        {dish.price && <p className="font-mono text-sm text-foreground">{dish.price}</p>}
-                                    </div>
-                                    <p className="text-muted-foreground text-sm mt-1">{dish.desc_de}</p>
-                                </div>
-                            )
-                         })}
-                       </div>
-                    </AccordionContent>
-                </AccordionItem>
-            </Accordion>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 items-start">
+            
+            <div className="bg-card p-6 rounded-lg border">
+              <h3 className="font-headline text-2xl">Warme Tapas einzeln</h3>
+              <p className="text-sm text-muted-foreground mt-2">Alle warmen Speisen aus unseren Blöcken sind auch als einzelne Tapa erhältlich.</p>
+              <Separator className="my-4" />
+              <div className="space-y-3">
+                <div className="flex justify-between items-baseline text-sm"><p className="text-muted-foreground">Vegetarische oder vegane Tapa</p><div className="flex-1 border-b border-dotted mx-2"></div><p className="font-mono text-foreground">7,00 €</p></div>
+                <div className="flex justify-between items-baseline text-sm"><p className="text-muted-foreground">Fleisch- oder Käse-Tapa</p><div className="flex-1 border-b border-dotted mx-2"></div><p className="font-mono text-foreground">8,00 €</p></div>
+                <div className="flex justify-between items-baseline text-sm"><p className="text-muted-foreground">Fisch-Tapa</p><div className="flex-1 border-b border-dotted mx-2"></div><p className="font-mono text-foreground">9,00 €</p></div>
+              </div>
+            </div>
+
+            <div className="bg-card p-6 rounded-lg border">
+              <h3 className="font-headline text-2xl">Trilogie von kalten Tapas</h3>
+              <p className="text-sm text-muted-foreground mt-2">3 kalte Tapas aus unserer Vitrine als Trilogie bestellen.</p>
+              <Separator className="my-4" />
+              <div className="space-y-3">
+                 <div className="flex justify-between items-baseline text-sm"><p className="text-muted-foreground">Preis pro Stück</p><div className="flex-1 border-b border-dotted mx-2"></div><p className="font-mono text-foreground">6,50 €</p></div>
+              </div>
+            </div>
+
+          </div>
         </div>
       </section>
 
