@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
@@ -13,7 +14,7 @@ import { Wine, Check } from "lucide-react";
 
 function MenuBlockCard({ block }: { block: MenuBlock }) {
   return (
-    <Card className="flex flex-col h-full bg-card shadow-sm rounded-lg overflow-hidden">
+    <Card id={block.id} className="flex flex-col h-full bg-card shadow-sm rounded-lg overflow-hidden scroll-mt-24">
       <CardHeader>
         <div className="flex justify-between items-start gap-4">
           <CardTitle className="font-headline text-2xl md:text-3xl text-primary">{block.title}</CardTitle>
@@ -47,6 +48,30 @@ export default function SpeisenPage() {
     small1: PlaceHolderImages.find(p => p.id === 'gallery-2'),
     small2: PlaceHolderImages.find(p => p.id === 'culinary-3'),
   }
+
+  const recommendationsData = [
+    {
+      blockId: 'tapas-kalt-clasica',
+      vibe: 'Der perfekte Einstieg – einmal quer durch Spanien.',
+      label: 'Ideal für den ersten Besuch',
+    },
+    {
+      blockId: 'tapas-warm-carne',
+      vibe: 'Herzhaft, warm, intensiv – Tapas wie in einer spanischen Bar.',
+      label: 'Für Fleischliebhaber',
+    },
+    {
+      blockId: 'tapas-warm-vegana',
+      vibe: 'Mediterran, frisch, überraschend – komplett pflanzlich.',
+      label: 'Vegan & leicht',
+    },
+  ];
+
+  const recommendedBlocks = recommendationsData.map(rec => {
+    const block = MENU_BLOCKS.find(b => b.id === rec.blockId);
+    if (!block) return null;
+    return { ...block, ...rec };
+  });
 
   return (
     <>
@@ -171,6 +196,35 @@ export default function SpeisenPage() {
               </div>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* NEW RECOMMENDATIONS SECTION */}
+      <section className="container py-16 md:py-24">
+        <div className="text-center mb-12 md:mb-16">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold">Unsere Empfehlungen</h2>
+          <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Drei kuratierte Auswahlen für einen unvergesslichen Abend.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          {recommendedBlocks.filter((b): b is NonNullable<typeof b> => b !== null).map(block => (
+            <div key={block.id} className="bg-card p-6 rounded-lg border border-border flex flex-col transition-shadow hover:shadow-md">
+              <div className="flex-grow">
+                <div className="w-12 h-1 bg-primary mb-4" /> {/* Accent line */}
+                <p className="text-sm font-semibold text-primary mb-2">{block.label}</p>
+                <h3 className="font-headline text-2xl font-bold mb-3">{block.title}</h3>
+                <p className="text-muted-foreground text-sm mb-4">{block.vibe}</p>
+              </div>
+              <div className="flex justify-between items-end mt-4">
+                <p className="font-mono text-xl font-bold">{block.price}</p>
+                <Button asChild variant="link" className="p-0 h-auto text-primary">
+                  <Link href={`#${block.id}`} className="font-semibold group">
+                    Zum Block
+                    <span aria-hidden="true" className="ml-1 transition-transform group-hover:translate-x-1">→</span>
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
       
