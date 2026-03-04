@@ -28,13 +28,13 @@ const anton = Anton({
   variable: '--font-anton',
 });
 
-const title = 'Bistro Timorossi - Restaurant in Ingelheim';
-const description = 'Genießen Sie mediterrane Küche, Tapasfreuden und erlesene Weine in unserem gemütlichen Bistro in Ingelheim. Wir bieten auch Abholservice und Catering.';
+const title = 'Timorossi - Spanisches Restaurant in Ingelheim';
+const description = 'Genießen Sie spanische Küche, Tapasfreuden und erlesene Weine in unserem gemütlichen Restaurant in Ingelheim. Wir bieten auch Abholservice und Catering.';
 
 export const metadata: Metadata = {
   title: {
     default: title,
-    template: '%s | Bistro Timorossi',
+    template: '%s | Timorossi',
   },
   description: description,
   openGraph: {
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
     description: description,
     type: 'website',
     locale: 'de_DE',
-    url: 'https://bistro-timorossi.de', // Replace with actual domain
-    siteName: 'Bistro Timorossi',
+    url: 'https://timorossi.de', // Replace with actual domain
+    siteName: 'Timorossi',
      images: [
       {
         url: '/og-image.jpg', // Replace with a real image path
         width: 1200,
         height: 630,
-        alt: 'Atmosphäre im Bistro Timorossi',
+        alt: 'Atmosphäre im Timorossi',
       },
     ],
   },
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     // 'images': ['/twitter-image.jpg'], // Replace with a real image path
   },
   alternates: {
-    canonical: '/', // Replace with actual domain
+    canonical: 'https://timorossi.de', // Replace with actual domain
   },
   
 };
@@ -83,7 +83,7 @@ export default function RootLayout({
     },
     telephone: CONTACT_INFO.phone1,
     email: CONTACT_INFO.email,
-    url: 'https://bistro-timorossi.de', // Replace with actual domain
+    url: 'https://timorossi.de', // Replace with actual domain
     servesCuisine: 'Mediterranean',
     priceRange: '€€',
   };

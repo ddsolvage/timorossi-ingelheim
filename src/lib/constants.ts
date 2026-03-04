@@ -6,7 +6,7 @@ export const NAV_LINKS = [
 ];
 
 export const CONTACT_INFO = {
-    name: 'Bistro Timorossi',
+    name: 'Timorossi',
     address: 'Hammergasse 6 · 55218 Ingelheim',
     phone1: '0172 4648319',
     phone2: '06132 8998740',

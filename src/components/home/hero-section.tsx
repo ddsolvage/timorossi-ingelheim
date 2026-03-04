@@ -11,7 +11,7 @@ export default function HeroSection() {
     <section className="relative h-[90vh] min-h-[600px] w-full text-white">
       <Image
         src="/images/timorossi-hero.webp"
-        alt="Einladende Ansicht des Bistro-Innenraums"
+        alt="Einladende Ansicht des Restaurant-Innenraums"
         fill
         className="object-cover"
         priority

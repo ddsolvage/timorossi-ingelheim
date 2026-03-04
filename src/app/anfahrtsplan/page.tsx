@@ -29,7 +29,7 @@ export default function AnfahrtsplanPage() {
                     className="absolute inset-0 border-0"
                     allowFullScreen={false}
                     loading="lazy"
-                    title="Kartenansicht des Bistro Timorossi Standorts"
+                    title="Kartenansicht des Timorossi Standorts"
                 ></iframe>
             ) : (
               <>
@@ -85,7 +85,7 @@ export default function AnfahrtsplanPage() {
               <Train className="h-5 w-5 mr-3 mt-1 text-primary flex-shrink-0" />
               <div>
                 <h3 className="font-semibold">Öffentliche Verkehrsmittel</h3>
-                <p className="text-sm text-muted-foreground">Der Bahnhof Ingelheim ist nur wenige Gehminuten von unserem Bistro entfernt.</p>
+                <p className="text-sm text-muted-foreground">Der Bahnhof Ingelheim ist nur wenige Gehminuten von unserem Restaurant entfernt.</p>
               </div>
             </div>
           </div>

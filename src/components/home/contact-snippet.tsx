@@ -13,7 +13,7 @@ export default function ContactSnippet() {
       <div className="container text-center">
         <h2 className="font-headline text-3xl font-bold md:text-4xl">Besuchen Sie uns</h2>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-          Wir freuen uns darauf, Sie im Bistro Timorossi begrüßen zu dürfen und mit Ihnen die Kunst des Genießens zu zelebrieren.
+          Wir freuen uns darauf, Sie im Timorossi begrüßen zu dürfen und mit Ihnen die Kunst des Genießens zu zelebrieren.
         </p>
 
         <div className="mx-auto mt-8 max-w-md space-y-4 text-left">
