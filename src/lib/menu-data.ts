@@ -20,6 +20,31 @@ export interface MenuBlock {
   sharing_hint?: string;
 }
 
+export const ALLERGENS_MAP: Record<string, string> = {
+  '1': 'Glutenhaltiges Getreide',
+  '2': 'Krebstiere',
+  '3': 'Eier',
+  '4': 'Fisch',
+  '7': 'Milch & Laktose',
+  '8': 'Schalenfrüchte (Nüsse)',
+  '9': 'Sellerie',
+  '12': 'Sulfite',
+  '14': 'Weichtiere',
+};
+
+export const TAGS_MAP: Record<Tag, { label: string }> = {
+    'veg': { label: 'Vegetarisch' },
+    'vegan': { label: 'Vegan' },
+    'fish': { label: 'Fisch' },
+    'meat': { label: 'Fleisch' },
+    'spicy': { label: 'Pikant' },
+    'gluten-free': { label: 'Glutenfrei' },
+    'dairy': { label: 'Milchprodukte' },
+    'nuts': { label: 'Nüsse' },
+    'garlic': { label: 'Knoblauch' },
+};
+
+
 export const DISHES: Record<string, Dish> = {
   'manchego': {
     name_es: "Tabla de Manchego, Membrillo y Aceitunas",
@@ -121,33 +146,66 @@ export const DISHES: Record<string, Dish> = {
     tags: ['veg'],
     allergens: ['1', '7', '8']
   },
+  'crema_catalana': {
+    name_es: "Crema Catalana",
+    name_de: "Crema Catalana",
+    desc_de: "Klassischer katalanischer Vanillepudding mit einer knusprigen Karamellschicht.",
+    tags: ['veg', 'dairy'],
+    allergens: ['3', '7'],
+    price: "7,50 €"
+  },
+  'churros': {
+    name_es: "Churros con Chocolate",
+    name_de: "Churros mit Schokolade",
+    desc_de: "Frittiertes Brandteiggebäck, in Zimt und Zucker gewälzt, serviert mit dickflüssiger, heißer Schokolade.",
+    tags: ['veg', 'dairy'],
+    allergens: ['1', '7'],
+    price: "8,00 €"
+  }
 };
 
 export const MENU_BLOCKS: MenuBlock[] = [
   {
-    id: 'tapas-kalt-block',
-    title: 'Tapas frías',
+    id: 'tapas-kalt-block-1',
+    title: 'Clásica',
     temp: 'cold',
-    price: '3 Tapas pro Person 24,50 €',
-    dishIds: ['manchego', 'boquerones'],
-    short_de: 'Leichter Auftakt. Kalte, erfrischende Kleinigkeiten zum Einstimmen.',
-    sharing_hint: 'Kombinieren Sie 3 Tapas pro Person zu unserem Menüpreis. Jede weitere Tapa 8,50 €.'
+    price: '24,50 €',
+    dishIds: ['manchego', 'boquerones', 'pimientos'],
+    short_de: 'Der perfekte Einstieg in die Tapas-Welt mit drei unserer beliebtesten kalten Klassiker.',
+    sharing_hint: 'Ideal für 2 Personen zum Teilen.'
   },
   {
-    id: 'tapas-warm-block',
-    title: 'Tapas calientes',
-    temp: 'warm',
-    price: 'Jede weitere Tapa 8,50 €',
-    dishIds: ['datteln', 'pimientos', 'patatas_bravas', 'croquetas', 'gambas', 'chorizo', 'albondigas'],
-    short_de: 'Das Herzstück. Herzhafte, warme Tapas, die das gesellige Teilen zelebrieren.',
+    id: 'tapas-kalt-block-2',
+    title: 'Mar y Tierra',
+    temp: 'cold',
+    price: '26,50 €',
+    dishIds: ['boquerones', 'datteln', 'manchego'],
+    short_de: 'Eine ausgewogene Kombination aus den Aromen des Meeres und des Landes.',
+    sharing_hint: 'Ideal für 2 Personen zum Teilen.'
   },
   {
-    id: 'hauptspeisen-block',
-    title: 'Platos Principales',
+    id: 'tapas-warm-block-1',
+    title: 'Favoritos',
     temp: 'warm',
-    price: 'ab 21,50 €',
-    dishIds: ['paella', 'lammkarree', 'dorade', 'veggie_tapas_platte'],
-    short_de: 'Für den größeren Hunger – unsere mediterranen Klassiker, auch ideal zum Teilen.',
+    price: '27,50 €',
+    dishIds: ['patatas_bravas', 'croquetas', 'albondigas'],
+    short_de: 'Die drei beliebtesten warmen Tapas unserer Gäste in einem unwiderstehlichen Block vereint.',
+  },
+  {
+    id: 'tapas-warm-block-2',
+    title: 'Fuego',
+    temp: 'warm',
+    price: '29,50 €',
+    dishIds: ['gambas', 'chorizo', 'pimientos'],
+    short_de: 'Feurige und würzige Aromen für alle, die es gerne etwas intensiver mögen.',
+  },
+  {
+    id: 'postres-block',
+    title: 'Dulce Final',
+    temp: 'dessert',
+    price: '14,50 €',
+    dishIds: ['crema_catalana', 'churros'],
+    short_de: 'Der süße Abschluss. Zwei spanische Dessert-Klassiker zum gemeinsamen Genießen.',
   }
 ];
 
