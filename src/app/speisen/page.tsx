@@ -60,7 +60,6 @@ function MenuBlockCard({ block }: { block: MenuBlock }) {
 const SubNav = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const sections = [
-    { id: 'erklrung', label: 'Erklärung' },
     { id: 'kalte-tapas', label: 'Kalte Tapas' },
     { id: 'warme-tapas', label: 'Warme Tapas' },
     { id: 'einzeltapas', label: 'Einzeltapas' },
@@ -168,8 +167,6 @@ export default function SpeisenPage() {
 
   return (
     <>
-      <SubNav />
-
       {/* 1. Hero Section */}
       <section className="border-b">
         <div className="container text-center py-16 md:py-24">
@@ -323,10 +320,10 @@ export default function SpeisenPage() {
         </div>
       </section>
       
-      <Separator className="container max-w-5xl mx-auto" />
+      <SubNav />
 
       {/* 3. Kalte Tapas */}
-      <section id="kalte-tapas" className="container py-16 md:py-24 scroll-mt-32">
+      <section id="kalte-tapas" className="container pt-16 md:pt-24 scroll-mt-32">
         <div className="text-center mb-12 md:mb-16">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Kalte Tapas</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Beginnen Sie Ihr Geschmackserlebnis mit unseren frischen und leichten kalten Tapas-Blöcken.</p>
@@ -338,7 +335,7 @@ export default function SpeisenPage() {
         </div>
       </section>
 
-      <Separator className="container max-w-5xl mx-auto" />
+      <Separator className="container max-w-5xl mx-auto mt-16 md:mt-24" />
 
       {/* 4. Warme Tapas */}
       <section id="warme-tapas" className="container py-16 md:py-24 scroll-mt-32">
