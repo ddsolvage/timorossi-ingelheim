@@ -55,12 +55,6 @@ export default function SpeisenPage() {
               </div>
             ))}
           </div>
-
-          <div className="text-center mt-8">
-            <Button variant="link" asChild className="text-muted-foreground tracking-wider text-sm">
-              <Link href="/abholservice">Auch zum Abholen bestellen</Link>
-            </Button>
-          </div>
         </section>
 
         <DecorativeFork />

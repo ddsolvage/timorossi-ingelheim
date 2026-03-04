@@ -1,9 +1,7 @@
 export const NAV_LINKS = [
   { href: '/speisen', label: 'Speisen & Weine' },
-  { href: '/abholservice', label: 'Abholservice' },
   { href: '/catering-events', label: 'Catering & Events' },
   { href: '/galerie', label: 'Galerie' },
-  { href: '/kunst', label: 'Kunst' },
   { href: '/kontakt', label: 'Kontakt' },
 ];
 

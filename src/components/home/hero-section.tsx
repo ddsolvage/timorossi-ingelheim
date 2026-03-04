@@ -26,12 +26,9 @@ export default function HeroSection() {
         <p className="mt-4 max-w-2xl text-lg text-primary-foreground/90 [text-shadow:1px_1px_2px_rgba(0,0,0,0.5)] md:text-xl">
           Entdecken Sie mediterrane Küche und erlesene Weine in einem Ambiente, das von Kunst inspiriert ist.
         </p>
-        <div className="mt-8 flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
+        <div className="mt-8">
           <Button size="lg" onClick={openModal}>
             Tisch reservieren
-          </Button>
-          <Button size="lg" variant="secondary" asChild>
-            <Link href="/abholservice">Tapasfreuden abholen</Link>
           </Button>
         </div>
       </div>

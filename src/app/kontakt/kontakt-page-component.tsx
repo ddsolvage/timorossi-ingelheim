@@ -68,7 +68,6 @@ export default function KontaktPageComponent() {
                   <SelectContent>
                     <SelectItem value="Reservierung">Reservierung</SelectItem>
                     <SelectItem value="Catering">Catering</SelectItem>
-                    <SelectItem value="Kunst">Anfrage zu Kunstwerken</SelectItem>
                     <SelectItem value="Sonstiges">Sonstiges</SelectItem>
                   </SelectContent>
                 </Select>

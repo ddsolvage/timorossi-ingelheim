@@ -11,11 +11,9 @@ export default function GaleriePage() {
     { id: 'culinary-3', hint: 'mediterranean salad', caption: 'Burrata' },
     { id: 'gallery-2', hint: 'gourmet dish', caption: 'Garnelen' },
     { id: 'culinary-1', hint: 'tapas food', caption: 'Paella' },
-    { id: 'art', hint: 'art wall', caption: 'Ambiente' },
     { id: 'gallery-3', hint: 'restaurant exterior', caption: 'Lamm Carré' },
     { id: 'culinary-2', hint: 'red wine', caption: 'Erlesene Weine' },
     { id: 'gallery-4', hint: 'restaurant event', caption: 'Events' },
-    { id: 'takeaway', hint: 'food takeaway', caption: 'Tapasfreuden' },
   ];
   
   const galleryImages = galleryItems.map(item => {

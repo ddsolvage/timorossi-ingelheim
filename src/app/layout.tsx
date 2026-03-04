@@ -86,23 +86,6 @@ export default function RootLayout({
     url: 'https://bistro-timorossi.de', // Replace with actual domain
     servesCuisine: 'Mediterranean',
     priceRange: '€€',
-    openingHoursSpecification: [
-        {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday'
-        ],
-        opens: '16:30',
-        closes: '18:00',
-        description: 'Bestell- & Abholzeiten für Tapasfreuden'
-      }
-    ]
   };
   
   return (
