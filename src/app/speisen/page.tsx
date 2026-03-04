@@ -43,7 +43,7 @@ export default function SpeisenPage() {
   return (
     <>
       {/* 1. Hero Section */}
-      <section className="bg-secondary/50 border-b">
+      <section className="border-b">
         <div className="container text-center py-16 md:py-24">
           <h1 className="font-headline text-4xl font-bold md:text-5xl lg:text-6xl">
             Tapas zum Teilen.
@@ -119,7 +119,7 @@ export default function SpeisenPage() {
       </section>
 
       {/* 5. Einzeln & Kombiniert */}
-      <section className="container py-16 md:py-24 bg-muted/50 rounded-lg my-16 md:my-24">
+      <section className="container py-16 md:py-24 my-16 md:my-24">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Einzeln &amp; Kombiniert</h2>
@@ -177,13 +177,13 @@ export default function SpeisenPage() {
       {/* 7. Reservation CTA Section */}
       <section className="bg-foreground text-background">
         <div className="container py-16 md:py-20 text-center">
-            <Wine className="h-10 w-10 text-[#b89b5e] mx-auto mb-4" />
-            <h2 className="font-headline text-4xl text-[#b89b5e]">Begleitende Weine</h2>
-            <p className="max-w-2xl mx-auto mt-4 text-muted">
+            <Wine className="h-10 w-10 text-primary mx-auto mb-4" />
+            <h2 className="font-headline text-4xl text-primary">Begleitende Weine</h2>
+            <p className="max-w-2xl mx-auto mt-4 text-background/80">
                 Unsere Weinkarte umfasst über 40 Positionen. Fragen Sie uns nach der perfekten Empfehlung zu Ihren Tapas.
             </p>
             <div className="mt-8">
-                <Button size="lg" variant="outline" onClick={openModal} className="border-[#b89b5e] text-[#b89b5e] hover:bg-[#b89b5e] hover:text-foreground">
+                <Button size="lg" variant="outline" onClick={openModal} className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                     Tisch reservieren
                 </Button>
             </div>
