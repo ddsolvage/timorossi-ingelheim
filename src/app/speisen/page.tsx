@@ -11,22 +11,26 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Separator } from '@/components/ui/separator';
 import { useReservation } from '@/context/reservation-context';
 import { Wine, Check } from "lucide-react";
+import { Badge } from '@/components/ui/badge';
 
 function MenuBlockCard({ block }: { block: MenuBlock }) {
   return (
     <Card id={block.id} className="flex flex-col h-full bg-card shadow-sm rounded-lg overflow-hidden scroll-mt-24">
-      <CardHeader>
-        <div className="flex justify-between items-start gap-4">
+      <CardHeader className="pb-4">
+        <Badge variant="outline" className="w-fit font-normal text-xs mb-2">
+            {block.temp === 'cold' ? 'Kalt' : 'Warm'}
+        </Badge>
+        <div className="flex justify-between items-baseline gap-4">
           <CardTitle className="font-headline text-2xl md:text-3xl text-primary">{block.title}</CardTitle>
-          <p className="font-mono text-lg font-bold text-foreground pt-1">{block.price}</p>
+          <p className="font-mono text-lg font-bold text-foreground shrink-0">{block.price}</p>
         </div>
       </CardHeader>
-      <CardContent className="flex-grow">
-        <Separator className="mb-6" />
-        <ul className="space-y-3">
+      <CardContent className="flex-grow pt-0">
+        <Separator className="mb-6"/>
+        <ul className="space-y-4 leading-relaxed">
           {block.items.map((item, index) => (
             <li key={index} className="flex items-start">
-              <span className="text-primary mr-2 mt-1">•</span>
+              <span className="text-primary mr-3 mt-1.5 text-xs">●</span>
               <span className="text-muted-foreground">{item}</span>
             </li>
           ))}
