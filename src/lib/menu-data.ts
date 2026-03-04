@@ -11,12 +11,17 @@ export interface Dish {
   price?: string; // Add price for single dishes
 }
 
+export interface MenuItem {
+  text: string;
+  tooltip?: string;
+}
+
 export interface MenuBlock {
   id: string;
   title: string;
   temp: 'cold' | 'warm' | 'dessert';
   price: string;
-  items: string[];
+  items: MenuItem[];
   short_de: string;
   sharing_hint?: string;
 }
@@ -178,14 +183,14 @@ export const MENU_BLOCKS: MenuBlock[] = [
     temp: 'cold',
     price: '31,50 €',
     items: [
-      'Pan con tomate mit Serranoschinken',
-      'Chorizo / luftgetrocknete Paprikasalami',
-      'Manchego mit Feigensenf',
-      'Salsa picante',
-      'Schwarze & grüne Oliven',
-      'Backpflaumen im Speckmantel',
-      'Tortilla española',
-      'Aioli & Brot'
+      { text: 'Pan con tomate mit Serranoschinken' },
+      { text: 'Chorizo / luftgetrocknete Paprikasalami' },
+      { text: 'Manchego mit Feigensenf' },
+      { text: 'Salsa picante' },
+      { text: 'Schwarze & grüne Oliven' },
+      { text: 'Backpflaumen im Speckmantel' },
+      { text: 'Tortilla española' },
+      { text: 'Aioli & Brot' }
     ],
     short_de: '',
   },
@@ -195,14 +200,14 @@ export const MENU_BLOCKS: MenuBlock[] = [
     temp: 'cold',
     price: '32,50 €',
     items: [
-      'Pan con tomate mit Anchovis',
-      'Salat von Flusskrebsen',
-      'Mediterraner Pulpo-Salat',
-      'Boquerones in Petersilie-Knoblauch',
-      'Lachstatar auf Guacamole',
-      'Räucherfisch-Kartoffelcreme mit Riesengarnele',
-      'Thunfischcreme',
-      'Zitronenaioli & Brot'
+      { text: 'Pan con tomate mit Anchovis' },
+      { text: 'Salat von Flusskrebsen' },
+      { text: 'Mediterraner Pulpo-Salat' },
+      { text: 'Boquerones in Petersilie-Knoblauch', tooltip: 'Sardellenfilets in Knoblauch und Petersilie.' },
+      { text: 'Lachstatar auf Guacamole' },
+      { text: 'Räucherfisch-Kartoffelcreme mit Riesengarnele' },
+      { text: 'Thunfischcreme' },
+      { text: 'Zitronenaioli & Brot' }
     ],
     short_de: '',
   },
@@ -212,14 +217,14 @@ export const MENU_BLOCKS: MenuBlock[] = [
     temp: 'cold',
     price: '31,50 €',
     items: [
-      'Tortilla española & Oliven',
-      'Spitzpaprika mit Ziegenfrischkäse',
-      'Ensaladilla rusa mit Ei',
-      'Curry-Dattel-Creme',
-      'Mediterraner Schafskäsesalat',
-      'Hummus-Creme',
-      'Manchego mit Feigensenf',
-      'Trüffelaioli & Brot'
+      { text: 'Tortilla española & Oliven' },
+      { text: 'Spitzpaprika mit Ziegenfrischkäse' },
+      { text: 'Ensaladilla rusa mit Ei' },
+      { text: 'Curry-Dattel-Creme' },
+      { text: 'Mediterraner Schafskäsesalat' },
+      { text: 'Hummus-Creme' },
+      { text: 'Manchego mit Feigensenf' },
+      { text: 'Trüffelaioli & Brot' }
     ],
     short_de: '',
   },
@@ -229,12 +234,12 @@ export const MENU_BLOCKS: MenuBlock[] = [
     temp: 'warm',
     price: '34,50 €',
     items: [
-      'Bacalao auf Paellareis mit Paprikasalsa',
-      'Gambas al ajillo',
-      'Pulpo gegrillt auf Kartoffelstampf',
-      'Chipirones fritos & Aioli',
-      'Papas arrugadas mit grüner Mojo',
-      'Zitronenaioli & Brot'
+      { text: 'Bacalao auf Paellareis mit Paprikasalsa' },
+      { text: 'Gambas al ajillo' },
+      { text: 'Pulpo gegrillt auf Kartoffelstampf' },
+      { text: 'Chipirones fritos & Aioli', tooltip: 'Kleine frittierte Tintenfische, serviert mit Aioli.' },
+      { text: 'Papas arrugadas mit grüner Mojo' },
+      { text: 'Zitronenaioli & Brot' }
     ],
     short_de: '',
   },
@@ -244,11 +249,11 @@ export const MENU_BLOCKS: MenuBlock[] = [
     temp: 'warm',
     price: '33,50 €',
     items: [
-      'Albóndigas Fleischbällchen in Tomatensalsa',
-      'Honighähnchen mit Aioli gratiniert',
-      'Patatas Bravas in roter Mojosauce',
-      'Chorizo in Sherry geschmort',
-      'Aioli & Brot'
+      { text: 'Albóndigas Fleischbällchen in Tomatensalsa' },
+      { text: 'Honighähnchen mit Aioli gratiniert' },
+      { text: 'Patatas Bravas in roter Mojosauce' },
+      { text: 'Chorizo in Sherry geschmort' },
+      { text: 'Aioli & Brot' }
     ],
     short_de: '',
   },
@@ -258,11 +263,11 @@ export const MENU_BLOCKS: MenuBlock[] = [
     temp: 'warm',
     price: '33,50 €',
     items: [
-      'Feta aus dem Ofen mit Pfefferkruste',
-      'Hähnchenroulade auf Grillgemüse',
-      'Schweinelendchen gratiniert mit Aioli',
-      'Maurische Karotten mit Mandeln',
-      'Aioli & Brot'
+      { text: 'Feta aus dem Ofen mit Pfefferkruste' },
+      { text: 'Hähnchenroulade auf Grillgemüse' },
+      { text: 'Schweinelendchen gratiniert mit Aioli' },
+      { text: 'Maurische Karotten mit Mandeln' },
+      { text: 'Aioli & Brot' }
     ],
     short_de: '',
   },
@@ -272,13 +277,13 @@ export const MENU_BLOCKS: MenuBlock[] = [
     temp: 'warm',
     price: '32,50 €',
     items: [
-      'Couscous-Salat & Feigen',
-      'Maurische Karotten mit Mandeln',
-      'Champiñones à la plancha',
-      'Pimientos de Padrón',
-      'Falafel mit Auberginencreme',
-      'Papas arrugadas mit grüner Mojo',
-      'Brot'
+      { text: 'Couscous-Salat & Feigen' },
+      { text: 'Maurische Karotten mit Mandeln' },
+      { text: 'Champiñones à la plancha' },
+      { text: 'Pimientos de Padrón' },
+      { text: 'Falafel mit Auberginencreme' },
+      { text: 'Papas arrugadas mit grüner Mojo' },
+      { text: 'Brot' }
     ],
     short_de: '',
   },
@@ -288,13 +293,13 @@ export const MENU_BLOCKS: MenuBlock[] = [
     temp: 'warm',
     price: '34,50 €',
     items: [
-      'Geflügelleber nach Málaga-Art',
-      'Pimientos de Padrón',
-      'Estofado vom Lamm',
-      'Rabas de calamar',
-      'Morcilla auf karamellisierten Zwiebeln',
-      'Croquetas mit Chimichurri',
-      'Aioli & Brot'
+      { text: 'Geflügelleber nach Málaga-Art' },
+      { text: 'Pimientos de Padrón' },
+      { text: 'Estofado vom Lamm' },
+      { text: 'Rabas de calamar' },
+      { text: 'Morcilla auf karamellisierten Zwiebeln', tooltip: 'Spanische Blutwurst, kräftig und würzig.' },
+      { text: 'Croquetas mit Chimichurri' },
+      { text: 'Aioli & Brot' }
     ],
     short_de: '',
   },
@@ -304,12 +309,12 @@ export const MENU_BLOCKS: MenuBlock[] = [
     temp: 'warm',
     price: '34,50 €',
     items: [
-      'Carrillada – geschmorte Rinderbäckchen',
-      'Fabada española – weiße Bohnen mit Chorizo',
-      'Thunfischsteak auf Erbsensalmorejo',
-      'Champiñones à la plancha',
-      'Croquetas de Jamón',
-      'Aioli & Brot'
+      { text: 'Carrillada – geschmorte Rinderbäckchen', tooltip: 'Langsam geschmorte Rinderbäckchen, sehr zart.' },
+      { text: 'Fabada española – weiße Bohnen mit Chorizo', tooltip: 'Spanischer Bohneneintopf mit Chorizo.' },
+      { text: 'Thunfischsteak auf Erbsensalmorejo' },
+      { text: 'Champiñones à la plancha' },
+      { text: 'Croquetas de Jamón' },
+      { text: 'Aioli & Brot' }
     ],
     short_de: '',
   },
