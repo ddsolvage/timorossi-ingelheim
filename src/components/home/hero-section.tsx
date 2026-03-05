@@ -26,10 +26,19 @@ export default function HeroSection() {
         <p className="mt-4 max-w-2xl text-lg text-primary-foreground/90 [text-shadow:1px_1px_2px_rgba(0,0,0,0.5)] md:text-xl">
           Bei Timorossi geht es nicht nur ums Essen. Es geht um gemeinsame Abende, kleine Teller zum Teilen und das Gefühl, für ein paar Stunden in Spanien zu sitzen.
         </p>
-        <div className="mt-8">
-          <Button size="lg" onClick={openModal}>
-            Tisch reservieren
-          </Button>
+        <div className="relative mt-8">
+            <Image
+                src="/images/timorossi-tapas.webp"
+                width={600}
+                height={400}
+                alt="Eine Schale mit spanischen Tapas"
+                className="w-full max-w-md md:max-w-lg lg:max-w-xl drop-shadow-2xl"
+            />
+            <div className="absolute inset-0 flex items-center justify-center">
+                <Button size="lg" onClick={openModal}>
+                    Tisch reservieren
+                </Button>
+            </div>
         </div>
       </div>
     </section>
