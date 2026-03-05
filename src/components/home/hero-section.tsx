@@ -8,7 +8,7 @@ export default function HeroSection() {
   const { openModal } = useReservation();
 
   return (
-    <section className="relative h-[90vh] min-h-[600px] w-full text-white">
+    <section className="relative h-[90vh] min-h-[600px] w-full text-white mb-40 md:mb-48">
       <Image
         src="/images/timorossi-hero.webp"
         alt="Einladende Ansicht des Restaurant-Innenraums"
@@ -20,24 +20,28 @@ export default function HeroSection() {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
       <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center">
-        <h1 className="font-logo text-5xl font-bold [text-shadow:2px_2px_4px_rgba(0,0,0,0.5)] md:text-7xl lg:text-8xl">
-          TAPAS, WEIN UND LANGE ABENDE.
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-primary-foreground/90 [text-shadow:1px_1px_2px_rgba(0,0,0,0.5)] md:text-xl">
-          Bei Timorossi geht es nicht nur ums Essen. Es geht um gemeinsame Abende, kleine Teller zum Teilen und das Gefühl, für ein paar Stunden in Spanien zu sitzen.
-        </p>
-        <div className="relative mt-8">
-            <Image
-                src="/images/timorossi-tapas.webp"
-                width={600}
-                height={400}
-                alt="Eine Schale mit spanischen Tapas"
-                className="w-full max-w-md md:max-w-lg lg:max-w-xl drop-shadow-2xl"
-            />
-            <div className="absolute inset-0 flex items-center justify-center">
-                <Button size="lg" onClick={openModal}>
-                    Tisch reservieren
-                </Button>
+        <div className="flex-grow flex flex-col items-center justify-center">
+            <h1 className="font-logo text-5xl font-bold [text-shadow:2px_2px_4px_rgba(0,0,0,0.5)] md:text-7xl lg:text-8xl">
+              TAPAS, WEIN UND LANGE ABENDE.
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg text-primary-foreground/90 [text-shadow:1px_1px_2px_rgba(0,0,0,0.5)] md:text-xl">
+              Bei Timorossi geht es nicht nur ums Essen. Es geht um gemeinsame Abende, kleine Teller zum Teilen und das Gefühl, für ein paar Stunden in Spanien zu sitzen.
+            </p>
+        </div>
+        <div className="relative w-full transform translate-y-1/2">
+            <div className="relative mx-auto max-w-md md:max-w-lg lg:max-w-xl">
+                <Image
+                    src="/images/timorossi-tapas.webp"
+                    width={600}
+                    height={400}
+                    alt="Eine Schale mit spanischen Tapas"
+                    className="w-full drop-shadow-2xl"
+                />
+                <div className="absolute inset-0 flex items-center justify-center">
+                    <Button size="lg" onClick={openModal}>
+                        Tisch reservieren
+                    </Button>
+                </div>
             </div>
         </div>
       </div>
