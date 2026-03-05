@@ -24,7 +24,7 @@ export default function HeroSection() {
           TAPAS, WEIN UND LANGE ABENDE.
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-primary-foreground/90 [text-shadow:1px_1px_2px_rgba(0,0,0,0.5)] md:text-xl">
-          Entdecken Sie mediterrane Küche und erlesene Weine in einem Ambiente, das von Kunst inspiriert ist.
+          Bei Timorossi geht es nicht nur ums Essen. Es geht um gemeinsame Abende, kleine Teller zum Teilen und das Gefühl, für ein paar Stunden in Spanien zu sitzen.
         </p>
         <div className="mt-8">
           <Button size="lg" onClick={openModal}>
