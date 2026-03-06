@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -28,13 +27,13 @@ export default function Header() {
 
   const NavLinks = ({ className }: { className?: string }) => (
     <nav className={className}>
-      <ul className="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-8">
+      <ul className="flex flex-col space-y-6 md:flex-row md:space-y-0 md:space-x-12">
         {NAV_LINKS.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
               className={cn(
-                'font-logo uppercase tracking-wider text-sm transition-colors text-foreground md:text-white',
+                'font-logo uppercase tracking-wider text-lg transition-colors text-foreground md:text-white',
                 pathname === link.href
                   ? 'font-bold underline underline-offset-4'
                   : 'font-medium opacity-90 hover:opacity-100'
@@ -83,7 +82,7 @@ export default function Header() {
                     
                 </div>
                 <div className="mt-8">
-                  <NavLinks className="flex flex-col space-y-6 text-lg" />
+                  <NavLinks className="flex flex-col" />
                 </div>
               </div>
             </SheetContent>
