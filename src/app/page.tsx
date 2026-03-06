@@ -22,16 +22,19 @@ export default function Home() {
       blockId: 'tapas-kalt-clasica',
       vibe: 'Der perfekte Einstieg – einmal quer durch Spanien.',
       label: 'Ideal für den ersten Besuch',
+      color: '#ac1715',
     },
     {
       blockId: 'tapas-warm-carne',
       vibe: 'Herzhaft, warm, intensiv – Tapas wie in einer spanischen Bar.',
       label: 'Für Fleischliebhaber',
+      color: '#f2b700',
     },
     {
       blockId: 'tapas-warm-vegana',
       vibe: 'Mediterran, frisch, überraschend – komplett pflanzlich.',
       label: 'Vegan & leicht',
+      color: '#ac1715',
     },
   ];
 
@@ -131,16 +134,20 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {recommendedBlocks.filter((b): b is NonNullable<typeof b> => b !== null).map(block => (
-            <div key={block.id} className="bg-card p-6 rounded-lg border border-border flex flex-col transition-shadow hover:shadow-md">
+            <div 
+              key={block.id} 
+              className="p-6 rounded-lg flex flex-col transition-shadow hover:shadow-md text-white"
+              style={{ backgroundColor: block.color }}
+            >
               <div className="flex-grow">
-                <div className="w-12 h-1 bg-primary mb-4" /> {/* Accent line */}
-                <p className="text-sm font-semibold text-primary mb-2">{block.label}</p>
+                <div className="w-12 h-1 bg-white/80 mb-4" />
+                <p className="text-sm font-semibold text-white/90 mb-2">{block.label}</p>
                 <h3 className="font-headline text-2xl font-bold mb-3">{block.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">{block.vibe}</p>
+                <p className="text-white/80 text-sm mb-4">{block.vibe}</p>
               </div>
               <div className="flex justify-between items-end mt-4">
                 <p className="font-mono text-xl font-bold">{block.price}</p>
-                <Button asChild variant="link" className="p-0 h-auto text-primary">
+                <Button asChild variant="link" className="p-0 h-auto text-white hover:text-white/90">
                   <Link href={`/speisen#${block.id}`} className="font-semibold group">
                     Zum Block
                     <span aria-hidden="true" className="ml-1 transition-transform group-hover:translate-x-1">→</span>
