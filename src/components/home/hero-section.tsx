@@ -27,9 +27,14 @@ export default function HeroSection() {
             <p className="mt-4 max-w-2xl text-lg text-primary-foreground/90 [text-shadow:1px_1px_2px_rgba(0,0,0,0.5)] md:text-xl">
               Bei Timorossi geht es nicht nur ums Essen. Es geht um gemeinsame Abende, kleine Teller zum Teilen und das Gefühl, für ein paar Stunden in Spanien zu sitzen.
             </p>
-            <Button size="lg" onClick={openModal} className="mt-8 h-16 px-10 text-xl">
-                Tisch reservieren
-            </Button>
+            <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row">
+              <Button size="lg" onClick={openModal} className="h-16 px-10 text-xl">
+                  Tisch reservieren
+              </Button>
+              <Button asChild size="lg" className="h-16 px-10 text-xl bg-[#8f3610] text-white hover:bg-[#8f3610]/90 border-accent border-2 shadow-sm">
+                <Link href="/speisen">Zur Speisekarte</Link>
+              </Button>
+            </div>
         </div>
         <div className="absolute bottom-0 w-full max-w-xl translate-y-1/2 md:max-w-3xl lg:max-w-5xl xl:max-w-6xl">
             <div className="relative">
