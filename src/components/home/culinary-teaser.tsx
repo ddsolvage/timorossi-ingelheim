@@ -52,10 +52,9 @@ export default function CulinaryTeaser() {
     <section className="py-16 md:py-24">
       <div className="container">
         <div className="text-center">
-          <h2 className="font-headline text-3xl font-bold md:text-4xl">Die Kunst zu genießen</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Lassen Sie sich von unserer mediterranen Küche verführen. Frisch, ehrlich und immer mit einer besonderen Note.
-          </p>
+          <h2 className="font-headline text-3xl font-bold md:text-4xl">
+            Mediterrane Küche · Raffinierte Tapas · Ausgesuchte Weine
+          </h2>
         </div>
         <div className="mt-20 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-4">
           {teasers.map((teaser, index) => (
