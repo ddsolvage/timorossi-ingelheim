@@ -28,8 +28,8 @@ export default function HeroSection() {
               Bei Timorossi geht es nicht nur ums Essen. Es geht um gemeinsame Abende, kleine Teller zum Teilen und das Gefühl, für ein paar Stunden in Spanien zu sitzen.
             </p>
         </div>
-        <div className="relative w-full transform translate-y-1/2">
-            <div className="relative mx-auto max-w-xl md:max-w-3xl lg:max-w-5xl">
+        <div className="absolute bottom-0 w-full transform translate-y-1/2">
+            <div className="relative mx-auto max-w-xl md:max-w-3xl lg:max-w-5xl xl:max-w-6xl">
                 <Image
                     src="/images/timorossi-tapas.webp"
                     width={600}
