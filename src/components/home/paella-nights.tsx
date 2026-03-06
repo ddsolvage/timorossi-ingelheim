@@ -65,8 +65,8 @@ export default function PaellaNights() {
         <div className="container relative z-10 flex flex-col items-center text-center gap-12 md:gap-20">
             
             <div className="bg-[#d1b79f]/90 p-6 md:p-8 rounded-lg max-w-2xl w-full backdrop-blur-sm shadow-xl">
-                <h2 className="font-logo text-4xl md:text-5xl font-bold uppercase">
-                    <span className="text-[#ac1715]">PA</span> <span className="text-[#ac1715]">LA</span> <span className="text-white [text-shadow:1px_1px_1px_rgba(0,0,0,0.2)]">ABENDE</span>
+                <h2 className="font-logo text-4xl md:text-5xl font-bold uppercase text-white [text-shadow:1px_1px_1px_rgba(0,0,0,0.2)]">
+                    PAELLA ABENDE
                 </h2>
                 <p className="mt-4 text-base md:text-lg text-slate-800">
                     Erleben Sie das Herzstück der spanischen Küche. Unsere Paella wird in riesigen Pfannen frisch zubereitet – ein Erlebnis für alle Sinne.
