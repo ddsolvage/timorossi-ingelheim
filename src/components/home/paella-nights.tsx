@@ -62,7 +62,7 @@ export default function PaellaNights() {
         )}
         <div className="absolute inset-0 bg-black/60" />
 
-        <div className="container relative z-10 flex flex-col items-center text-center gap-12 md:gap-20">
+        <div className="container relative z-10 flex flex-col items-center text-center">
             
             <div className="bg-[#d1b79f]/90 p-6 md:p-8 rounded-lg max-w-2xl w-full backdrop-blur-sm shadow-xl">
                 <h2 className="font-logo text-4xl md:text-5xl font-bold uppercase text-white [text-shadow:1px_1px_1px_rgba(0,0,0,0.2)]">
@@ -73,7 +73,7 @@ export default function PaellaNights() {
                 </p>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-center items-start md:items-center gap-12 md:gap-16">
+            <div className="flex flex-col md:flex-row justify-center items-start md:items-center gap-12 md:gap-16 mt-12 md:mt-20">
                 {features.map((feature, index) => (
                     <div key={index} className="flex flex-col items-center gap-4 text-center w-40">
                         <div className="w-28 h-28 rounded-full bg-[#d1b79f] flex items-center justify-center shadow-lg">
@@ -87,7 +87,7 @@ export default function PaellaNights() {
             <Button 
                 size="lg" 
                 onClick={openModal} 
-                className="mt-4 h-14 px-10 text-lg bg-[#5b6c1d] hover:bg-[#5b6c1d]/90 text-white rounded-full border-2 border-white/80 shadow-xl font-logo tracking-wider"
+                className="mt-12 md:mt-20 h-14 px-10 text-lg bg-[#5b6c1d] hover:bg-[#5b6c1d]/90 text-white rounded-full border-2 border-white/80 shadow-xl font-logo tracking-wider"
                 style={{
                   textShadow: '1px 1px 2px rgba(0,0,0,0.5)'
                 }}
