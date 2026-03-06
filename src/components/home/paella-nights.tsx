@@ -29,7 +29,7 @@ export default function PaellaNights() {
             )}
           </div>
           <div>
-            <span className="text-primary font-semibold font-logo tracking-wider">UNSER HIGHLIGHT</span>
+            <span className="text-primary font-logo tracking-wider">UNSER HIGHLIGHT</span>
             <h2 className="font-headline text-4xl md:text-5xl font-bold mt-2">
               Paella-Abende
             </h2>
