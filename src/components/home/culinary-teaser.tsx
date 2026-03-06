@@ -10,9 +10,10 @@ import {
 import { Button } from '@/components/ui/button';
 import { ArrowRight, ChefHat, UtensilsCrossed, Wine } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import type { LucideProps } from 'lucide-react';
 
-const CateringIcon = () => (
-  <ChefHat className="h-6 w-6 text-primary" />
+const CateringIcon = (props: LucideProps) => (
+  <ChefHat {...props} />
 );
 
 
@@ -25,6 +26,7 @@ export default function CulinaryTeaser() {
       linkText: 'Karte ansehen',
       icon: UtensilsCrossed,
       isFeatured: false,
+      color: '#8f3610',
     },
     {
       title: 'Wein & Sein',
@@ -33,6 +35,7 @@ export default function CulinaryTeaser() {
       linkText: 'Weinkarte',
       icon: Wine,
       isFeatured: true,
+      color: '#ac1715',
     },
     {
       title: 'Catering',
@@ -41,6 +44,7 @@ export default function CulinaryTeaser() {
       linkText: 'Anfragen',
       icon: CateringIcon,
       isFeatured: false,
+      color: '#5b6c1d',
     },
   ];
 
@@ -65,40 +69,32 @@ export default function CulinaryTeaser() {
               <div
                 className={cn(
                   'absolute top-0 left-1/2 -translate-x-1/2 flex h-16 w-16 items-center justify-center rounded-full',
-                  teaser.isFeatured
-                    ? 'bg-primary'
-                    : 'bg-card'
+                  'bg-background'
                 )}
               >
                 <div
                   className={cn(
-                    'flex h-14 w-14 items-center justify-center rounded-full',
-                     teaser.isFeatured
-                      ? 'bg-primary'
-                      : 'border bg-card'
+                    'flex h-14 w-14 items-center justify-center rounded-full'
                   )}
+                  style={{ backgroundColor: teaser.color }}
                 >
                   <teaser.icon
                     className={cn(
-                      'h-7 w-7',
-                      teaser.isFeatured ? 'text-primary-foreground' : 'text-primary'
+                      'h-7 w-7 text-white'
                     )}
                   />
                 </div>
               </div>
               <Card
                 className={cn(
-                  'flex h-full flex-col text-center transition-shadow hover:shadow-xl',
-                  teaser.isFeatured
-                    ? 'bg-foreground text-background'
-                    : 'bg-card'
+                  'flex h-full flex-col text-center transition-shadow hover:shadow-xl text-white'
                 )}
+                style={{ backgroundColor: teaser.color }}
               >
                 <CardHeader className="pt-12">
                   <CardTitle
                     className={cn(
-                      'font-headline text-3xl',
-                      teaser.isFeatured && 'text-accent'
+                      'font-headline text-3xl'
                     )}
                   >
                     {teaser.title}
@@ -106,15 +102,13 @@ export default function CulinaryTeaser() {
                 </CardHeader>
                 <CardContent className="flex-grow px-8">
                   <p
-                    className={cn(
-                      teaser.isFeatured ? 'text-muted' : 'text-muted-foreground'
-                    )}
+                    className={cn('text-white/80')}
                   >
                     {teaser.description}
                   </p>
                 </CardContent>
                 <CardFooter className="flex-col justify-center pb-8">
-                   <Button variant="link" asChild className={cn('font-semibold tracking-widest', teaser.isFeatured ? 'text-background' : 'text-foreground')}>
+                   <Button variant="link" asChild className={cn('font-semibold tracking-widest', 'text-white hover:text-white/90')}>
                      <Link href={teaser.link}>{teaser.linkText}</Link>
                    </Button>
                 </CardFooter>
