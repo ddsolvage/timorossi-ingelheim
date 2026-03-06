@@ -20,19 +20,19 @@ export default function HeroSection() {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
       <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center">
-        <div className="flex-grow flex flex-col items-center justify-center relative z-10">
+        <div className="relative z-10 flex flex-grow flex-col items-center justify-center">
             <h1 className="font-logo text-5xl font-bold [text-shadow:2px_2px_4px_rgba(0,0,0,0.5)] md:text-7xl lg:text-8xl">
               TAPAS, WEIN UND LANGE ABENDE.
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-primary-foreground/90 [text-shadow:1px_1px_2px_rgba(0,0,0,0.5)] md:text-xl">
               Bei Timorossi geht es nicht nur ums Essen. Es geht um gemeinsame Abende, kleine Teller zum Teilen und das Gefühl, für ein paar Stunden in Spanien zu sitzen.
             </p>
-            <Button size="lg" onClick={openModal} className="mt-8">
+            <Button size="lg" onClick={openModal} className="mt-8 h-16 px-10 text-xl">
                 Tisch reservieren
             </Button>
         </div>
-        <div className="absolute bottom-0 w-full transform translate-y-1/2">
-            <div className="relative mx-auto max-w-xl md:max-w-3xl lg:max-w-5xl xl:max-w-6xl">
+        <div className="absolute bottom-0 w-full max-w-xl translate-y-1/2 md:max-w-3xl lg:max-w-5xl xl:max-w-6xl">
+            <div className="relative">
                 <Image
                     src="/images/timorossi-tapas.webp"
                     width={600}
