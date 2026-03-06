@@ -1,3 +1,4 @@
+
 import HeroSection from '@/components/home/hero-section';
 import CulinaryTeaser from '@/components/home/culinary-teaser';
 import GalleryPreview from '@/components/home/gallery-preview';
@@ -76,7 +77,7 @@ export default function Home() {
                   <span className="text-muted-foreground">Ideal für Freunde & Dates</span>
                 </li>
               </ul>
-              <Button asChild variant="link" className="p-0 h-auto text-base text-primary font-semibold group">
+              <Button asChild variant="link" className="p-0 h-auto text-base text-primary group">
                 <Link href="/speisen#kalte-tapas">
                   Tapas auswählen
                   <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
