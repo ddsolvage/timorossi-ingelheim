@@ -34,9 +34,9 @@ export default function Header() {
             <Link
               href={link.href}
               className={cn(
-                'text-sm transition-colors hover:text-primary',
+                'text-sm transition-colors hover:text-foreground',
                 pathname === link.href
-                  ? 'font-bold text-primary underline underline-offset-4'
+                  ? 'font-bold text-foreground underline underline-offset-4'
                   : 'font-medium text-foreground/80'
               )}
               onClick={() => setSheetOpen(false)}
@@ -58,8 +58,8 @@ export default function Header() {
 
   return (
     <header className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        isScrolled ? "border-b border-border/40 bg-background/80 backdrop-blur-sm" : "bg-transparent"
+        "sticky top-0 z-50 w-full transition-all duration-300 bg-gradient-to-r from-[#ea8925] to-[#f2b700]",
+        isScrolled && "border-b border-black/10 backdrop-blur-sm"
       )}>
       <div className="container flex h-20 items-center justify-between">
         <Logo />
@@ -71,7 +71,7 @@ export default function Header() {
 
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon" className="hover:bg-primary/10 hover:text-primary">
+              <Button variant="ghost" size="icon" className="hover:bg-black/10 hover:text-foreground">
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Menü öffnen</span>
               </Button>
