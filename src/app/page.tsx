@@ -150,7 +150,7 @@ export default function Home() {
               <div className="flex justify-between items-end mt-4">
                 <p className="font-mono text-xl font-bold">{block.price}</p>
                 <Button asChild variant="link" className="p-0 h-auto text-white hover:text-white/90">
-                  <Link href={`/speisen#${block.id}`} className="font-semibold group">
+                  <Link href={`/speisen#${block.id}`} className="group">
                     Zum Block
                     <span aria-hidden="true" className="ml-1 transition-transform group-hover:translate-x-1">→</span>
                   </Link>

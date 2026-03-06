@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import {
   Card,
@@ -107,7 +108,7 @@ export default function CulinaryTeaser() {
                   </p>
                 </CardContent>
                 <CardFooter className="flex-col justify-center pb-8">
-                   <Button variant="link" asChild className={cn('font-semibold tracking-widest', 'text-white hover:text-white/90')}>
+                   <Button variant="link" asChild className={cn('tracking-widest', 'text-white hover:text-white/90')}>
                      <Link href={teaser.link}>{teaser.linkText}</Link>
                    </Button>
                 </CardFooter>
