@@ -50,7 +50,7 @@ export default function Header() {
   );
   
   const Logo = () => (
-    <Link href="/" className="inline-block text-primary leading-none" onClick={() => setSheetOpen(false)}>
+    <Link href="/" className="inline-block text-logo leading-none" onClick={() => setSheetOpen(false)}>
       <span className="font-logo text-3xl tracking-wider">TIMOROSSI</span>
     </Link>
   )

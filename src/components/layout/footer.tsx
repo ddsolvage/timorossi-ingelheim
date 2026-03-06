@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="container pt-16 pb-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Link href="/" className="inline-block text-primary leading-none">
+            <Link href="/" className="inline-block text-logo leading-none">
               <span className="font-logo text-3xl tracking-wider">TIMOROSSI</span>
             </Link>
             <p className="mt-4 text-muted-foreground" dangerouslySetInnerHTML={{ __html: CONTACT_INFO.address.replace(' · ', '<br />') }}></p>
