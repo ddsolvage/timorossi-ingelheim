@@ -29,7 +29,7 @@ export default function HeroSection() {
             </p>
         </div>
         <div className="relative w-full transform translate-y-1/2">
-            <div className="relative mx-auto max-w-lg md:max-w-xl lg:max-w-2xl">
+            <div className="relative mx-auto max-w-xl md:max-w-3xl lg:max-w-5xl">
                 <Image
                     src="/images/timorossi-tapas.webp"
                     width={600}
