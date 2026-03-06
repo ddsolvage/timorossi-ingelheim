@@ -8,7 +8,7 @@ export default function HeroSection() {
   const { openModal } = useReservation();
 
   return (
-    <section className="relative h-[90vh] min-h-[600px] w-full text-white mb-40 md:mb-48">
+    <section className="relative h-[90vh] min-h-[600px] w-full text-white mb-56 md:mb-64">
       <Image
         src="/images/timorossi-hero.webp"
         alt="Einladende Ansicht des Restaurant-Innenraums"
