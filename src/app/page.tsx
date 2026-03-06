@@ -1,3 +1,4 @@
+'use client';
 
 import HeroSection from '@/components/home/hero-section';
 import CulinaryTeaser from '@/components/home/culinary-teaser';
@@ -10,6 +11,10 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MENU_BLOCKS } from '@/lib/menu-data';
 import { Check } from "lucide-react";
+import { useState } from 'react';
+import Lightbox from '@/components/layout/lightbox';
+import type { ImagePlaceholder } from '@/lib/placeholder-images';
+
 
 export default function Home() {
   const collageImages = {
@@ -44,6 +49,19 @@ export default function Home() {
     if (!block) return null;
     return { ...block, ...rec };
   });
+  
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const openLightbox = (index: number) => {
+    setSelectedIndex(index);
+    setLightboxOpen(true);
+  };
+  
+  const collageImageArray: (ImagePlaceholder & { caption: string })[] = [];
+  if (collageImages.large) collageImageArray.push({ ...collageImages.large, caption: 'Paella' });
+  if (collageImages.small1) collageImageArray.push({ ...collageImages.small1, caption: 'Garnelen' });
+  if (collageImages.small2) collageImageArray.push({ ...collageImages.small2, caption: 'Burrata' });
 
   return (
     <>
@@ -87,41 +105,53 @@ export default function Home() {
 
             {collageImages.large && collageImages.small1 && collageImages.small2 && (
               <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[450px] lg:h-[500px]">
-                <div className="col-span-1 row-span-2 relative rounded-lg overflow-hidden shadow-md">
+                <div 
+                  className="col-span-1 row-span-2 relative rounded-lg overflow-hidden shadow-md group cursor-pointer"
+                  onClick={() => openLightbox(0)}
+                >
                   <Image
                       src={collageImages.large.imageUrl}
                       alt={collageImages.large.description}
                       fill
-                      className="object-cover"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
                       sizes="(max-width: 1023px) 50vw, 25vw"
                       data-ai-hint={collageImages.large.imageHint}
                       placeholder="blur"
                       blurDataURL={collageImages.large.blurDataURL}
                     />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
-                <div className="col-span-1 row-span-1 relative rounded-lg overflow-hidden shadow-md">
+                <div 
+                  className="col-span-1 row-span-1 relative rounded-lg overflow-hidden shadow-md group cursor-pointer"
+                  onClick={() => openLightbox(1)}
+                >
                   <Image
                       src={collageImages.small1.imageUrl}
                       alt={collageImages.small1.description}
                       fill
-                      className="object-cover"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
                       sizes="(max-width: 1023px) 25vw, 12.5vw"
                       data-ai-hint={collageImages.small1.imageHint}
                       placeholder="blur"
                       blurDataURL={collageImages.small1.blurDataURL}
                     />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
-                <div className="col-span-1 row-span-1 relative rounded-lg overflow-hidden shadow-md">
+                <div 
+                  className="col-span-1 row-span-1 relative rounded-lg overflow-hidden shadow-md group cursor-pointer"
+                  onClick={() => openLightbox(2)}
+                >
                   <Image
                       src={collageImages.small2.imageUrl}
                       alt={collageImages.small2.description}
                       fill
-                      className="object-cover"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
                       sizes="(max-width: 1023px) 25vw, 12.5vw"
                       data-ai-hint={collageImages.small2.imageHint}
                       placeholder="blur"
                       blurDataURL={collageImages.small2.blurDataURL}
                     />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
               </div>
             )}
@@ -143,7 +173,7 @@ export default function Home() {
             >
               <div className="flex-grow">
                 <div className="w-12 h-1 bg-white/80 mb-4" />
-                <p className="text-sm font-semibold text-white/90 mb-2">{block.label}</p>
+                <p className="text-sm text-white/90 mb-2">{block.label}</p>
                 <h3 className="font-headline text-2xl font-bold mb-3">{block.title}</h3>
                 <p className="text-white/80 text-sm mb-4">{block.vibe}</p>
               </div>
@@ -164,6 +194,14 @@ export default function Home() {
       <PaellaNights />
       <GalleryPreview />
       <ContactSnippet />
+      
+      {lightboxOpen && (
+        <Lightbox
+          images={collageImageArray.map(img => ({ src: img.imageUrl, alt: img.description, caption: img.caption }))}
+          selectedIndex={selectedIndex}
+          onClose={() => setLightboxOpen(false)}
+        />
+      )}
     </>
   );
 }
