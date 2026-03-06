@@ -55,7 +55,8 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
             
             <div className="text-left">
-              <h2 className="font-headline text-3xl md:text-4xl font-bold text-foreground mb-6">
+              <span className="text-primary font-logo tracking-wider">UNSERE ATMOSPHÄRE</span>
+              <h2 className="font-headline text-3xl md:text-4xl font-bold text-foreground mt-2 mb-6">
                 Spanien am Tisch.
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed mb-8">
