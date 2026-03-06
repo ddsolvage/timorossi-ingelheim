@@ -29,18 +29,21 @@ export default function Home() {
       vibe: 'Der perfekte Einstieg – einmal quer durch Spanien.',
       label: 'Ideal für den ersten Besuch',
       color: '#ac1715',
+      imageSrc: '/images/timorossi-tapas-clasica.webp',
     },
     {
       blockId: 'tapas-warm-carne',
       vibe: 'Herzhaft, warm, intensiv – Tapas wie in einer spanischen Bar.',
       label: 'Für Fleischliebhaber',
       color: '#f2b700',
+      imageSrc: '/images/timorossi-tapas-carne.webp',
     },
     {
       blockId: 'tapas-warm-vegana',
       vibe: 'Mediterran, frisch, überraschend – komplett pflanzlich.',
       label: 'Vegan & leicht',
       color: '#ac1715',
+      imageSrc: '/images/timorossi-tapas-vegana.webp',
     },
   ];
 
@@ -164,27 +167,39 @@ export default function Home() {
           <h2 className="font-headline text-3xl md:text-4xl font-bold">Unsere Empfehlungen</h2>
           <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Drei kuratierte Auswahlen für einen unvergesslichen Abend.</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {recommendedBlocks.filter((b): b is NonNullable<typeof b> => b !== null).map(block => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-20 md:gap-y-24 max-w-7xl mx-auto mt-24">
+          {recommendedBlocks.filter((b): b is NonNullable<typeof b> & { imageSrc: string } => b !== null && !!b.imageSrc).map(block => (
             <div 
-              key={block.id} 
-              className="p-6 rounded-lg flex flex-col transition-shadow hover:shadow-md text-white"
-              style={{ backgroundColor: block.color }}
+              key={block.id}
+              className="relative"
             >
-              <div className="flex-grow">
-                <div className="w-12 h-1 bg-white/80 mb-4" />
-                <p className="text-sm text-white/90 mb-2">{block.label}</p>
-                <h3 className="font-headline text-2xl font-bold mb-3">{block.title}</h3>
-                <p className="text-white/80 text-sm mb-4">{block.vibe}</p>
+               <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-56 z-10 transform-gpu transition-transform hover:scale-110 duration-300">
+                <Image
+                  src={block.imageSrc}
+                  alt={`Tapas-Empfehlung: ${block.title}`}
+                  width={224}
+                  height={150}
+                  className="drop-shadow-2xl object-contain"
+                />
               </div>
-              <div className="flex justify-between items-end mt-4">
-                <p className="font-mono text-xl font-bold">{block.price}</p>
-                <Button asChild variant="link" className="p-0 h-auto text-white hover:text-white/90">
-                  <Link href={`/speisen#${block.id}`} className="group">
-                    Zum Block
-                    <span aria-hidden="true" className="ml-1 transition-transform group-hover:translate-x-1">→</span>
-                  </Link>
-                </Button>
+              <div 
+                className="p-6 rounded-lg flex flex-col transition-shadow hover:shadow-xl text-white h-full pt-20 text-center"
+                style={{ backgroundColor: block.color }}
+              >
+                <div className="flex-grow">
+                  <p className="text-sm text-white/90 mb-2">{block.label}</p>
+                  <h3 className="font-headline text-2xl font-bold mb-3">{block.title}</h3>
+                  <p className="text-white/80 text-sm mb-4 min-h-[40px]">{block.vibe}</p>
+                </div>
+                <div className="flex justify-between items-end mt-4">
+                  <p className="font-mono text-xl font-bold">{block.price}</p>
+                  <Button asChild variant="link" className="p-0 h-auto text-white hover:text-white/90">
+                    <Link href={`/speisen#${block.id}`} className="group">
+                      Zum Block
+                      <span aria-hidden="true" className="ml-1 transition-transform group-hover:translate-x-1">→</span>
+                    </Link>
+                  </Button>
+                </div>
               </div>
             </div>
           ))}
