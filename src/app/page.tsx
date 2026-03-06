@@ -3,14 +3,155 @@ import CulinaryTeaser from '@/components/home/culinary-teaser';
 import GalleryPreview from '@/components/home/gallery-preview';
 import ContactSnippet from '@/components/home/contact-snippet';
 import PaellaNights from '@/components/home/paella-nights';
-import { Separator } from '@/components/ui/separator';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from "@/components/ui/button";
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { MENU_BLOCKS } from '@/lib/menu-data';
+import { Check } from "lucide-react";
 
 export default function Home() {
+  const collageImages = {
+    large: PlaceHolderImages.find(p => p.id === 'culinary-1'),
+    small1: PlaceHolderImages.find(p => p.id === 'gallery-2'),
+    small2: PlaceHolderImages.find(p => p.id === 'culinary-3'),
+  }
+
+  const recommendationsData = [
+    {
+      blockId: 'tapas-kalt-clasica',
+      vibe: 'Der perfekte Einstieg – einmal quer durch Spanien.',
+      label: 'Ideal für den ersten Besuch',
+    },
+    {
+      blockId: 'tapas-warm-carne',
+      vibe: 'Herzhaft, warm, intensiv – Tapas wie in einer spanischen Bar.',
+      label: 'Für Fleischliebhaber',
+    },
+    {
+      blockId: 'tapas-warm-vegana',
+      vibe: 'Mediterran, frisch, überraschend – komplett pflanzlich.',
+      label: 'Vegan & leicht',
+    },
+  ];
+
+  const recommendedBlocks = recommendationsData.map(rec => {
+    const block = MENU_BLOCKS.find(b => b.id === rec.blockId);
+    if (!block) return null;
+    return { ...block, ...rec };
+  });
+
   return (
     <>
       <HeroSection />
       
       <CulinaryTeaser />
+
+      <section className="bg-secondary/50 py-16 md:py-24">
+        <div className="container max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+            
+            <div className="text-left">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold text-foreground mb-6">
+                Spanien am Tisch.
+              </h2>
+              <p className="text-muted-foreground text-lg leading-relaxed mb-8">
+                Tapas sind nicht “ein Gericht”. Tapas sind ein Abend. Man bestellt zusammen, stellt alles in die Mitte, probiert, teilt und bleibt länger sitzen.
+              </p>
+              <ul className="space-y-4 mb-10">
+                <li className="flex items-start">
+                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <span className="text-muted-foreground">Für den Tisch gemacht</span>
+                </li>
+                <li className="flex items-start">
+                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <span className="text-muted-foreground">Perfekt mit Wein & Drinks</span>
+                </li>
+                <li className="flex items-start">
+                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <span className="text-muted-foreground">Ideal für Freunde & Dates</span>
+                </li>
+              </ul>
+              <Button asChild variant="link" className="p-0 h-auto text-base text-primary font-semibold group">
+                <Link href="/speisen#kalte-tapas">
+                  Tapas auswählen
+                  <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+              </Button>
+            </div>
+
+            {collageImages.large && collageImages.small1 && collageImages.small2 && (
+              <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[450px] lg:h-[500px]">
+                <div className="col-span-1 row-span-2 relative rounded-lg overflow-hidden shadow-md">
+                  <Image
+                      src={collageImages.large.imageUrl}
+                      alt={collageImages.large.description}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1023px) 50vw, 25vw"
+                      data-ai-hint={collageImages.large.imageHint}
+                      placeholder="blur"
+                      blurDataURL={collageImages.large.blurDataURL}
+                    />
+                </div>
+                <div className="col-span-1 row-span-1 relative rounded-lg overflow-hidden shadow-md">
+                  <Image
+                      src={collageImages.small1.imageUrl}
+                      alt={collageImages.small1.description}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1023px) 25vw, 12.5vw"
+                      data-ai-hint={collageImages.small1.imageHint}
+                      placeholder="blur"
+                      blurDataURL={collageImages.small1.blurDataURL}
+                    />
+                </div>
+                <div className="col-span-1 row-span-1 relative rounded-lg overflow-hidden shadow-md">
+                  <Image
+                      src={collageImages.small2.imageUrl}
+                      alt={collageImages.small2.description}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1023px) 25vw, 12.5vw"
+                      data-ai-hint={collageImages.small2.imageHint}
+                      placeholder="blur"
+                      blurDataURL={collageImages.small2.blurDataURL}
+                    />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="container py-16 md:py-24">
+        <div className="text-center mb-12 md:mb-16">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold">Unsere Empfehlungen</h2>
+          <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Drei kuratierte Auswahlen für einen unvergesslichen Abend.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          {recommendedBlocks.filter((b): b is NonNullable<typeof b> => b !== null).map(block => (
+            <div key={block.id} className="bg-card p-6 rounded-lg border border-border flex flex-col transition-shadow hover:shadow-md">
+              <div className="flex-grow">
+                <div className="w-12 h-1 bg-primary mb-4" /> {/* Accent line */}
+                <p className="text-sm font-semibold text-primary mb-2">{block.label}</p>
+                <h3 className="font-headline text-2xl font-bold mb-3">{block.title}</h3>
+                <p className="text-muted-foreground text-sm mb-4">{block.vibe}</p>
+              </div>
+              <div className="flex justify-between items-end mt-4">
+                <p className="font-mono text-xl font-bold">{block.price}</p>
+                <Button asChild variant="link" className="p-0 h-auto text-primary">
+                  <Link href={`/speisen#${block.id}`} className="font-semibold group">
+                    Zum Block
+                    <span aria-hidden="true" className="ml-1 transition-transform group-hover:translate-x-1">→</span>
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <PaellaNights />
       <GalleryPreview />
       <ContactSnippet />
