@@ -87,15 +87,15 @@ export default function Home() {
               <ul className="space-y-4 mb-10">
                 <li className="flex items-start">
                   <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#A3471F' }} />
-                  <span className="text-muted-foreground">Für den Tisch gemacht</span>
+                  <span className="text-foreground">Für den Tisch gemacht</span>
                 </li>
                 <li className="flex items-start">
                   <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#A3471F' }} />
-                  <span className="text-muted-foreground">Perfekt mit Wein & Drinks</span>
+                  <span className="text-foreground">Perfekt mit Wein & Drinks</span>
                 </li>
                 <li className="flex items-start">
                   <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#A3471F' }} />
-                  <span className="text-muted-foreground">Ideal für Freunde & Dates</span>
+                  <span className="text-foreground">Ideal für Freunde & Dates</span>
                 </li>
               </ul>
               <Button asChild style={{ backgroundColor: '#A3471F' }}>
