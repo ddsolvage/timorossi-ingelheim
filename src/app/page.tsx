@@ -98,10 +98,9 @@ export default function Home() {
                   <span className="text-muted-foreground">Ideal für Freunde & Dates</span>
                 </li>
               </ul>
-              <Button asChild variant="link" className="p-0 h-auto text-base group" style={{ color: '#A3471F' }}>
+              <Button asChild style={{ backgroundColor: '#A3471F' }}>
                 <Link href="/speisen#kalte-tapas">
                   Tapas auswählen
-                  <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
                 </Link>
               </Button>
             </div>
