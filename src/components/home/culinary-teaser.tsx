@@ -39,7 +39,7 @@ export default function CulinaryTeaser() {
       color: '#ac1715',
     },
     {
-      title: 'Catering',
+      title: 'Catering & Events',
       description: 'Holen Sie sich das Timorossi-Gefühl nach Hause oder in Ihre Firma. Lukullisch, individuell, besonders.',
       link: '/catering-events',
       linkText: 'Anfragen',
