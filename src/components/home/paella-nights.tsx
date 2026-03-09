@@ -74,7 +74,7 @@ export default function PaellaNights() {
               )}
             </div>
             <div>
-              <span className="text-primary font-logo tracking-wider">UNSER HIGHLIGHT</span>
+              <span className="font-logo tracking-wider" style={{ color: '#556B2F' }}>UNSER HIGHLIGHT</span>
               <h2 className="font-headline text-4xl md:text-5xl font-bold mt-2">
                 Paella-Abende
               </h2>
@@ -83,19 +83,19 @@ export default function PaellaNights() {
               </p>
               <ul className="mt-8 space-y-4">
                 <li className="flex items-start">
-                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#556B2F' }}/>
                   <span>Auf Vorbestellung für Gruppen ab 4 Personen</span>
                 </li>
                 <li className="flex items-start">
-                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#556B2F' }}/>
                   <span>Wahlweise mit Fleisch, Fisch oder vegetarisch</span>
                 </li>
                 <li className="flex items-start">
-                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#556B2F' }}/>
                   <span>Authentischer Geschmack und frische Zutaten</span>
                 </li>
               </ul>
-              <Button size="lg" onClick={openModal} className="mt-10">
+              <Button size="lg" onClick={openModal} className="mt-10" style={{ backgroundColor: '#556B2F' }}>
                 Event anfragen
               </Button>
             </div>
