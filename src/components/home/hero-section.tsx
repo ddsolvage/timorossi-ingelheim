@@ -22,7 +22,7 @@ export default function HeroSection() {
       <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center">
         <div className="relative z-10 flex flex-grow flex-col items-center justify-center">
             <h1 className="font-headline text-5xl [text-shadow:2px_2px_4px_rgba(0,0,0,0.5)] md:text-7xl lg:text-8xl">
-              TAPAS, WEIN UND LANGE ABENDE.
+              Tapas, Wein und lange Abende.
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-primary-foreground/90 [text-shadow:1px_1px_2px_rgba(0,0,0,0.5)] md:text-xl">
               Ein Glas. Zwei Tapas. Und plötzlich sind drei Stunden vergangen.
