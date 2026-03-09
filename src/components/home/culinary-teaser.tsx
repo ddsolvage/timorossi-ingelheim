@@ -40,7 +40,7 @@ export default function CulinaryTeaser() {
     },
     {
       title: 'Catering & Events',
-      description: 'Holen Sie sich das Timorossi-Gefühl nach Hause oder in Ihre Firma. Lukullisch, individuell, besonders.',
+      description: 'Holen Sie sich das Timorossi-Gefühl zu Ihrer Feier – mit Tapas, Paella und mediterraner Atmosphäre.',
       link: '/catering-events',
       linkText: 'Anfragen',
       icon: CateringIcon,
