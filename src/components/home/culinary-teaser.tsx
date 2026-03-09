@@ -27,7 +27,7 @@ export default function CulinaryTeaser() {
       linkText: 'SPEISEKARTE',
       icon: UtensilsCrossed,
       isFeatured: false,
-      color: '#8f3610',
+      color: '#A3471F',
     },
     {
       title: 'Wein & Sein',
