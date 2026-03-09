@@ -19,11 +19,15 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Initial check
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const isHomePage = pathname === '/';
+  const showBackground = !isHomePage || isScrolled;
 
   const NavLinks = ({ className }: { className?: string }) => (
     <nav className={className}>
@@ -33,10 +37,11 @@ export default function Header() {
             <Link
               href={link.href}
               className={cn(
-                'font-logo uppercase tracking-wider text-lg transition-colors text-foreground md:text-white',
+                'font-logo uppercase tracking-wider text-lg transition-colors',
                 pathname === link.href
                   ? 'font-bold underline underline-offset-4'
-                  : 'font-medium opacity-90 hover:opacity-100'
+                  : 'font-medium opacity-90 hover:opacity-100',
+                className?.includes('flex-col') ? 'text-foreground' : (showBackground ? 'text-foreground' : 'text-white')
               )}
               onClick={() => setSheetOpen(false)}
             >
@@ -48,29 +53,31 @@ export default function Header() {
     </nav>
   );
   
-  const Logo = () => (
-    <Link href="/" className="inline-block text-logo leading-none" onClick={() => setSheetOpen(false)}>
-      <span className="font-logo text-3xl tracking-wider">TIMOROSSI</span>
+  const Logo = ({ className }: { className?: string }) => (
+    <Link href="/" className={cn("inline-block leading-none", className)} onClick={() => setSheetOpen(false)}>
+       <span className={cn("font-logo text-3xl tracking-wider", showBackground ? "text-logo" : "text-white")}>TIMOROSSI</span>
     </Link>
   )
 
 
   return (
     <header className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300 bg-gradient-to-r from-[#ea8925] to-[#f2b700]",
-        isScrolled && "border-b border-black/10 backdrop-blur-sm"
+        "sticky top-0 z-50 w-full transition-all duration-300",
+        showBackground ? "bg-background/95 backdrop-blur-sm border-b" : "bg-transparent",
       )}>
       <div className="container flex h-20 items-center justify-between">
         <Logo />
 
-        <NavLinks className="hidden md:flex" />
+        <div className="hidden md:block">
+         <NavLinks />
+        </div>
 
         <div className="flex items-center space-x-2">
-          <Button onClick={openModal} className="hidden md:inline-flex">Tisch reservieren</Button>
+          <Button onClick={openModal} className={cn("hidden md:inline-flex", !showBackground && "bg-white/20 border-white/50 text-white hover:bg-white/30")}>Tisch reservieren</Button>
 
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon" className="hover:bg-black/10 hover:text-foreground">
+              <Button variant="ghost" size="icon" className={cn("hover:bg-black/10", !showBackground ? "text-white hover:text-white hover:bg-white/20" : "hover:text-foreground")}>
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Menü öffnen</span>
               </Button>
@@ -78,8 +85,9 @@ export default function Header() {
             <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
               <div className="flex h-full flex-col">
                  <div className="flex items-center justify-between p-4 -m-4 mb-4 border-b">
-                    <Logo />
-                    
+                    <Link href="/" className="inline-block text-logo leading-none" onClick={() => setSheetOpen(false)}>
+                        <span className="font-logo text-3xl tracking-wider">TIMOROSSI</span>
+                    </Link>
                 </div>
                 <div className="mt-8">
                   <NavLinks className="flex flex-col" />
