@@ -31,7 +31,7 @@ export default function HeroSection() {
               <Button size="lg" onClick={openModal}>
                   Tisch reservieren
               </Button>
-              <Button asChild size="lg" className="bg-[#A3471F] text-white hover:bg-[#8C3B19] shadow-sm">
+              <Button asChild size="lg" className="bg-[#7A1E1E] text-white hover:bg-[#631818] shadow-sm">
                 <Link href="/speisen">Zur Speisekarte</Link>
               </Button>
             </div>
