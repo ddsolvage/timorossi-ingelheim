@@ -24,7 +24,7 @@ export default function CulinaryTeaser() {
       title: 'Küche & Tapas',
       description: 'Traditionelle Tapas, mediterrane Aromen und viele kleine Gerichte, die man am liebsten gemeinsam genießt.',
       link: '/speisen',
-      linkText: 'Karte ansehen',
+      linkText: 'SPEISEKARTE',
       icon: UtensilsCrossed,
       isFeatured: false,
       color: '#8f3610',
