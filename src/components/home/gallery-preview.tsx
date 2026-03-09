@@ -20,7 +20,7 @@ export default function GalleryPreview() {
       { localSrc: '/images/gallery-preview-4.webp', ...galleryPlaceholders[3] },
   ];
   
-  const rotations = ['-rotate-6', 'rotate-2', 'rotate-[7deg]', '-rotate-3'];
+  const rotations = ['sm:-rotate-6', 'sm:rotate-2', 'sm:rotate-[7deg]', 'sm:-rotate-3'];
 
 
   return (
@@ -35,14 +35,14 @@ export default function GalleryPreview() {
           </p>
         </div>
 
-        <div className="mt-20 mb-8 flex h-56 items-center justify-center -space-x-12 sm:h-72 sm:-space-x-16">
+        <div className="mt-20 mb-8 grid grid-cols-2 gap-4 sm:flex sm:h-72 sm:items-center sm:justify-center sm:-space-x-8">
             {galleryImages.map((image, index) =>
             image && image.id ? (
               <div
                 key={image.id}
                 style={{zIndex: index}}
                 className={cn(
-                  "relative aspect-[10/16] w-32 sm:w-48 overflow-hidden rounded-lg shadow-xl transition-transform duration-300 hover:!z-20 hover:scale-110",
+                  "relative aspect-square w-full sm:w-48 overflow-hidden rounded-lg shadow-xl transition-transform duration-300 sm:hover:!z-20 sm:hover:scale-110",
                   rotations[index]
                 )}
               >
@@ -52,9 +52,9 @@ export default function GalleryPreview() {
                   fill
                   className="object-cover"
                   data-ai-hint={image.imageHint}
-                  sizes="(max-width: 640px) 40vw, 25vw"
+                  sizes="(max-width: 640px) 50vw, 12rem"
                   placeholder="blur"
-                  blurDataURL={image.blurDataURL}
+                  blurDataURL={image.blurDataURL!}
                 />
               </div>
             ) : null
