@@ -22,7 +22,7 @@ export default function CulinaryTeaser() {
   const teasers = [
     {
       title: 'Küche & Tapas',
-      description: 'Von der klassischen Paella bis zur modernen Tapas-Kreation. Unsere Karte lebt vom Wandel der Jahreszeiten.',
+      description: 'Traditionelle Tapas, mediterrane Aromen und viele kleine Gerichte, die man am liebsten gemeinsam genießt.',
       link: '/speisen',
       linkText: 'Karte ansehen',
       icon: UtensilsCrossed,
