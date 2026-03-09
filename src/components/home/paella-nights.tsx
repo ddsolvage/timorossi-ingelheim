@@ -84,15 +84,15 @@ export default function PaellaNights() {
               <ul className="mt-8 space-y-4">
                 <li className="flex items-start">
                   <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#556B2F' }}/>
-                  <span>Auf Vorbestellung für Gruppen ab 4 Personen</span>
-                </li>
-                <li className="flex items-start">
-                  <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#556B2F' }}/>
-                  <span>Wahlweise mit Fleisch, Fisch oder vegetarisch</span>
+                  <span>Termine im Sommer</span>
                 </li>
                 <li className="flex items-start">
                   <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#556B2F' }}/>
                   <span>Authentischer Geschmack und frische Zutaten</span>
+                </li>
+                <li className="flex items-start">
+                  <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#556B2F' }}/>
+                  <span>Auch für Gruppen und Events buchbar</span>
                 </li>
               </ul>
               <Button size="lg" onClick={openModal} className="mt-10" style={{ backgroundColor: '#556B2F' }}>
