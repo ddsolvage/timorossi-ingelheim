@@ -31,7 +31,7 @@ export default function CulinaryTeaser() {
     },
     {
       title: 'Wein & Sein',
-      description: 'Ein gutes Glas Wein erzählt vom Boden, der Sonne und dem Winzer. Entdecken Sie unsere kuratierte Auswahl.',
+      description: 'Ein gutes Glas Wein gehört zum Abend dazu. Entdecken Sie ausgewählte Weine, die perfekt zu unseren Tapas passen.',
       link: '/speisen#weine',
       linkText: 'Weinkarte',
       icon: Wine,
