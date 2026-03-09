@@ -28,10 +28,10 @@ export default function HeroSection() {
               Ein Glas. Zwei Tapas. Und plötzlich sind drei Stunden vergangen.
             </p>
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row">
-              <Button size="lg" onClick={openModal} className="h-16 px-10 text-xl">
+              <Button size="lg" onClick={openModal}>
                   Tisch reservieren
               </Button>
-              <Button asChild size="lg" className="h-16 px-10 text-xl bg-[#A3471F] text-white hover:bg-[#8C3B19] shadow-sm">
+              <Button asChild size="lg" className="bg-[#A3471F] text-white hover:bg-[#8C3B19] shadow-sm">
                 <Link href="/speisen">Zur Speisekarte</Link>
               </Button>
             </div>
