@@ -110,7 +110,7 @@ export default function Home() {
             {collageImages.large && collageImages.small1 && collageImages.small2 && (
               <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[450px] lg:h-[500px]">
                 <div 
-                  className="col-span-1 row-span-2 relative rounded-lg overflow-hidden shadow-md group cursor-pointer"
+                  className="col-span-2 row-span-1 relative rounded-lg overflow-hidden shadow-md group cursor-pointer"
                   onClick={() => openLightbox(0)}
                 >
                   <Image
@@ -118,7 +118,7 @@ export default function Home() {
                       alt={collageImages.large.description}
                       fill
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width: 1023px) 50vw, 25vw"
+                      sizes="(max-width: 1023px) 90vw, 50vw"
                       data-ai-hint={collageImages.large.imageHint}
                       placeholder="blur"
                       blurDataURL={collageImages.large.blurDataURL}
@@ -134,7 +134,7 @@ export default function Home() {
                       alt={collageImages.small1.description}
                       fill
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width: 1023px) 25vw, 12.5vw"
+                      sizes="(max-width: 1023px) 45vw, 25vw"
                       data-ai-hint={collageImages.small1.imageHint}
                       placeholder="blur"
                       blurDataURL={collageImages.small1.blurDataURL}
@@ -150,7 +150,7 @@ export default function Home() {
                       alt={collageImages.small2.description}
                       fill
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width: 1023px) 25vw, 12.5vw"
+                      sizes="(max-width: 1023px) 45vw, 25vw"
                       data-ai-hint={collageImages.small2.imageHint}
                       placeholder="blur"
                       blurDataURL={collageImages.small2.blurDataURL}
