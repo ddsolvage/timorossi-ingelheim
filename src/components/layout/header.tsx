@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Menu } from 'lucide-react';
+import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -14,20 +14,7 @@ import { useReservation } from '@/context/reservation-context';
 export default function Header() {
   const pathname = usePathname();
   const [isSheetOpen, setSheetOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const { openModal } = useReservation();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial check
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const isHomePage = pathname === '/';
-  const showBackground = !isHomePage || isScrolled;
 
   const NavLinks = ({ className }: { className?: string }) => (
     <nav className={className}>
@@ -37,11 +24,10 @@ export default function Header() {
             <Link
               href={link.href}
               className={cn(
-                'font-logo uppercase tracking-wider text-lg transition-colors',
+                'font-logo uppercase tracking-wider text-lg transition-colors text-foreground',
                 pathname === link.href
                   ? 'font-bold underline underline-offset-4'
-                  : 'font-medium opacity-90 hover:opacity-100',
-                className?.includes('flex-col') ? 'text-foreground' : (showBackground ? 'text-foreground' : 'text-white')
+                  : 'font-medium opacity-90 hover:opacity-100'
               )}
               onClick={() => setSheetOpen(false)}
             >
@@ -55,16 +41,12 @@ export default function Header() {
   
   const Logo = ({ className }: { className?: string }) => (
     <Link href="/" className={cn("inline-block leading-none", className)} onClick={() => setSheetOpen(false)}>
-       <span className={cn("font-logo text-3xl tracking-wider", showBackground ? "text-logo" : "text-white")}>TIMOROSSI</span>
+       <span className="font-logo text-3xl tracking-wider text-logo">TIMOROSSI</span>
     </Link>
   )
 
-
   return (
-    <header className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        showBackground ? "bg-background/95 backdrop-blur-sm border-b" : "bg-transparent"
-      )}>
+    <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-sm border-b">
       <div className="container flex h-20 items-center justify-between">
         <Logo />
 
@@ -73,11 +55,11 @@ export default function Header() {
         </div>
 
         <div className="flex items-center space-x-2">
-          <Button onClick={openModal} className={cn("hidden md:inline-flex", !showBackground && "bg-white/20 border-white/50 text-white hover:bg-white/30")}>Tisch reservieren</Button>
+          <Button onClick={openModal} className="hidden md:inline-flex">Tisch reservieren</Button>
 
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon" className={cn("hover:bg-black/10", !showBackground ? "text-white hover:text-white hover:bg-white/20" : "hover:text-foreground")}>
+              <Button variant="ghost" size="icon" className="hover:text-foreground">
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Menü öffnen</span>
               </Button>
