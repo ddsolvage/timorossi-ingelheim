@@ -35,7 +35,7 @@ export default function Home() {
       blockId: 'tapas-warm-carne',
       vibe: 'Herzhaft, warm, intensiv – Tapas wie in einer spanischen Bar.',
       label: 'Für Fleischliebhaber',
-      color: '#f2b700',
+      color: '#D28C2C',
       imageSrc: '/images/timorossi-tapas-carne.webp',
     },
     {
