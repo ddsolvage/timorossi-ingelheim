@@ -110,7 +110,7 @@ export default function Home() {
             {collageImages.large && collageImages.small1 && collageImages.small2 && (
               <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[450px] lg:h-[500px]">
                 <div 
-                  className="col-span-2 row-span-1 relative rounded-lg overflow-hidden shadow-md group cursor-pointer"
+                  className="col-span-2 row-span-1 relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer"
                   onClick={() => openLightbox(0)}
                 >
                   <Image
@@ -126,7 +126,7 @@ export default function Home() {
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
                 <div 
-                  className="col-span-1 row-span-1 relative rounded-lg overflow-hidden shadow-md group cursor-pointer"
+                  className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer"
                   onClick={() => openLightbox(1)}
                 >
                   <Image
@@ -142,7 +142,7 @@ export default function Home() {
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
                 <div 
-                  className="col-span-1 row-span-1 relative rounded-lg overflow-hidden shadow-md group cursor-pointer"
+                  className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer"
                   onClick={() => openLightbox(2)}
                 >
                   <Image
