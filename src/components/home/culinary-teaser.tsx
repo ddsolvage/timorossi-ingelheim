@@ -53,8 +53,8 @@ export default function CulinaryTeaser() {
     <section className="py-16 md:py-24">
       <div className="container">
         <div className="text-center">
-          <h2 className="font-logo text-3xl font-bold md:text-4xl">
-            Mediterrane Küche · Raffinierte Tapas · Ausgesuchte Weine
+          <h2 className="font-logo text-3xl md:text-4xl">
+            So schmeckt ein Abend bei Timorossi
           </h2>
         </div>
         <div className="mt-20 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-4">
@@ -62,8 +62,8 @@ export default function CulinaryTeaser() {
             <div
               key={teaser.title}
               className={cn(
-                'relative pt-8',
-                teaser.isFeatured && 'md:-translate-y-10'
+                'relative pt-8 transition-transform duration-300 ease-out group hover:-translate-y-2',
+                teaser.isFeatured && 'md:-translate-y-10 md:hover:-translate-y-12'
               )}
             >
               <div
