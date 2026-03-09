@@ -1,3 +1,4 @@
+
 'use client';
 import Link from 'next/link';
 import {
@@ -53,7 +54,7 @@ export default function CulinaryTeaser() {
     <section className="py-16 md:py-24">
       <div className="container">
         <div className="text-center">
-          <h2 className="font-logo text-3xl md:text-4xl">
+          <h2 className="font-headline text-3xl md:text-4xl">
             So schmeckt ein Abend bei Timorossi
           </h2>
         </div>
