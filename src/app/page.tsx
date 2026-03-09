@@ -1,4 +1,3 @@
-
 'use client';
 
 import HeroSection from '@/components/home/hero-section';
@@ -78,7 +77,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
             
             <div className="text-left">
-              <span className="text-primary font-logo tracking-wider">UNSERE ATMOSPHÄRE</span>
+              <span className="font-logo tracking-wider" style={{ color: '#A3471F' }}>UNSERE ATMOSPHÄRE</span>
               <h2 className="font-headline text-3xl md:text-4xl font-bold text-foreground mt-2 mb-6">
                 Spanien am Tisch.
               </h2>
@@ -87,19 +86,19 @@ export default function Home() {
               </p>
               <ul className="space-y-4 mb-10">
                 <li className="flex items-start">
-                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#A3471F' }} />
                   <span className="text-muted-foreground">Für den Tisch gemacht</span>
                 </li>
                 <li className="flex items-start">
-                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#A3471F' }} />
                   <span className="text-muted-foreground">Perfekt mit Wein & Drinks</span>
                 </li>
                 <li className="flex items-start">
-                  <Check className="h-5 w-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                  <Check className="h-5 w-5 mr-3 mt-1 flex-shrink-0" style={{ color: '#A3471F' }} />
                   <span className="text-muted-foreground">Ideal für Freunde & Dates</span>
                 </li>
               </ul>
-              <Button asChild variant="link" className="p-0 h-auto text-base text-primary group">
+              <Button asChild variant="link" className="p-0 h-auto text-base group" style={{ color: '#A3471F' }}>
                 <Link href="/speisen#kalte-tapas">
                   Tapas auswählen
                   <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
@@ -110,7 +109,8 @@ export default function Home() {
             {collageImages.large && collageImages.small1 && collageImages.small2 && (
               <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[450px] lg:h-[500px]">
                 <div 
-                  className="col-span-2 row-span-1 relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer"
+                  className="col-span-2 row-span-1 relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer"
+                  style={{borderRadius: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)'}}
                   onClick={() => openLightbox(0)}
                 >
                   <Image
@@ -126,7 +126,8 @@ export default function Home() {
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
                 <div 
-                  className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer"
+                  className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer"
+                  style={{borderRadius: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)'}}
                   onClick={() => openLightbox(1)}
                 >
                   <Image
@@ -142,7 +143,8 @@ export default function Home() {
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
                 <div 
-                  className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-2xl group cursor-pointer"
+                  className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer"
+                  style={{borderRadius: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)'}}
                   onClick={() => openLightbox(2)}
                 >
                   <Image
