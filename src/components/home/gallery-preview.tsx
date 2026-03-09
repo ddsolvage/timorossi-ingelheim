@@ -28,7 +28,7 @@ export default function GalleryPreview() {
       <div className="container">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
-            Ein Abend wie in <span className="underline decoration-2 underline-offset-4" style={{ textDecorationColor: '#7a1e1e' }}>Spanien</span>
+            Ein Abend wie in <span className="underline decoration-4 underline-offset-4" style={{ textDecorationColor: '#7a1e1e' }}>Spanien</span>
           </h2>
           <p className="mt-6 text-muted-foreground text-lg">
             Gemeinsame Abende, gute Gespräche und kleine Teller, die man miteinander teilt. Ein Glas Wein, ein voller Tisch – und plötzlich vergeht die Zeit wie im Urlaub.
