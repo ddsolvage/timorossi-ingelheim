@@ -31,7 +31,7 @@ export default function GalleryPreview() {
             Ein Abend wie in Spanien
           </h2>
           <p className="mt-6 text-muted-foreground text-lg">
-            Bei Timorossi geht es nicht nur um Tapas. Es geht um gemeinsame Abende, gute Gespräche und kleine Teller, die man miteinander teilt. Ein Glas Wein, ein voller Tisch – und plötzlich vergeht die Zeit wie im Urlaub.
+            Gemeinsame Abende, gute Gespräche und kleine Teller, die man miteinander teilt. Ein Glas Wein, ein voller Tisch – und plötzlich vergeht die Zeit wie im Urlaub.
           </p>
         </div>
 
