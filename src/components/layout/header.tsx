@@ -28,6 +28,7 @@ export default function Header() {
 
   const isHomePage = pathname === '/';
   const showBackground = !isHomePage || isScrolled;
+  const isAbsolute = isHomePage && !isScrolled;
 
   const NavLinks = ({ className }: { className?: string }) => (
     <nav className={className}>
@@ -62,8 +63,9 @@ export default function Header() {
 
   return (
     <header className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        showBackground ? "bg-background/95 backdrop-blur-sm border-b" : "bg-transparent",
+        "top-0 z-50 w-full transition-all duration-300",
+        isAbsolute ? "absolute" : "sticky",
+        showBackground ? "bg-background/95 backdrop-blur-sm border-b" : "bg-transparent"
       )}>
       <div className="container flex h-20 items-center justify-between">
         <Logo />
