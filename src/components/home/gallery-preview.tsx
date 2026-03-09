@@ -25,20 +25,18 @@ export default function GalleryPreview() {
       <div className="container">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
-            Ingelheims kleines Wohnzimmer
+            Ein Abend wie in Spanien
           </h2>
           <p className="mt-6 text-muted-foreground text-lg">
-            Bei uns im Timorossi geht es um mehr als nur gutes Essen. Es geht um die Freude am Zusammensein, um herzliche Gastfreundschaft und um die kleinen Momente, die das Leben besonders machen. Fühlen Sie sich wie zu Hause – nur mit besserem Wein.
+            Bei Timorossi geht es nicht nur um Tapas. Es geht um gemeinsame Abende, gute Gespräche und kleine Teller, die man miteinander teilt. Ein Glas Wein, ein voller Tisch – und plötzlich vergeht die Zeit wie im Urlaub.
           </p>
         </div>
-        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="mt-12 grid h-auto grid-cols-2 gap-4 md:h-80 md:grid-cols-[3fr_2fr_2fr_3fr]">
           {galleryImages.map((image, index) =>
-            image ? (
+            image && image.id ? (
               <div
                 key={image.id}
-                className={`relative aspect-[3/4] w-full overflow-hidden rounded-lg shadow-lg ${
-                  index === 1 || index === 2 ? 'md:aspect-video' : 'md:aspect-[3/4]'
-                }`}
+                className="relative aspect-[4/5] w-full overflow-hidden rounded-lg shadow-lg md:aspect-auto"
               >
                 <Image
                   src={image.localSrc}
@@ -46,7 +44,7 @@ export default function GalleryPreview() {
                   fill
                   className="object-cover transition-transform duration-300 hover:scale-105"
                   data-ai-hint={image.imageHint}
-                  sizes="(max-width: 768px) 50vw, 25vw"
+                  sizes="(max-width: 768px) 50vw, 30vw"
                   placeholder="blur"
                   blurDataURL={image.blurDataURL}
                 />
