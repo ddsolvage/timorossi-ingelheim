@@ -1,4 +1,4 @@
-
+'use client';
 import Link from 'next/link';
 import {
   Card,
@@ -45,7 +45,7 @@ export default function CulinaryTeaser() {
       linkText: 'Anfragen',
       icon: CateringIcon,
       isFeatured: false,
-      color: '#5b6c1d',
+      color: '#556B2F',
     },
   ];
 
