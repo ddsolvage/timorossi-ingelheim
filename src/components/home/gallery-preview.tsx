@@ -66,7 +66,7 @@ export default function GalleryPreview() {
         </div>
         
         <div className="mt-12 text-center">
-          <Button asChild size="lg">
+          <Button asChild size="lg" style={{ backgroundColor: '#7a1e1e' }}>
             <Link href="/galerie">Mehr Eindrücke</Link>
           </Button>
         </div>
