@@ -198,7 +198,7 @@ export default function Home() {
                   <p className="font-mono text-xl font-bold">{block.price}</p>
                   <Button asChild variant="link" className="p-0 h-auto text-white hover:text-white/90">
                     <Link href={`/speisen#${block.id}`} className="group">
-                      Zum Block
+                      Details
                       <span aria-hidden="true" className="ml-1 transition-transform group-hover:translate-x-1">→</span>
                     </Link>
                   </Button>
