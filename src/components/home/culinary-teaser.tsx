@@ -36,7 +36,7 @@ export default function CulinaryTeaser() {
       linkText: 'Weinkarte',
       icon: Wine,
       isFeatured: true,
-      color: '#ac1715',
+      color: '#7A1E1E',
     },
     {
       title: 'Catering & Events',

@@ -28,7 +28,7 @@ export default function Home() {
       blockId: 'tapas-kalt-clasica',
       vibe: 'Der perfekte Einstieg – einmal quer durch Spanien.',
       label: 'Ideal für den ersten Besuch',
-      color: '#ac1715',
+      color: '#7A1E1E',
       imageSrc: '/images/timorossi-tapas-clasica.webp',
     },
     {
@@ -42,7 +42,7 @@ export default function Home() {
       blockId: 'tapas-warm-vegana',
       vibe: 'Mediterran, frisch, überraschend – komplett pflanzlich.',
       label: 'Vegan & leicht',
-      color: '#ac1715',
+      color: '#7A1E1E',
       imageSrc: '/images/timorossi-tapas-vegana.webp',
     },
   ];
