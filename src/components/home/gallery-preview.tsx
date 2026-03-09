@@ -40,9 +40,13 @@ export default function GalleryPreview() {
             image && image.id ? (
               <div
                 key={image.id}
-                style={{zIndex: index}}
+                style={{
+                  zIndex: index,
+                  borderRadius: '16px',
+                  boxShadow: '0 20px 40px rgba(0,0,0,0.08)',
+                }}
                 className={cn(
-                  "relative aspect-square w-full sm:w-64 overflow-hidden rounded-lg shadow-xl transition-transform duration-300 sm:hover:!z-20 sm:hover:scale-110",
+                  "relative aspect-square w-full sm:w-64 overflow-hidden transition-transform duration-300 sm:hover:!z-20 sm:hover:scale-110",
                   rotations[index]
                 )}
               >
