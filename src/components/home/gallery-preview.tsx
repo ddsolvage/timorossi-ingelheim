@@ -35,14 +35,14 @@ export default function GalleryPreview() {
           </p>
         </div>
 
-        <div className="mt-20 mb-8 grid grid-cols-2 gap-4 sm:flex sm:h-72 sm:items-center sm:justify-center sm:-space-x-8">
+        <div className="mt-20 mb-8 grid grid-cols-2 gap-4 sm:flex sm:h-80 sm:items-center sm:justify-center sm:-space-x-8">
             {galleryImages.map((image, index) =>
             image && image.id ? (
               <div
                 key={image.id}
                 style={{zIndex: index}}
                 className={cn(
-                  "relative aspect-square w-full sm:w-48 overflow-hidden rounded-lg shadow-xl transition-transform duration-300 sm:hover:!z-20 sm:hover:scale-110",
+                  "relative aspect-square w-full sm:w-64 overflow-hidden rounded-lg shadow-xl transition-transform duration-300 sm:hover:!z-20 sm:hover:scale-110",
                   rotations[index]
                 )}
               >
@@ -52,7 +52,7 @@ export default function GalleryPreview() {
                   fill
                   className="object-cover"
                   data-ai-hint={image.imageHint}
-                  sizes="(max-width: 640px) 50vw, 12rem"
+                  sizes="(max-width: 640px) 50vw, 16rem"
                   placeholder="blur"
                   blurDataURL={image.blurDataURL!}
                 />
