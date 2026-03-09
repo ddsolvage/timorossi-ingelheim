@@ -79,7 +79,7 @@ export default function PaellaNights() {
                 Paella-Abende
               </h2>
               <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-                Erleben Sie ein Stück spanische Tradition. Unsere Paella wird für Sie und Ihre Gäste frisch in der großen Pfanne zubereitet – ein geselliges Fest für die Sinne, perfekt zum Teilen.
+                Erleben Sie ein Stück spanische Tradition. Unsere Paella wird frisch in der großen Pfanne zubereitet – ein geselliges Erlebnis zum Teilen.
               </p>
               <ul className="mt-8 space-y-4">
                 <li className="flex items-start">
