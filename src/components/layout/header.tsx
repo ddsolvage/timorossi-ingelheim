@@ -24,7 +24,7 @@ export default function Header() {
             <Link
               href={link.href}
               className={cn(
-                'font-logo uppercase tracking-wider text-lg transition-colors text-foreground',
+                'font-headline uppercase tracking-wider text-lg transition-colors text-foreground',
                 pathname === link.href
                   ? 'font-bold underline underline-offset-4'
                   : 'font-medium opacity-90 hover:opacity-100'
