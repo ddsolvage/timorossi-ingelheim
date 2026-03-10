@@ -153,7 +153,21 @@ export default function SpeisenPage() {
 
       {/* 2. Tapas explanation section */}
       <section id="erklrung" className="container py-16 md:py-24 scroll-mt-32">
-        <Card className="max-w-4xl mx-auto shadow-lg bg-card/80 backdrop-blur-sm">
+        <Card className="relative max-w-4xl mx-auto shadow-lg bg-card/80 backdrop-blur-sm overflow-hidden">
+           <div
+            className="absolute top-0 left-0 w-16 h-16"
+            style={{
+              backgroundColor: 'hsl(var(--logo))',
+              clipPath: 'polygon(0 0, 100% 0, 0 100%)',
+            }}
+          />
+          <div
+            className="absolute bottom-0 right-0 w-12 h-12"
+            style={{
+              backgroundColor: 'hsl(var(--primary))',
+              borderRadius: '100% 0 0 0',
+            }}
+          />
           <CardHeader>
             <CardTitle className="text-center font-headline text-3xl">
               So funktioniert Tapas bei uns
