@@ -136,7 +136,7 @@ export default function SpeisenPage() {
       <section className="border-b">
         <div className="container text-center py-16 md:py-24">
           <h1 className="font-headline text-4xl font-bold md:text-5xl lg:text-6xl">
-            Tapas zum Teilen.
+            Tapas für den Tisch
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg text-muted-foreground leading-relaxed">
             Bei Timorossi bestellt man Tapas für den Tisch.
