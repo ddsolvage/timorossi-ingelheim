@@ -34,7 +34,7 @@ export default function ContactSnippet() {
 
         <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
             <Button size="lg" asChild className="w-full sm:w-auto">
-                <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+                <Link href="https://pages.resmio.com/bistro-timorossi/de" target="_blank">
                   Tisch reservieren
                 </Link>
             </Button>

@@ -39,7 +39,7 @@ export default function MobileCtaBar() {
           </a>
         </Button>
         <Button asChild>
-          <a href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank" rel="noopener noreferrer">
+          <a href="https://pages.resmio.com/bistro-timorossi/de" target="_blank" rel="noopener noreferrer">
             <Calendar className="mr-1 h-4 w-4" />
             Reservieren
           </a>

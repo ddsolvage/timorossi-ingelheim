@@ -147,7 +147,7 @@ export default function SpeisenPage() {
           </p>
           <div className="mt-8">
             <Button size="lg" asChild>
-              <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+              <Link href="https://pages.resmio.com/bistro-timorossi/de" target="_blank">
                 Tisch reservieren
               </Link>
             </Button>
@@ -276,7 +276,7 @@ export default function SpeisenPage() {
             </p>
             <div className="mt-8">
                 <Button size="lg" variant="outline" asChild className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                    <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+                    <Link href="https://pages.resmio.com/bistro-timorossi/de" target="_blank">
                       Tisch reservieren
                     </Link>
                 </Button>

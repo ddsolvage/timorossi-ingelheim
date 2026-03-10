@@ -27,7 +27,7 @@ export default function HeroSection() {
             </p>
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row">
               <Button size="lg" asChild>
-                <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+                <Link href="https://pages.resmio.com/bistro-timorossi/de" target="_blank">
                   Tisch reservieren
                 </Link>
               </Button>

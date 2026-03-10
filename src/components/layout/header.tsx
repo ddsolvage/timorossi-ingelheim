@@ -54,7 +54,7 @@ export default function Header() {
 
         <div className="flex items-center space-x-2">
           <Button asChild className="hidden md:inline-flex">
-            <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+            <Link href="https://pages.resmio.com/bistro-timorossi/de" target="_blank">
               Tisch reservieren
             </Link>
           </Button>

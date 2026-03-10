@@ -32,7 +32,7 @@ export default function KontaktPageComponent() {
           Wir freuen uns auf Ihre Nachricht. Für Tischreservierungen nutzen Sie bitte unser Online-Tool.
         </p>
         <Button asChild variant="link" size="lg" className="mt-2">
-            <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+            <Link href="https://pages.resmio.com/bistro-timorossi/de" target="_blank">
                 Online reservieren
             </Link>
         </Button>
