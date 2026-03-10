@@ -139,8 +139,7 @@ export default function SpeisenPage() {
             Tapas für den Tisch
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg text-muted-foreground leading-relaxed">
-            Bei Timorossi bestellt man Tapas für den Tisch.
-            Mehrere kleine Gerichte werden gemeinsam probiert und geteilt.
+            Bei Timorossi bestellt man Tapas für den Tisch. Kleine Gerichte werden gemeinsam probiert, geteilt und genossen.
           </p>
           <p className="mt-4 max-w-3xl mx-auto text-base text-muted-foreground">
             Wählen Sie eine unserer Tapas-Auswahlen oder stellen Sie sich Ihre eigenen Favoriten zusammen.
