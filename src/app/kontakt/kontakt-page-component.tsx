@@ -17,29 +17,25 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import Link from "next/link";
-import { useReservation } from "@/context/reservation-context";
-import { useEffect } from "react";
 
 export default function KontaktPageComponent() {
   const searchParams = useSearchParams();
-  const anliegen = searchParams.get('anliegen') || 'Reservierung';
+  const anliegen = searchParams.get('anliegen') || 'Catering';
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONTACT_INFO.name}, ${CONTACT_INFO.address}`)}`;
-  const { openModal } = useReservation();
-
-  useEffect(() => {
-    if (window.location.hash === '#reservierung') {
-      openModal();
-    }
-  }, [openModal]);
 
 
   return (
     <div className="container py-12 md:py-20">
       <header className="text-center mb-12">
-        <h1 className="font-headline text-4xl font-bold md:text-5xl">Kontakt & Reservierung</h1>
+        <h1 className="font-headline text-4xl font-bold md:text-5xl">Kontakt & Anfragen</h1>
         <p className="mt-4 max-w-3xl mx-auto text-muted-foreground">
-          Wir freuen uns auf Ihre Nachricht, Ihren Anruf oder Ihren Besuch. Die Kunst zu genießen beginnt hier.
+          Wir freuen uns auf Ihre Nachricht. Für Tischreservierungen nutzen Sie bitte unser Online-Tool.
         </p>
+        <Button asChild variant="link" size="lg" className="mt-2">
+            <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+                Online reservieren
+            </Link>
+        </Button>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
@@ -66,8 +62,7 @@ export default function KontaktPageComponent() {
                     <SelectValue placeholder="Bitte wählen..." />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Reservierung">Reservierung</SelectItem>
-                    <SelectItem value="Catering">Catering</SelectItem>
+                    <SelectItem value="Catering">Catering & Events</SelectItem>
                     <SelectItem value="Sonstiges">Sonstiges</SelectItem>
                   </SelectContent>
                 </Select>
@@ -124,4 +119,3 @@ export default function KontaktPageComponent() {
     </div>
   );
 }
-

@@ -4,13 +4,12 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
-import { useReservation } from '@/context/reservation-context';
 import { Check } from 'lucide-react';
 import { useState } from 'react';
 import Lightbox from '@/components/layout/lightbox';
+import Link from 'next/link';
 
 export default function PaellaNights() {
-  const { openModal } = useReservation();
   const paellaImage = PlaceHolderImages.find((img) => img.id === 'culinary-1');
   const secondImage = PlaceHolderImages.find((img) => img.id === 'gallery-4');
 
@@ -95,8 +94,10 @@ export default function PaellaNights() {
                   <span>Auch für Gruppen und Events buchbar</span>
                 </li>
               </ul>
-              <Button size="lg" onClick={openModal} className="mt-10" style={{ backgroundColor: '#556B2F' }}>
-                Event anfragen
+              <Button asChild size="lg" className="mt-10" style={{ backgroundColor: '#556B2F' }}>
+                <Link href="/kontakt?anliegen=Catering">
+                  Event anfragen
+                </Link>
               </Button>
             </div>
           </div>

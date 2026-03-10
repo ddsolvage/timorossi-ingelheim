@@ -5,11 +5,11 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { MENU_BLOCKS, DESSERT_ITEMS } from '@/lib/menu-data';
 import type { MenuBlock } from '@/lib/menu-data';
 import { Separator } from '@/components/ui/separator';
-import { useReservation } from '@/context/reservation-context';
 import { Wine, Info } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 function MenuBlockCard({ block }: { block: MenuBlock }) {
   return (
@@ -127,8 +127,6 @@ const SubNav = () => {
 
 // Main Page Component
 export default function SpeisenPage() {
-  const { openModal } = useReservation();
-  
   const kalteBlocks = MENU_BLOCKS.filter(b => b.temp === 'cold');
   const warmeBlocks = MENU_BLOCKS.filter(b => b.temp === 'warm');
 
@@ -148,8 +146,10 @@ export default function SpeisenPage() {
             Wählen Sie eine unserer Tapas-Auswahlen oder stellen Sie sich Ihre eigenen Favoriten zusammen.
           </p>
           <div className="mt-8">
-            <Button size="lg" onClick={openModal}>
-              Tisch reservieren
+            <Button size="lg" asChild>
+              <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+                Tisch reservieren
+              </Link>
             </Button>
           </div>
         </div>
@@ -275,8 +275,10 @@ export default function SpeisenPage() {
                 Unsere Weinkarte umfasst über 40 Positionen. Fragen Sie uns nach der perfekten Empfehlung zu Ihren Tapas.
             </p>
             <div className="mt-8">
-                <Button size="lg" variant="outline" onClick={openModal} className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                    Tisch reservieren
+                <Button size="lg" variant="outline" asChild className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+                    <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+                      Tisch reservieren
+                    </Link>
                 </Button>
             </div>
         </div>

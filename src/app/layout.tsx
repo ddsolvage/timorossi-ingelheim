@@ -5,8 +5,6 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import MobileCtaBar from '@/components/layout/mobile-cta-bar';
 import { CONTACT_INFO } from '@/lib/constants';
-import { ReservationProvider } from '@/context/reservation-context';
-import ReservationModal from '@/components/layout/reservation-modal';
 import { Fraunces, Inter, Anton } from 'next/font/google';
 
 const fraunces = Fraunces({
@@ -97,16 +95,13 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <ReservationProvider>
-          <div className="relative flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          <MobileCtaBar />
-          <ReservationModal />
-          <Toaster />
-        </ReservationProvider>
+        <div className="relative flex min-h-screen flex-col">
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
+        <MobileCtaBar />
+        <Toaster />
       </body>
     </html>
   );

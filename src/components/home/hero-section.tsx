@@ -2,10 +2,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { useReservation } from '@/context/reservation-context';
 
 export default function HeroSection() {
-  const { openModal } = useReservation();
 
   return (
     <section className="relative h-[calc(100vh-5rem)] w-full text-white mb-28 md:mb-64">
@@ -28,8 +26,10 @@ export default function HeroSection() {
               Ein Glas. Zwei Tapas. Und plötzlich sind drei Stunden vergangen.
             </p>
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row">
-              <Button size="lg" onClick={openModal}>
+              <Button size="lg" asChild>
+                <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
                   Tisch reservieren
+                </Link>
               </Button>
               <Button asChild size="lg" className="bg-[#7A1E1E] text-white hover:bg-[#631818] shadow-sm">
                 <Link href="/speisen">Zur Speisekarte</Link>

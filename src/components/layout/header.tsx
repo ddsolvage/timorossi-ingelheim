@@ -9,12 +9,10 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { NAV_LINKS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
-import { useReservation } from '@/context/reservation-context';
 
 export default function Header() {
   const pathname = usePathname();
   const [isSheetOpen, setSheetOpen] = useState(false);
-  const { openModal } = useReservation();
 
   const NavLinks = ({ className }: { className?: string }) => (
     <nav className={className}>
@@ -55,7 +53,11 @@ export default function Header() {
         </div>
 
         <div className="flex items-center space-x-2">
-          <Button onClick={openModal} className="hidden md:inline-flex">Tisch reservieren</Button>
+          <Button asChild className="hidden md:inline-flex">
+            <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+              Tisch reservieren
+            </Link>
+          </Button>
 
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild className="md:hidden">

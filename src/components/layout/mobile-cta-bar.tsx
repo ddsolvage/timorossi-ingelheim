@@ -2,13 +2,12 @@
 import { Phone, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CONTACT_INFO } from '@/lib/constants';
-import { useReservation } from '@/context/reservation-context';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 export default function MobileCtaBar() {
-  const { openModal } = useReservation();
   const pathname = usePathname();
   const isHomePage = pathname === '/';
   
@@ -39,9 +38,11 @@ export default function MobileCtaBar() {
             Anrufen
           </a>
         </Button>
-        <Button onClick={openModal}>
-          <Calendar className="mr-1 h-4 w-4" />
-          Reservieren
+        <Button asChild>
+          <a href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank" rel="noopener noreferrer">
+            <Calendar className="mr-1 h-4 w-4" />
+            Reservieren
+          </a>
         </Button>
       </div>
     </div>

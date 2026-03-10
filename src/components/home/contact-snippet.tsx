@@ -3,10 +3,8 @@ import Link from 'next/link';
 import { CONTACT_INFO } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { MapPin, Phone, Mail } from 'lucide-react';
-import { useReservation } from '@/context/reservation-context';
 
 export default function ContactSnippet() {
-  const { openModal } = useReservation();
   
   return (
     <section className="border-t py-16 md:py-24">
@@ -35,8 +33,10 @@ export default function ContactSnippet() {
         </div>
 
         <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
-            <Button size="lg" onClick={openModal} className="w-full sm:w-auto">
-                Tisch reservieren
+            <Button size="lg" asChild className="w-full sm:w-auto">
+                <Link href="https://www.opentable.de/r/timorossi-ingelheim-am-rhein" target="_blank">
+                  Tisch reservieren
+                </Link>
             </Button>
              <Button size="lg" variant="outline" asChild className="w-full sm:w-auto">
                 <Link href="/anfahrtsplan">Anfahrt planen</Link>
