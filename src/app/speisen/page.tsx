@@ -148,13 +148,6 @@ export default function SpeisenPage() {
           <p className="mt-4 max-w-3xl mx-auto text-base text-primary-foreground/90">
             Wählen Sie eine unserer Tapas-Auswahlen oder stellen Sie sich Ihre eigenen Favoriten zusammen.
           </p>
-          <div className="mt-8">
-            <Button size="lg" asChild>
-              <Link href="https://pages.resmio.com/bistro-timorossi/de" target="_blank">
-                Tisch reservieren
-              </Link>
-            </Button>
-          </div>
         </div>
       </section>
 
