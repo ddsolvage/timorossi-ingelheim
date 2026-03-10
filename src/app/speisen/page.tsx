@@ -133,15 +133,19 @@ export default function SpeisenPage() {
   return (
     <>
       {/* 1. Hero Section */}
-      <section className="border-b">
-        <div className="container text-center py-16 md:py-24">
+      <section
+        className="relative border-b bg-cover bg-center text-white"
+        style={{ backgroundImage: "url('/images/timorossi-speisekarte.webp')" }}
+      >
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10 text-center py-16 md:py-24">
           <h1 className="font-headline text-4xl font-bold md:text-5xl lg:text-6xl">
             Tapas für den Tisch
           </h1>
-          <p className="mt-6 max-w-3xl mx-auto text-lg text-muted-foreground leading-relaxed">
+          <p className="mt-6 max-w-3xl mx-auto text-lg text-primary-foreground/90 leading-relaxed">
             Bei Timorossi bestellt man Tapas für den Tisch. Kleine Gerichte werden gemeinsam probiert, geteilt und genossen.
           </p>
-          <p className="mt-4 max-w-3xl mx-auto text-base text-muted-foreground">
+          <p className="mt-4 max-w-3xl mx-auto text-base text-primary-foreground/90">
             Wählen Sie eine unserer Tapas-Auswahlen oder stellen Sie sich Ihre eigenen Favoriten zusammen.
           </p>
           <div className="mt-8">
