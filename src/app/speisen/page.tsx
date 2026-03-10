@@ -242,6 +242,24 @@ export default function SpeisenPage() {
               </div>
             </div>
 
+            <div className="bg-card p-6 rounded-lg border md:col-span-2">
+              <h3 className="font-headline text-2xl">DELICIA</h3>
+              <p className="text-sm text-muted-foreground mt-2">Besondere Empfehlungen des Hauses.</p>
+              <Separator className="my-4" />
+              <div className="space-y-3">
+                <div className="flex justify-between items-baseline text-sm">
+                    <p className="text-muted-foreground">Gambas al ajillo frisch aus der Pfanne mit Aioli und Brot</p>
+                    <div className="flex-1 border-b border-dotted mx-2"></div>
+                    <p className="font-mono text-foreground">16,50 €</p>
+                </div>
+                <div className="flex justify-between items-baseline text-sm">
+                    <p className="text-muted-foreground">Große Portion Patatas Bravas in roter Mojosauce</p>
+                    <div className="flex-1 border-b border-dotted mx-2"></div>
+                    <p className="font-mono text-foreground">8,50 €</p>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
