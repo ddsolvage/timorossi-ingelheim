@@ -272,6 +272,21 @@ export const MENU_BLOCKS: MenuBlock[] = [
     short_de: '',
   },
   {
+    id: 'tapas-warm-vegetariana',
+    title: 'VEGETARIANA',
+    temp: 'warm',
+    price: '33,50 €',
+    items: [
+      { text: 'Ziegenkäse mit Honig gratiniert' },
+      { text: 'Artischockenherzen mit Aioli überbacken' },
+      { text: 'Avocadowedges und Curry-Mango-Dip' },
+      { text: 'Champiñones à la plancha' },
+      { text: 'Patas bravas mit roter Mojo' },
+      { text: 'Aioli & Brot' }
+    ],
+    short_de: '',
+  },
+  {
     id: 'tapas-warm-vegana',
     title: 'VEGANA',
     temp: 'warm',
