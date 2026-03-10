@@ -13,7 +13,6 @@ export interface Dish {
 
 export interface MenuItem {
   text: string;
-  tooltip?: string;
 }
 
 export interface MenuBlock {
@@ -203,7 +202,7 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Pan con tomate mit Anchovis' },
       { text: 'Salat von Flusskrebsen' },
       { text: 'Mediterraner Pulpo-Salat' },
-      { text: 'Boquerones in Petersilie-Knoblauch', tooltip: 'Sardellenfilets in Knoblauch und Petersilie.' },
+      { text: 'Boquerones in Petersilie-Knoblauch' },
       { text: 'Lachstatar auf Guacamole' },
       { text: 'Räucherfisch-Kartoffelcreme mit Riesengarnele' },
       { text: 'Thunfischcreme' },
@@ -237,7 +236,7 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Bacalao auf Paellareis mit Paprikasalsa' },
       { text: 'Gambas al ajillo' },
       { text: 'Pulpo gegrillt auf Kartoffelstampf' },
-      { text: 'Chipirones fritos & Aioli', tooltip: 'Kleine frittierte Tintenfische, serviert mit Aioli.' },
+      { text: 'Chipirones fritos & Aioli' },
       { text: 'Papas arrugadas mit grüner Mojo' },
       { text: 'Zitronenaioli & Brot' }
     ],
@@ -312,7 +311,7 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Pimientos de Padrón' },
       { text: 'Estofado vom Lamm' },
       { text: 'Rabas de calamar' },
-      { text: 'Morcilla auf karamellisierten Zwiebeln', tooltip: 'Spanische Blutwurst, kräftig und würzig.' },
+      { text: 'Morcilla auf karamellisierten Zwiebeln' },
       { text: 'Croquetas mit Chimichurri' },
       { text: 'Aioli & Brot' }
     ],
@@ -324,8 +323,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
     temp: 'warm',
     price: '34,50 €',
     items: [
-      { text: 'Carrillada – geschmorte Rinderbäckchen', tooltip: 'Langsam geschmorte Rinderbäckchen, sehr zart.' },
-      { text: 'Fabada española – weiße Bohnen mit Chorizo', tooltip: 'Spanischer Bohneneintopf mit Chorizo.' },
+      { text: 'Carrillada – geschmorte Rinderbäckchen' },
+      { text: 'Fabada española – weiße Bohnen mit Chorizo' },
       { text: 'Thunfischsteak auf Erbsensalmorejo' },
       { text: 'Champiñones à la plancha' },
       { text: 'Croquetas de Jamón' },

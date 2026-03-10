@@ -5,9 +5,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { MENU_BLOCKS, DESSERT_ITEMS } from '@/lib/menu-data';
 import type { MenuBlock } from '@/lib/menu-data';
 import { Separator } from '@/components/ui/separator';
-import { Wine, Info } from "lucide-react";
+import { Wine } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
@@ -25,30 +24,16 @@ function MenuBlockCard({ block }: { block: MenuBlock }) {
       </CardHeader>
       <CardContent className="flex-grow pt-0">
         <Separator className="mb-6"/>
-        <TooltipProvider delayDuration={100}>
           <ul className="space-y-4 leading-relaxed">
             {block.items.map((item, index) => (
               <li key={index} className="flex items-start">
                 <span className="text-primary mr-3 mt-1.5 text-xs">●</span>
                 <span className="text-muted-foreground">
                   {item.text}
-                  {item.tooltip && (
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <button className="inline-flex align-middle ml-2 -translate-y-px p-0 border-none bg-transparent cursor-pointer">
-                          <Info className="h-4 w-4 text-muted-foreground/60 hover:text-primary transition-colors" />
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>{item.tooltip}</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  )}
                 </span>
               </li>
             ))}
           </ul>
-        </TooltipProvider>
       </CardContent>
     </Card>
   );
