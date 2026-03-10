@@ -75,7 +75,7 @@ export default function PaellaNights() {
             </div>
             <div>
               <span className="font-logo tracking-wider" style={{ color: '#556B2F' }}>UNSER HIGHLIGHT</span>
-              <h2 className="font-headline text-4xl md:text-5xl font-bold mt-2">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold mt-2">
                 Paella-Abende
               </h2>
               <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
