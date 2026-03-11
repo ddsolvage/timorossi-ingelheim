@@ -98,15 +98,13 @@ export default function Home() {
     <>
       <HeroSection />
 
-      <section className="relative z-10 w-full py-10 -mt-40">
+      <section className="relative z-10 w-full -mt-40">
         <Carousel
           plugins={[plugin.current]}
           className="w-full"
           opts={{
               loop: true,
           }}
-          onMouseEnter={plugin.current.stop}
-          onMouseLeave={plugin.current.reset}
         >
           <CarouselContent className="-ml-4">
               {carouselImages.map((image, index) => (
