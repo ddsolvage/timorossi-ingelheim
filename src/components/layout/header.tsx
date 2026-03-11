@@ -38,8 +38,11 @@ export default function Header() {
   );
   
   const Logo = ({ className }: { className?: string }) => (
-    <Link href="/" className={cn("inline-block leading-none", className)} onClick={() => setSheetOpen(false)}>
-       <span className="font-logo text-3xl tracking-wider text-logo">TIMOROSSI</span>
+    <Link href="/" className={cn("inline-block", className)} onClick={() => setSheetOpen(false)}>
+       <div className="flex flex-col items-start leading-tight">
+        <span className="font-body text-lg font-normal tracking-wide text-foreground">Tapas & Vino</span>
+        <span className="font-logo text-3xl tracking-wider text-logo -mt-1">TIMOROSSI</span>
+       </div>
     </Link>
   )
 
@@ -69,9 +72,7 @@ export default function Header() {
             <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
               <div className="flex h-full flex-col">
                  <div className="flex items-center justify-between p-4 -m-4 mb-4 border-b">
-                    <Link href="/" className="inline-block text-logo leading-none" onClick={() => setSheetOpen(false)}>
-                        <span className="font-logo text-3xl tracking-wider">TIMOROSSI</span>
-                    </Link>
+                    <Logo />
                 </div>
                 <div className="mt-8">
                   <NavLinks className="flex flex-col" />
