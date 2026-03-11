@@ -98,7 +98,7 @@ export default function Home() {
     <div className="-mt-20">
       <HeroSection />
 
-      <section className="relative z-10 w-full -mt-40">
+      <section className="relative z-10 w-full md:-mt-40 -mt-24">
         <Carousel
           plugins={[plugin.current]}
           className="w-full"
