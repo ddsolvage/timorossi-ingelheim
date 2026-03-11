@@ -5,7 +5,7 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import MobileCtaBar from '@/components/layout/mobile-cta-bar';
 import { CONTACT_INFO } from '@/lib/constants';
-import { Fraunces, Inter, Anton } from 'next/font/google';
+import { Fraunces, Inter, Anton, Mulish } from 'next/font/google';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -24,6 +24,13 @@ const anton = Anton({
   weight: '400',
   display: 'swap',
   variable: '--font-anton',
+});
+
+const mulish = Mulish({
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+  variable: '--font-mulish',
 });
 
 const title = 'Timorossi - Spanisches Restaurant in Ingelheim';
@@ -87,7 +94,7 @@ export default function RootLayout({
   };
   
   return (
-    <html lang="de" className={`${fraunces.variable} ${inter.variable} ${anton.variable} scroll-smooth`}>
+    <html lang="de" className={`${fraunces.variable} ${inter.variable} ${anton.variable} ${mulish.variable} scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"

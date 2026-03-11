@@ -21,7 +21,7 @@ export default {
         headline: ['var(--font-fraunces)', 'serif'],
         logo: ['var(--font-anton)', 'sans-serif'],
         code: ['monospace'],
-        'codec-pro': ['"Codec Pro"', 'sans-serif'],
+        'codec-pro': ['var(--font-mulish)', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
