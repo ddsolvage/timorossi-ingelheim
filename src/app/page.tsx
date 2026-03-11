@@ -11,8 +11,14 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MENU_BLOCKS } from '@/lib/menu-data';
 import { Check } from "lucide-react";
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Lightbox from '@/components/layout/lightbox';
+import Autoplay from "embla-carousel-autoplay"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel"
 
 export default function Home() {
   const collageImages = {
@@ -77,9 +83,48 @@ export default function Home() {
   
   const allCollageImages = [collageImages.large, collageImages.small1, collageImages.small2];
 
+  const plugin = useRef(
+    Autoplay({ delay: 3000, stopOnInteraction: false })
+  )
+
+  const carouselImages = [
+    { src: "/images/timorossi-tapas-shrimps.webp", alt: "Tapas mit Garnelen" },
+    { src: "/images/timorossi-tapas-bratkartoffeln.webp", alt: "Bratkartoffel-Tapas" },
+    { src: "/images/timorossi-tapas-honighähnchen.webp", alt: "Tapas mit Honighähnchen" },
+    { src: "/images/timorossi-tapas-kroketten.webp", alt: "Tapas-Kroketten" },
+  ];
+
   return (
     <>
       <HeroSection />
+
+      <section className="py-10 bg-background">
+        <div className="container">
+            <Carousel
+              plugins={[plugin.current]}
+              className="w-full"
+              opts={{
+                  loop: true,
+              }}
+              onMouseEnter={plugin.current.stop}
+              onMouseLeave={plugin.current.reset}
+            >
+              <CarouselContent className="-ml-4">
+                  {carouselImages.map((image, index) => (
+                  <CarouselItem key={index} className="pl-4 basis-full md:basis-1/2">
+                      <Image
+                          src={image.src}
+                          width={960}
+                          height={540}
+                          alt={image.alt}
+                          className="w-full aspect-[16/9] object-cover rounded-xl shadow-lg"
+                      />
+                  </CarouselItem>
+                  ))}
+              </CarouselContent>
+            </Carousel>
+        </div>
+      </section>
       
       <CulinaryTeaser />
 
