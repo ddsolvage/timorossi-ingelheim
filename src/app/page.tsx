@@ -95,7 +95,7 @@ export default function Home() {
   ];
 
   return (
-    <>
+    <div className="-mt-20">
       <HeroSection />
 
       <section className="relative z-10 w-full -mt-40">
@@ -264,6 +264,6 @@ export default function Home() {
           onClose={() => setLightboxOpen(false)}
         />
       )}
-    </>
+    </div>
   );
 }
