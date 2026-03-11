@@ -23,6 +23,8 @@ export interface MenuBlock {
   items: MenuItem[];
   short_de: string;
   sharing_hint?: string;
+  description: string;
+  imageId: string;
 }
 
 export interface Dessert {
@@ -192,6 +194,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Aioli & Brot' }
     ],
     short_de: '',
+    description: 'Perfekter Einstieg - Einmal quer durch Spanien.',
+    imageId: 'culinary-1'
   },
   {
     id: 'tapas-kalt-pescado',
@@ -209,6 +213,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Zitronenaioli & Brot' }
     ],
     short_de: '',
+    description: 'Frisch & maritim: Eine Reise zu den Küsten Spaniens.',
+    imageId: 'gallery-2'
   },
   {
     id: 'tapas-kalt-vegetariana',
@@ -226,6 +232,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Trüffelaioli & Brot' }
     ],
     short_de: '',
+    description: 'Gartenfrisch & kreativ: Vegetarische Vielfalt neu entdeckt.',
+    imageId: 'culinary-3'
   },
   {
     id: 'tapas-warm-pescado',
@@ -241,6 +249,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Zitronenaioli & Brot' }
     ],
     short_de: '',
+    description: 'Aus dem Meer auf den Tisch: Warme Delikatessen für Fischliebhaber.',
+    imageId: 'gallery-2'
   },
   {
     id: 'tapas-warm-carne',
@@ -255,6 +265,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Aioli & Brot' }
     ],
     short_de: '',
+    description: 'Herzhaft & kräftig: Fleischgenuss nach traditioneller Art.',
+    imageId: 'culinary-1'
   },
     {
     id: 'tapas-warm-mediterranea',
@@ -269,6 +281,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Aioli & Brot' }
     ],
     short_de: '',
+    description: 'Sonnengereift & würzig: Die Aromen des Mittelmeers.',
+    imageId: 'gallery-4'
   },
   {
     id: 'tapas-warm-vegetariana',
@@ -284,6 +298,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Aioli & Brot' }
     ],
     short_de: '',
+    description: 'Warm & wohltuend: Vegetarische Gerichte voller Geschmack.',
+    imageId: 'culinary-3'
   },
   {
     id: 'tapas-warm-vegana',
@@ -300,6 +316,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Brot' }
     ],
     short_de: '',
+    description: 'Rein pflanzlich, voller Geschmack: Vegane Tapas, die begeistern.',
+    imageId: 'art-2'
   },
     {
     id: 'tapas-warm-espanola',
@@ -316,6 +334,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Aioli & Brot' }
     ],
     short_de: '',
+    description: 'Traditionell & authentisch: Echte spanische Klassiker.',
+    imageId: 'gallery-1'
   },
   {
     id: 'tapas-warm-andalucia',
@@ -331,6 +351,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
       { text: 'Aioli & Brot' }
     ],
     short_de: '',
+    description: 'Feurig & leidenschaftlich: Der Geschmack Andalusiens.',
+    imageId: 'gallery-3'
   },
 ];
 

@@ -1,50 +1,25 @@
+
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MENU_BLOCKS, DESSERT_ITEMS } from '@/lib/menu-data';
 import type { MenuBlock } from '@/lib/menu-data';
 import { Separator } from '@/components/ui/separator';
-import { Wine } from "lucide-react";
+import { Wine, Cake } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
-
-function MenuBlockCard({ block }: { block: MenuBlock }) {
-  return (
-    <Card id={block.id} className="flex flex-col h-full bg-card shadow-sm rounded-lg overflow-hidden scroll-mt-32">
-      <CardHeader className="pb-4">
-        <Badge variant="outline" className="w-fit font-normal text-xs mb-2">
-            {block.temp === 'cold' ? 'Kalt' : 'Warm'}
-        </Badge>
-        <div className="flex justify-between items-baseline gap-4">
-          <CardTitle className="font-headline text-2xl md:text-3xl text-primary">{block.title}</CardTitle>
-          <p className="font-mono text-lg font-bold text-foreground shrink-0">{block.price}</p>
-        </div>
-      </CardHeader>
-      <CardContent className="flex-grow pt-0">
-        <Separator className="mb-6"/>
-          <ul className="space-y-4 leading-relaxed">
-            {block.items.map((item, index) => (
-              <li key={index} className="flex items-start">
-                <span className="text-primary mr-3 mt-1.5 text-xs">●</span>
-                <span className="text-muted-foreground">
-                  {item.text}
-                </span>
-              </li>
-            ))}
-          </ul>
-      </CardContent>
-    </Card>
-  );
-}
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import type { ImagePlaceholder } from '@/lib/placeholder-images';
 
 const SubNav = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const sections = [
     { id: 'kalte-tapas', label: 'Kalte Tapas' },
     { id: 'warme-tapas', label: 'Warme Tapas' },
-    { id: 'einzeltapas', label: 'Einzeltapas' },
+    { id: 'einzeltapas', label: 'Einzeln & Kombiniert' },
     { id: 'dessert', label: 'Dessert' },
   ];
   const observer = useRef<IntersectionObserver | null>(null);
@@ -117,7 +92,6 @@ export default function SpeisenPage() {
 
   return (
     <>
-      {/* 1. Hero Section */}
       <section
         className="relative border-b bg-cover bg-center text-white"
         style={{ backgroundImage: "url('/images/timorossi-speisekarte.webp')" }}
@@ -133,7 +107,6 @@ export default function SpeisenPage() {
         </div>
       </section>
 
-      {/* 2. Tapas explanation section */}
       <section id="erklrung" className="container py-16 md:py-24 scroll-mt-32">
         <Card className="relative max-w-4xl mx-auto shadow-lg bg-card/80 backdrop-blur-sm overflow-hidden">
            <div
@@ -174,93 +147,165 @@ export default function SpeisenPage() {
       
       <SubNav />
 
-      {/* 3. Kalte Tapas */}
       <section id="kalte-tapas" className="container pt-16 md:pt-24 scroll-mt-32">
         <div className="text-center mb-12 md:mb-16">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Kalte Tapas</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Beginnen Sie Ihr Geschmackserlebnis mit unseren frischen und leichten kalten Tapas-Blöcken.</p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {kalteBlocks.map(block => (
-              <MenuBlockCard key={block.id} block={block} />
-            ))}
+        <div className="space-y-24 md:space-y-32">
+          {kalteBlocks.map((block, index) => {
+            const image = PlaceHolderImages.find(p => p.id === block.imageId);
+            if (!image) return null;
+
+            const imageContent = (
+              <div className="relative w-full h-80 md:h-full rounded-2xl overflow-hidden shadow-2xl group">
+                  <Image src={image.imageUrl} alt={image.description} fill className="object-cover" data-ai-hint={image.imageHint} placeholder="blur" blurDataURL={image.blurDataURL} sizes="(max-width: 768px) 100vw, 50vw"/>
+              </div>
+            );
+
+            const textContent = (
+              <div className="py-4">
+                <Badge variant="secondary" className="mb-4">{block.temp === 'cold' ? 'Kalt' : 'Warm'}</Badge>
+                <h3 className="font-headline text-4xl md:text-5xl font-bold text-primary">{block.title}</h3>
+                <p className="mt-4 text-lg text-muted-foreground">{block.description}</p>
+                <Separator className="my-8"/>
+                <ul className="space-y-3">
+                  {block.items.map((item, idx) => (
+                    <li key={idx} className="flex items-start">
+                        <span className="text-primary mr-4 mt-1.5 text-xs">●</span>
+                        <span className="text-foreground/90">{item.text}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="font-mono text-3xl font-bold text-foreground mt-8">{block.price}</p>
+              </div>
+            );
+
+            return (
+              <div key={block.id} className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                {index % 2 === 0 ? (
+                  <>
+                    <div className="transform -rotate-2 group-hover:rotate-0 transition-transform duration-300">{imageContent}</div>
+                    <div>{textContent}</div>
+                  </>
+                ) : (
+                  <>
+                    <div className="md:order-2 transform rotate-2 group-hover:rotate-0 transition-transform duration-300">{imageContent}</div>
+                    <div className="md:order-1">{textContent}</div>
+                  </>
+                )}
+              </div>
+            )
+          })}
         </div>
       </section>
 
       <Separator className="container max-w-5xl mx-auto mt-16 md:mt-24" />
 
-      {/* 4. Warme Tapas */}
       <section id="warme-tapas" className="container py-16 md:py-24 scroll-mt-32">
         <div className="text-center mb-12 md:mb-16">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Warme Tapas</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Setzen Sie Ihre kulinarische Reise mit herzhaften und aromatischen warmen Tapas fort.</p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {warmeBlocks.map(block => (
-              <MenuBlockCard key={block.id} block={block} />
-            ))}
+        <div className="space-y-24 md:space-y-32">
+          {warmeBlocks.map((block, index) => {
+            const image = PlaceHolderImages.find(p => p.id === block.imageId);
+            if (!image) return null;
+
+            const imageContent = (
+              <div className="relative w-full h-80 md:h-full rounded-2xl overflow-hidden shadow-2xl group">
+                  <Image src={image.imageUrl} alt={image.description} fill className="object-cover" data-ai-hint={image.imageHint} placeholder="blur" blurDataURL={image.blurDataURL} sizes="(max-width: 768px) 100vw, 50vw"/>
+              </div>
+            );
+
+            const textContent = (
+              <div className="py-4">
+                <Badge variant="secondary" className="mb-4">{block.temp === 'cold' ? 'Kalt' : 'Warm'}</Badge>
+                <h3 className="font-headline text-4xl md:text-5xl font-bold text-primary">{block.title}</h3>
+                <p className="mt-4 text-lg text-muted-foreground">{block.description}</p>
+                <Separator className="my-8"/>
+                <ul className="space-y-3">
+                  {block.items.map((item, idx) => (
+                    <li key={idx} className="flex items-start">
+                        <span className="text-primary mr-4 mt-1.5 text-xs">●</span>
+                        <span className="text-foreground/90">{item.text}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="font-mono text-3xl font-bold text-foreground mt-8">{block.price}</p>
+              </div>
+            );
+
+            return (
+              <div key={block.id} className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                {(kalteBlocks.length + index) % 2 === 0 ? (
+                  <>
+                    <div className="transform -rotate-2 group-hover:rotate-0 transition-transform duration-300">{imageContent}</div>
+                    <div>{textContent}</div>
+                  </>
+                ) : (
+                  <>
+                    <div className="md:order-2 transform rotate-2 group-hover:rotate-0 transition-transform duration-300">{imageContent}</div>
+                    <div className="md:order-1">{textContent}</div>
+                  </>
+                )}
+              </div>
+            )
+          })}
         </div>
       </section>
 
-      {/* 5. Einzeln & Kombiniert */}
       <section id="einzeltapas" className="container py-16 md:py-24 my-16 md:my-24 scroll-mt-32">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">Einzeln &amp; Kombiniert</h2>
-            <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
-              Stellen Sie sich Ihre eigene Auswahl zusammen oder ergänzen Sie Ihr Menü mit einzelnen Favoriten.
-            </p>
-          </div>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold">Einzeln &amp; Kombiniert</h2>
+          <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
+            Stellen Sie sich Ihre eigene Auswahl zusammen oder ergänzen Sie Ihr Menü mit einzelnen Favoriten.
+          </p>
+          
+          <div className="mt-12 text-left bg-card/50 p-8 rounded-2xl border">
+            <h3 className="font-headline text-2xl text-center mb-6">Warme Tapas einzeln</h3>
+            <p className="text-center text-muted-foreground mb-6">Alle warmen Speisen aus unseren Blöcken sind auch als einzelne Tapa erhältlich.</p>
+             <div className="space-y-4 max-w-md mx-auto">
+                <div className="flex justify-between items-baseline text-lg"><p>Vegetarisch/Vegan</p><div className="flex-1 border-b-2 border-dotted mx-4"></div><p className="font-mono">7,00 €</p></div>
+                <div className="flex justify-between items-baseline text-lg"><p>Fleisch/Käse</p><div className="flex-1 border-b-2 border-dotted mx-4"></div><p className="font-mono">8,00 €</p></div>
+                <div className="flex justify-between items-baseline text-lg"><p>Fisch</p><div className="flex-1 border-b-2 border-dotted mx-4"></div><p className="font-mono">9,00 €</p></div>
+              </div>
 
-          <div className="grid md:grid-cols-2 gap-8 items-start">
+            <Separator className="my-10" />
             
-            <div className="bg-card p-6 rounded-lg border">
-              <h3 className="font-headline text-2xl">Warme Tapas einzeln</h3>
-              <p className="text-sm text-muted-foreground mt-2">Alle warmen Speisen aus unseren Blöcken sind auch als einzelne Tapa erhältlich.</p>
-              <Separator className="my-4" />
-              <div className="space-y-3">
-                <div className="flex justify-between items-baseline text-sm"><p className="text-muted-foreground">Vegetarische oder vegane Tapa</p><div className="flex-1 border-b border-dotted mx-2"></div><p className="font-mono text-foreground">7,00 €</p></div>
-                <div className="flex justify-between items-baseline text-sm"><p className="text-muted-foreground">Fleisch- oder Käse-Tapa</p><div className="flex-1 border-b border-dotted mx-2"></div><p className="font-mono text-foreground">8,00 €</p></div>
-                <div className="flex justify-between items-baseline text-sm"><p className="text-muted-foreground">Fisch-Tapa</p><div className="flex-1 border-b border-dotted mx-2"></div><p className="font-mono text-foreground">9,00 €</p></div>
+             <h3 className="font-headline text-2xl text-center mb-6">Trilogie von kalten Tapas</h3>
+             <p className="text-center text-muted-foreground mb-6">3 kalte Tapas aus unserer Vitrine als Trilogie bestellen.</p>
+              <div className="space-y-4 max-w-md mx-auto">
+                 <div className="flex justify-between items-baseline text-lg"><p>Preis pro Stück</p><div className="flex-1 border-b-2 border-dotted mx-4"></div><p className="font-mono">6,50 €</p></div>
               </div>
-            </div>
 
-            <div className="bg-card p-6 rounded-lg border">
-              <h3 className="font-headline text-2xl">Trilogie von kalten Tapas</h3>
-              <p className="text-sm text-muted-foreground mt-2">3 kalte Tapas aus unserer Vitrine als Trilogie bestellen.</p>
-              <Separator className="my-4" />
-              <div className="space-y-3">
-                 <div className="flex justify-between items-baseline text-sm"><p className="text-muted-foreground">Preis pro Stück</p><div className="flex-1 border-b border-dotted mx-2"></div><p className="font-mono text-foreground">6,50 €</p></div>
-              </div>
-            </div>
+            <Separator className="my-10" />
 
-            <div className="bg-card p-6 rounded-lg border md:col-span-2">
-              <h3 className="font-headline text-2xl">DELICIA</h3>
-              <p className="text-sm text-muted-foreground mt-2">Besondere Empfehlungen des Hauses.</p>
-              <Separator className="my-4" />
-              <div className="space-y-3">
-                <div className="flex justify-between items-baseline text-sm">
-                    <p className="text-muted-foreground">Gambas al ajillo frisch aus der Pfanne mit Aioli und Brot</p>
-                    <div className="flex-1 border-b border-dotted mx-2"></div>
-                    <p className="font-mono text-foreground">16,50 €</p>
+            <h3 className="font-headline text-2xl text-center mb-6">DELICIA</h3>
+            <p className="text-center text-muted-foreground mb-6">Besondere Empfehlungen des Hauses.</p>
+             <div className="space-y-4 max-w-lg mx-auto">
+                <div className="flex justify-between items-baseline text-lg">
+                    <p>Gambas al ajillo</p>
+                    <div className="flex-1 border-b-2 border-dotted mx-4"></div>
+                    <p className="font-mono shrink-0">16,50 €</p>
                 </div>
-                <div className="flex justify-between items-baseline text-sm">
-                    <p className="text-muted-foreground">Große Portion Patatas Bravas in roter Mojosauce</p>
-                    <div className="flex-1 border-b border-dotted mx-2"></div>
-                    <p className="font-mono text-foreground">8,50 €</p>
+                 <p className="text-sm text-muted-foreground -mt-2">frisch aus der Pfanne mit Aioli und Brot</p>
+                <div className="flex justify-between items-baseline text-lg pt-4">
+                    <p>Große Portion Patatas Bravas</p>
+                    <div className="flex-1 border-b-2 border-dotted mx-4"></div>
+                    <p className="font-mono shrink-0">8,50 €</p>
                 </div>
+                 <p className="text-sm text-muted-foreground -mt-2">in roter Mojosauce</p>
               </div>
-            </div>
-
           </div>
         </div>
       </section>
 
       <Separator className="container max-w-5xl mx-auto" />
       
-      {/* 6. Dessert */}
       <section id="dessert" className="container py-16 md:py-24 scroll-mt-32">
-        <div className="text-center mb-12 md:mb-16">
+        <div className="text-center mb-12 md:mb-16 max-w-2xl mx-auto">
+            <Cake className="h-10 w-10 text-primary mx-auto mb-4" />
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Postre | Dessert</h2>
         </div>
         <div className="max-w-2xl mx-auto">
@@ -276,7 +321,6 @@ export default function SpeisenPage() {
         </div>
       </section>
       
-      {/* 7. Reservation CTA Section */}
       <section className="bg-foreground text-background">
         <div className="container py-16 md:py-20 text-center">
             <Wine className="h-10 w-10 text-primary mx-auto mb-4" />
