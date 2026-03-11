@@ -98,7 +98,7 @@ export default function Home() {
     <>
       <HeroSection />
 
-      <section className="py-10 bg-background">
+      <section className="relative z-10 w-full bg-background py-10 -mt-24">
         <Carousel
           plugins={[plugin.current]}
           className="w-full"
