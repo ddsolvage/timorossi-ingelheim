@@ -57,7 +57,7 @@ export default function HeroSection() {
         </div>
       </div>
       <div className="absolute bottom-0 w-full translate-y-1/2">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-5xl mx-auto">
             <Carousel
             plugins={[plugin.current]}
             className="w-full"
