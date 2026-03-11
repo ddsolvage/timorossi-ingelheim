@@ -10,7 +10,11 @@ import Lightbox from '@/components/layout/lightbox';
 import Link from 'next/link';
 
 export default function PaellaNights() {
-  const paellaImage = PlaceHolderImages.find((img) => img.id === 'culinary-1');
+  const paellaImagePlaceholder = PlaceHolderImages.find((img) => img.id === 'gallery-2');
+  const paellaImage = paellaImagePlaceholder ? {
+    ...paellaImagePlaceholder,
+    imageUrl: "/images/gallery-preview-2.webp",
+  } : null;
   const secondImage = PlaceHolderImages.find((img) => img.id === 'gallery-4');
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -60,10 +64,10 @@ export default function PaellaNights() {
                 >
                   <Image
                     src={paellaImage.imageUrl}
-                    alt="Eine große, dampfende Paella in einer traditionellen Pfanne"
+                    alt={paellaImage.description}
                     fill
                     className="object-cover"
-                    data-ai-hint="paella pan"
+                    data-ai-hint="gourmet dish"
                     sizes="(max-width: 768px) 75vw, 40vw"
                     placeholder="blur"
                     blurDataURL={paellaImage.blurDataURL}
