@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MENU_BLOCKS, DESSERT_ITEMS } from '@/lib/menu-data';
 import type { MenuBlock } from '@/lib/menu-data';
 import { Separator } from '@/components/ui/separator';
-import { Wine, Cake } from "lucide-react";
+import { Wine, Cake, Leaf } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
@@ -81,6 +81,40 @@ const SubNav = () => {
   );
 };
 
+const MenuBlockDisplay = ({ block }: { block: MenuBlock }) => {
+    return (
+        <div className="py-4">
+            <div className="flex items-center gap-3 mb-4">
+                <Badge variant="secondary">{block.temp === 'cold' ? 'Kalt' : 'Warm'}</Badge>
+                {block.tags?.includes('vegan') && (
+                    <Badge variant="outline" className="border-green-600 text-green-700 bg-green-50 dark:bg-green-950/50 dark:text-green-400 dark:border-green-800">
+                        <Leaf className="mr-1.5 h-3.5 w-3.5" />
+                        Vegan
+                    </Badge>
+                )}
+                {block.tags?.includes('veg') && !block.tags.includes('vegan') && (
+                    <Badge variant="outline" className="border-green-600 text-green-700 bg-green-50 dark:bg-green-950/50 dark:text-green-400 dark:border-green-800">
+                        <Leaf className="mr-1.5 h-3.5 w-3.5" />
+                        Vegetarisch
+                    </Badge>
+                )}
+            </div>
+            <h3 className="font-headline text-4xl md:text-5xl font-bold text-primary">{block.title}</h3>
+            <p className="mt-4 text-lg text-muted-foreground">{block.description}</p>
+            <Separator className="my-8"/>
+            <ul className="space-y-3">
+                {block.items.map((item, idx) => (
+                    <li key={idx} className="flex items-start">
+                        <span className="text-primary mr-4 mt-1.5 text-xs">●</span>
+                        <span className="text-foreground/90">{item.text}</span>
+                    </li>
+                ))}
+            </ul>
+            <p className="font-mono text-3xl font-bold text-foreground mt-8">{block.price}</p>
+        </div>
+    );
+};
+
 
 // Main Page Component
 export default function SpeisenPage() {
@@ -150,31 +184,12 @@ export default function SpeisenPage() {
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Beginnen Sie Ihr Geschmackserlebnis mit unseren frischen und leichten kalten Tapas-Blöcken.</p>
         </div>
         <div className="space-y-24 md:space-y-32 max-w-3xl mx-auto">
-          {kalteBlocks.map((block) => {
-            const textContent = (
-              <div className="py-4">
-                <Badge variant="secondary" className="mb-4">{block.temp === 'cold' ? 'Kalt' : 'Warm'}</Badge>
-                <h3 className="font-headline text-4xl md:text-5xl font-bold text-primary">{block.title}</h3>
-                <p className="mt-4 text-lg text-muted-foreground">{block.description}</p>
-                <Separator className="my-8"/>
-                <ul className="space-y-3">
-                  {block.items.map((item, idx) => (
-                    <li key={idx} className="flex items-start">
-                        <span className="text-primary mr-4 mt-1.5 text-xs">●</span>
-                        <span className="text-foreground/90">{item.text}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="font-mono text-3xl font-bold text-foreground mt-8">{block.price}</p>
-              </div>
-            );
-
-            return (
+          {kalteBlocks.map((block) => (
               <div key={block.id}>
-                {textContent}
+                <MenuBlockDisplay block={block} />
               </div>
             )
-          })}
+          )}
         </div>
       </section>
 
@@ -186,31 +201,12 @@ export default function SpeisenPage() {
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Setzen Sie Ihre kulinarische Reise mit herzhaften und aromatischen warmen Tapas fort.</p>
         </div>
         <div className="space-y-24 md:space-y-32 max-w-3xl mx-auto">
-          {warmeBlocks.map((block) => {
-            const textContent = (
-              <div className="py-4">
-                <Badge variant="secondary" className="mb-4">{block.temp === 'cold' ? 'Kalt' : 'Warm'}</Badge>
-                <h3 className="font-headline text-4xl md:text-5xl font-bold text-primary">{block.title}</h3>
-                <p className="mt-4 text-lg text-muted-foreground">{block.description}</p>
-                <Separator className="my-8"/>
-                <ul className="space-y-3">
-                  {block.items.map((item, idx) => (
-                    <li key={idx} className="flex items-start">
-                        <span className="text-primary mr-4 mt-1.5 text-xs">●</span>
-                        <span className="text-foreground/90">{item.text}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="font-mono text-3xl font-bold text-foreground mt-8">{block.price}</p>
-              </div>
-            );
-
-            return (
+          {warmeBlocks.map((block) => (
               <div key={block.id}>
-                {textContent}
+                 <MenuBlockDisplay block={block} />
               </div>
             )
-          })}
+          )}
         </div>
       </section>
 

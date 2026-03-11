@@ -25,6 +25,7 @@ export interface MenuBlock {
   sharing_hint?: string;
   description: string;
   imageId: string;
+  tags?: Tag[];
 }
 
 export interface Dessert {
@@ -233,7 +234,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
     ],
     short_de: '',
     description: 'Gartenfrisch & kreativ: Vegetarische Vielfalt neu entdeckt.',
-    imageId: 'culinary-3'
+    imageId: 'culinary-3',
+    tags: ['veg']
   },
   {
     id: 'tapas-warm-pescado',
@@ -299,7 +301,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
     ],
     short_de: '',
     description: 'Warm & wohltuend: Vegetarische Gerichte voller Geschmack.',
-    imageId: 'culinary-3'
+    imageId: 'culinary-3',
+    tags: ['veg']
   },
   {
     id: 'tapas-warm-vegana',
@@ -317,7 +320,8 @@ export const MENU_BLOCKS: MenuBlock[] = [
     ],
     short_de: '',
     description: 'Rein pflanzlich, voller Geschmack: Vegane Tapas, die begeistern.',
-    imageId: 'art-2'
+    imageId: 'art-2',
+    tags: ['vegan', 'veg']
   },
     {
     id: 'tapas-warm-espanola',
