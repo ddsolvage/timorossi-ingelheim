@@ -1,7 +1,10 @@
 'use client';
 
+import AnimateIn from "@/components/layout/animate-in";
+
 export default function DatenschutzPage() {
   return (
+    <AnimateIn>
     <div className="container py-12 md:py-20">
       <div className="max-w-3xl mx-auto prose prose-neutral dark:prose-invert">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Datenschutzerklärung</h1>
@@ -46,5 +49,6 @@ export default function DatenschutzPage() {
         `}</style>
       </div>
     </div>
+    </AnimateIn>
   );
 }

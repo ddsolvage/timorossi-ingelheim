@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/select";
 import Link from "next/link";
 import { Suspense } from "react";
+import AnimateIn from "@/components/layout/animate-in";
 
 
 function KontaktPageContent() {
@@ -25,6 +26,7 @@ function KontaktPageContent() {
 
   return (
     <div className="container py-12 md:py-20">
+      <AnimateIn>
       <header className="text-center mb-12">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Kontakt & Anfragen</h1>
         <p className="mt-4 max-w-3xl mx-auto text-muted-foreground">
@@ -36,9 +38,10 @@ function KontaktPageContent() {
             </Link>
         </Button>
       </header>
+      </AnimateIn>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
-        <div className="lg:col-span-2">
+        <AnimateIn className="lg:col-span-2">
           <Card>
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Schreiben Sie uns</CardTitle>
@@ -73,9 +76,9 @@ function KontaktPageContent() {
               <Button type="submit" size="lg" className="w-full sm:w-auto">Nachricht senden</Button>
             </CardContent>
           </Card>
-        </div>
+        </AnimateIn>
 
-        <div className="space-y-8">
+        <AnimateIn className="space-y-8" delay={0.1}>
           <Card>
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Direkter Draht</CardTitle>
@@ -113,7 +116,7 @@ function KontaktPageContent() {
                 <Link href="/anfahrtsplan">Route öffnen</Link>
             </Button>
           </div>
-        </div>
+        </AnimateIn>
       </div>
     </div>
   );

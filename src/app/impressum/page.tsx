@@ -1,9 +1,11 @@
 'use client';
 
 import { CONTACT_INFO } from "@/lib/constants";
+import AnimateIn from "@/components/layout/animate-in";
 
 export default function ImpressumPage() {
   return (
+    <AnimateIn>
     <div className="container py-12 md:py-20">
       <div className="max-w-3xl mx-auto prose prose-neutral dark:prose-invert">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Impressum</h1>
@@ -61,5 +63,6 @@ export default function ImpressumPage() {
         `}</style>
       </div>
     </div>
+    </AnimateIn>
   );
 }

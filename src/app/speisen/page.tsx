@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import AnimateIn from '@/components/layout/animate-in';
 
 const SubNav = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -159,16 +160,19 @@ export default function SpeisenPage() {
       >
         <div className="absolute inset-0 bg-black/60" />
         <div className="container relative z-10 text-center py-16 md:py-24">
+          <AnimateIn>
           <h1 className="font-headline text-4xl font-bold md:text-5xl lg:text-6xl">
             Tapas für den Tisch
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg text-primary-foreground/90 leading-relaxed">
             Wählen Sie eine unserer Tapas-Auswahlen oder stellen Sie sich Ihre eigenen Favoriten zusammen.
           </p>
+          </AnimateIn>
         </div>
       </section>
 
       <section id="erklrung" className="container py-16 md:py-24 scroll-mt-32">
+        <AnimateIn>
         <Card className="relative max-w-4xl mx-auto shadow-lg bg-card/80 backdrop-blur-sm overflow-hidden">
            <div
             className="absolute top-0 left-0 w-16 h-16"
@@ -204,20 +208,25 @@ export default function SpeisenPage() {
             </div>
           </CardContent>
         </Card>
+        </AnimateIn>
       </section>
       
       <SubNav />
 
       <section id="kalte-tapas" className="container pt-16 md:pt-24 scroll-mt-32">
+        <AnimateIn>
         <div className="text-center mb-12 md:mb-16">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Kalte Tapas</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Beginnen Sie Ihr Geschmackserlebnis mit unseren frischen und leichten kalten Tapas-Blöcken.</p>
         </div>
+        </AnimateIn>
         <div className="space-y-24 md:space-y-32 max-w-3xl mx-auto">
           {kalteBlocks.map((block) => (
-              <div key={block.id} id={block.id} className="scroll-mt-48">
+            <AnimateIn key={block.id}>
+              <div id={block.id} className="scroll-mt-48">
                 <MenuBlockDisplay block={block} />
               </div>
+              </AnimateIn>
             )
           )}
         </div>
@@ -226,21 +235,26 @@ export default function SpeisenPage() {
       <Separator className="container max-w-5xl mx-auto mt-16 md:mt-24" />
 
       <section id="warme-tapas" className="container py-16 md:py-24 scroll-mt-32">
+        <AnimateIn>
         <div className="text-center mb-12 md:mb-16">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Warme Tapas</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Setzen Sie Ihre kulinarische Reise mit herzhaften und aromatischen warmen Tapas fort.</p>
         </div>
+        </AnimateIn>
         <div className="space-y-24 md:space-y-32 max-w-3xl mx-auto">
           {warmeBlocks.map((block) => (
-              <div key={block.id} id={block.id} className="scroll-mt-48">
+            <AnimateIn key={block.id}>
+              <div id={block.id} className="scroll-mt-48">
                  <MenuBlockDisplay block={block} />
               </div>
+            </AnimateIn>
             )
           )}
         </div>
       </section>
 
       <section id="einzeltapas" className="container py-16 md:py-24 my-16 md:my-24 scroll-mt-32">
+        <AnimateIn>
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-headline text-3xl md:text-4xl font-bold">Einzeln &amp; Kombiniert</h2>
           <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
@@ -284,11 +298,13 @@ export default function SpeisenPage() {
               </div>
           </div>
         </div>
+        </AnimateIn>
       </section>
 
       <Separator className="container max-w-5xl mx-auto" />
       
       <section id="dessert" className="container py-16 md:py-24 scroll-mt-32">
+        <AnimateIn>
         <div className="text-center mb-12 md:mb-16 max-w-2xl mx-auto">
             <Cake className="h-10 w-10 text-primary mx-auto mb-4" />
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Postre | Dessert</h2>
@@ -304,9 +320,11 @@ export default function SpeisenPage() {
             ))}
           </div>
         </div>
+        </AnimateIn>
       </section>
       
       <section className="bg-foreground text-background">
+        <AnimateIn>
         <div className="container py-16 md:py-20 text-center">
             <Wine className="h-10 w-10 text-primary mx-auto mb-4" />
             <h2 className="font-headline text-4xl text-primary">Begleitende Weine</h2>
@@ -321,6 +339,7 @@ export default function SpeisenPage() {
                 </Button>
             </div>
         </div>
+        </AnimateIn>
       </section>
     </>
   );

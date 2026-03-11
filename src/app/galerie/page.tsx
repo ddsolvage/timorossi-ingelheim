@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import Lightbox from '@/components/layout/lightbox';
 import { useState, useEffect } from 'react';
+import AnimateIn from '@/components/layout/animate-in';
 
 // Define a type for our gallery images
 interface GalleryImage {
@@ -47,13 +48,16 @@ export default function GaleriePage() {
   return (
     <>
       <div className="container py-12 md:py-20">
+        <AnimateIn>
         <header className="text-center mb-12">
           <h1 className="font-headline text-4xl font-bold md:text-5xl">Galerie</h1>
           <p className="mt-4 max-w-3xl mx-auto text-muted-foreground">
             Einblicke in unsere Gerichte und das besondere Ambiente des Timorossi. Jeder Moment eine kleine Kunst.
           </p>
         </header>
+        </AnimateIn>
 
+        <AnimateIn>
         <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
           {galleryImages.map((image, index) => (
             <figure 
@@ -76,6 +80,7 @@ export default function GaleriePage() {
             </figure>
           ))}
         </div>
+        </AnimateIn>
       </div>
       {lightboxOpen && (
         <Lightbox

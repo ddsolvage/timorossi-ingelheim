@@ -19,6 +19,8 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel"
+import AnimateIn from '@/components/layout/animate-in';
+
 
 export default function Home() {
   const collageImages = {
@@ -122,9 +124,12 @@ export default function Home() {
         </Carousel>
       </section>
       
-      <CulinaryTeaser />
+      <AnimateIn>
+        <CulinaryTeaser />
+      </AnimateIn>
 
       <section className="bg-secondary/50 py-16 md:py-24">
+       <AnimateIn>
         <div className="container max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
             
@@ -207,17 +212,20 @@ export default function Home() {
 
           </div>
         </div>
+        </AnimateIn>
       </section>
 
       <section className="container py-16 md:py-24">
+        <AnimateIn>
         <div className="text-center mb-12 md:mb-16">
           <h2 className="font-headline text-3xl md:text-4xl font-bold">Unsere Empfehlungen</h2>
           <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Drei kuratierte Auswahlen für einen unvergesslichen Abend.</p>
         </div>
+        </AnimateIn>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-20 md:gap-y-24 max-w-7xl mx-auto mt-24">
-          {recommendedBlocks.filter((b): b is NonNullable<typeof b> & { imageSrc: string } => b !== null && !!b.imageSrc).map(block => (
+          {recommendedBlocks.filter((b): b is NonNullable<typeof b> & { imageSrc: string } => b !== null && !!b.imageSrc).map((block, i) => (
+            <AnimateIn key={block.id} delay={i * 0.1}>
             <div 
-              key={block.id}
               className="relative"
             >
                <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-56 z-10 transform-gpu transition-transform hover:scale-110 duration-300">
@@ -249,13 +257,14 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            </AnimateIn>
           ))}
         </div>
       </section>
 
-      <PaellaNights />
-      <GalleryPreview />
-      <ContactSnippet />
+      <AnimateIn><PaellaNights /></AnimateIn>
+      <AnimateIn><GalleryPreview /></AnimateIn>
+      <AnimateIn><ContactSnippet /></AnimateIn>
       
       {lightboxOpen && (
         <Lightbox

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin, Car, Train, ParkingCircle } from "lucide-react";
 import { useState } from "react";
+import AnimateIn from "@/components/layout/animate-in";
 
 export default function AnfahrtsplanPage() {
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONTACT_INFO.name}, ${CONTACT_INFO.address}`)}`;
@@ -11,15 +12,17 @@ export default function AnfahrtsplanPage() {
 
   return (
     <div className="container py-12 md:py-20">
+      <AnimateIn>
       <header className="text-center mb-12">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">So finden Sie uns in Ingelheim!</h1>
         <p className="mt-4 max-w-3xl mx-auto text-muted-foreground">
           Der Weg zum Genuss im Herzen von Ingelheim.
         </p>
       </header>
+      </AnimateIn>
       
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <div className="lg:col-span-3">
+        <AnimateIn className="lg:col-span-3">
           <div className="aspect-video w-full bg-secondary rounded-lg flex flex-col items-center justify-center text-center p-8 relative overflow-hidden">
             {mapConsent ? (
                  <iframe
@@ -44,9 +47,9 @@ export default function AnfahrtsplanPage() {
               </>
             )}
           </div>
-        </div>
+        </AnimateIn>
 
-        <div className="lg:col-span-2">
+        <AnimateIn className="lg:col-span-2" delay={0.1}>
           <Card>
             <CardHeader>
               <CardTitle className="font-headline text-2xl flex items-center">
@@ -89,7 +92,7 @@ export default function AnfahrtsplanPage() {
               </div>
             </div>
           </div>
-        </div>
+        </AnimateIn>
       </div>
     </div>
   );
