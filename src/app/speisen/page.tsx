@@ -87,13 +87,13 @@ const MenuBlockDisplay = ({ block }: { block: MenuBlock }) => {
             <div className="flex items-center gap-3 mb-4">
                 <Badge variant="secondary">{block.temp === 'cold' ? 'Kalt' : 'Warm'}</Badge>
                 {block.tags?.includes('vegan') && (
-                    <Badge variant="outline" className="border-green-600 text-green-700 bg-green-50 dark:bg-green-950/50 dark:text-green-400 dark:border-green-800">
+                    <Badge variant="outline" className="border-[#556b2f] text-[#556b2f] bg-[#556b2f]/10 dark:bg-[#556b2f]/20 dark:text-[#a3b98b] dark:border-[#556b2f]/70">
                         <Leaf className="mr-1.5 h-3.5 w-3.5" />
                         Vegan
                     </Badge>
                 )}
                 {block.tags?.includes('veg') && !block.tags.includes('vegan') && (
-                    <Badge variant="outline" className="border-green-600 text-green-700 bg-green-50 dark:bg-green-950/50 dark:text-green-400 dark:border-green-800">
+                    <Badge variant="outline" className="border-[#556b2f] text-[#556b2f] bg-[#556b2f]/10 dark:bg-[#556b2f]/20 dark:text-[#a3b98b] dark:border-[#556b2f]/70">
                         <Leaf className="mr-1.5 h-3.5 w-3.5" />
                         Vegetarisch
                     </Badge>
