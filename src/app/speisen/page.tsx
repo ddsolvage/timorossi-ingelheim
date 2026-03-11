@@ -10,9 +10,6 @@ import { Wine, Cake } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import type { ImagePlaceholder } from '@/lib/placeholder-images';
 
 const SubNav = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -152,17 +149,8 @@ export default function SpeisenPage() {
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Kalte Tapas</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Beginnen Sie Ihr Geschmackserlebnis mit unseren frischen und leichten kalten Tapas-Blöcken.</p>
         </div>
-        <div className="space-y-24 md:space-y-32">
-          {kalteBlocks.map((block, index) => {
-            const image = PlaceHolderImages.find(p => p.id === block.imageId);
-            if (!image) return null;
-
-            const imageContent = (
-              <div className="relative w-full h-80 md:h-full rounded-2xl overflow-hidden shadow-2xl group">
-                  <Image src={image.imageUrl} alt={image.description} fill className="object-cover" data-ai-hint={image.imageHint} placeholder="blur" blurDataURL={image.blurDataURL} sizes="(max-width: 768px) 100vw, 50vw"/>
-              </div>
-            );
-
+        <div className="space-y-24 md:space-y-32 max-w-3xl mx-auto">
+          {kalteBlocks.map((block) => {
             const textContent = (
               <div className="py-4">
                 <Badge variant="secondary" className="mb-4">{block.temp === 'cold' ? 'Kalt' : 'Warm'}</Badge>
@@ -182,18 +170,8 @@ export default function SpeisenPage() {
             );
 
             return (
-              <div key={block.id} className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                {index % 2 === 0 ? (
-                  <>
-                    <div className="transform -rotate-2 group-hover:rotate-0 transition-transform duration-300">{imageContent}</div>
-                    <div>{textContent}</div>
-                  </>
-                ) : (
-                  <>
-                    <div className="md:order-2 transform rotate-2 group-hover:rotate-0 transition-transform duration-300">{imageContent}</div>
-                    <div className="md:order-1">{textContent}</div>
-                  </>
-                )}
+              <div key={block.id}>
+                {textContent}
               </div>
             )
           })}
@@ -207,17 +185,8 @@ export default function SpeisenPage() {
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Warme Tapas</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">Setzen Sie Ihre kulinarische Reise mit herzhaften und aromatischen warmen Tapas fort.</p>
         </div>
-        <div className="space-y-24 md:space-y-32">
-          {warmeBlocks.map((block, index) => {
-            const image = PlaceHolderImages.find(p => p.id === block.imageId);
-            if (!image) return null;
-
-            const imageContent = (
-              <div className="relative w-full h-80 md:h-full rounded-2xl overflow-hidden shadow-2xl group">
-                  <Image src={image.imageUrl} alt={image.description} fill className="object-cover" data-ai-hint={image.imageHint} placeholder="blur" blurDataURL={image.blurDataURL} sizes="(max-width: 768px) 100vw, 50vw"/>
-              </div>
-            );
-
+        <div className="space-y-24 md:space-y-32 max-w-3xl mx-auto">
+          {warmeBlocks.map((block) => {
             const textContent = (
               <div className="py-4">
                 <Badge variant="secondary" className="mb-4">{block.temp === 'cold' ? 'Kalt' : 'Warm'}</Badge>
@@ -237,18 +206,8 @@ export default function SpeisenPage() {
             );
 
             return (
-              <div key={block.id} className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                {(kalteBlocks.length + index) % 2 === 0 ? (
-                  <>
-                    <div className="transform -rotate-2 group-hover:rotate-0 transition-transform duration-300">{imageContent}</div>
-                    <div>{textContent}</div>
-                  </>
-                ) : (
-                  <>
-                    <div className="md:order-2 transform rotate-2 group-hover:rotate-0 transition-transform duration-300">{imageContent}</div>
-                    <div className="md:order-1">{textContent}</div>
-                  </>
-                )}
+              <div key={block.id}>
+                {textContent}
               </div>
             )
           })}
