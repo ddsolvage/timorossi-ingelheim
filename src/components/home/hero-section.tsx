@@ -71,10 +71,10 @@ export default function HeroSection() {
               <CarouselItem key={index} className="pl-0">
                   <Image
                     src={image.src}
-                    width={1200}
-                    height={400}
+                    width={1920}
+                    height={1080}
                     alt={image.alt}
-                    className="w-full aspect-[3/1] object-cover"
+                    className="w-full aspect-[16/9] object-cover"
                   />
               </CarouselItem>
             ))}
