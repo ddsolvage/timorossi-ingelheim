@@ -21,10 +21,7 @@ import { Suspense } from "react";
 
 function KontaktPageContent() {
   const searchParams = useSearchParams();
-  // We need to handle the case where searchParams can be null during initial render.
-  const anliegen = searchParams ? searchParams.get('anliegen') || 'Catering' : 'Catering';
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONTACT_INFO.name}, ${CONTACT_INFO.address}`)}`;
-
+  const anliegen = searchParams.get('anliegen') || 'Catering';
 
   return (
     <div className="container py-12 md:py-20">
