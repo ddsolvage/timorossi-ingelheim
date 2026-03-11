@@ -1,9 +1,28 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
+import * as React from 'react';
+import Autoplay from "embla-carousel-autoplay"
+
 import { Button } from '@/components/ui/button';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel"
+
 
 export default function HeroSection() {
+  const plugin = React.useRef(
+    Autoplay({ delay: 3000, stopOnInteraction: true })
+  )
+
+  const carouselImages = [
+    { src: "/images/timorossi-tapas-shrimps.webp", alt: "Tapas mit Garnelen" },
+    { src: "/images/timorossi-tapas-bratkartoffeln.webp", alt: "Bratkartoffel-Tapas" },
+    { src: "/images/timorossi-tapas-honighähnchen.webp", alt: "Tapas mit Honighähnchen" },
+    { src: "/images/timorossi-tapas-kroketten.webp", alt: "Tapas-Kroketten" },
+  ];
 
   return (
     <section className="relative h-[calc(100vh-5rem)] w-full text-white mb-28 md:mb-64">
@@ -37,15 +56,29 @@ export default function HeroSection() {
             </div>
         </div>
         <div className="absolute bottom-0 w-full max-w-xl translate-y-1/2 md:max-w-3xl lg:max-w-5xl xl:max-w-6xl">
-            <div className="relative">
-                <Image
-                    src="/images/timorossi-tapas.webp"
-                    width={600}
-                    height={400}
-                    alt="Eine Schale mit spanischen Tapas"
-                    className="w-full drop-shadow-2xl"
-                />
-            </div>
+            <Carousel
+              plugins={[plugin.current]}
+              className="w-full"
+              opts={{
+                loop: true,
+              }}
+              onMouseEnter={plugin.current.stop}
+              onMouseLeave={plugin.current.reset}
+            >
+              <CarouselContent>
+                {carouselImages.map((image, index) => (
+                  <CarouselItem key={index}>
+                      <Image
+                        src={image.src}
+                        width={1200}
+                        height={800}
+                        alt={image.alt}
+                        className="w-full drop-shadow-2xl aspect-[3/2] object-cover"
+                      />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
         </div>
       </div>
     </section>
