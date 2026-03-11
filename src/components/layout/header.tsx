@@ -40,7 +40,7 @@ export default function Header() {
   const Logo = ({ className }: { className?: string }) => (
     <Link href="/" className={cn("inline-block", className)} onClick={() => setSheetOpen(false)}>
        <div className="flex flex-col items-center leading-tight">
-        <span className="font-body text-base font-normal tracking-wide text-foreground">Tapas & Vino</span>
+        <span className="font-codec-pro text-base font-normal tracking-wide text-foreground">Tapas & Vino</span>
         <span className="font-logo text-3xl tracking-wider text-logo -mt-1">TIMOROSSI</span>
        </div>
     </Link>
