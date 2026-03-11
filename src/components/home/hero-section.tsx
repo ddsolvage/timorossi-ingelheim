@@ -27,8 +27,8 @@ export default function HeroSection() {
   return (
     <section className="relative h-[calc(100vh-5rem)] w-full text-white mb-28 md:mb-64">
       <Image
-        src="/images/timorossi-hero.webp"
-        alt="Einladende Ansicht des Restaurant-Innenraums"
+        src="/timorossi-tapas-ingelheim-mainz-bingen.webp"
+        alt="Eine Auswahl an köstlichen Tapas, serviert im Timorossi in Ingelheim"
         fill
         className="object-cover"
         priority
