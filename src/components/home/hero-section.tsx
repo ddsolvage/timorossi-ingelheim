@@ -57,29 +57,31 @@ export default function HeroSection() {
         </div>
       </div>
       <div className="absolute bottom-0 w-full translate-y-1/2">
-        <Carousel
-          plugins={[plugin.current]}
-          className="w-full"
-          opts={{
-            loop: true,
-          }}
-          onMouseEnter={plugin.current.stop}
-          onMouseLeave={plugin.current.reset}
-        >
-          <CarouselContent className="-ml-0">
-            {carouselImages.map((image, index) => (
-              <CarouselItem key={index} className="pl-0">
-                  <Image
-                    src={image.src}
-                    width={1920}
-                    height={1080}
-                    alt={image.alt}
-                    className="w-full aspect-[16/9] object-cover"
-                  />
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+        <div className="max-w-7xl mx-auto">
+            <Carousel
+            plugins={[plugin.current]}
+            className="w-full"
+            opts={{
+                loop: true,
+            }}
+            onMouseEnter={plugin.current.stop}
+            onMouseLeave={plugin.current.reset}
+            >
+            <CarouselContent className="-ml-0">
+                {carouselImages.map((image, index) => (
+                <CarouselItem key={index} className="pl-0">
+                    <Image
+                        src={image.src}
+                        width={1920}
+                        height={1080}
+                        alt={image.alt}
+                        className="w-full aspect-[16/9] object-cover"
+                    />
+                </CarouselItem>
+                ))}
+            </CarouselContent>
+            </Carousel>
+        </div>
     </div>
     </section>
   );
