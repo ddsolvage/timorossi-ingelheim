@@ -13,15 +13,29 @@ import { MENU_BLOCKS } from '@/lib/menu-data';
 import { Check } from "lucide-react";
 import { useState } from 'react';
 import Lightbox from '@/components/layout/lightbox';
-import type { ImagePlaceholder } from '@/lib/placeholder-images';
-
 
 export default function Home() {
   const collageImages = {
-    large: PlaceHolderImages.find(p => p.id === 'culinary-1'),
-    small1: PlaceHolderImages.find(p => p.id === 'gallery-2'),
-    small2: PlaceHolderImages.find(p => p.id === 'culinary-3'),
-  }
+    large: {
+      src: '/images/timorossi-tapas-ingelheim-spanien-am-tisch.webp',
+      alt: 'Vielfältige Tapas auf einem Tisch angerichtet',
+      hint: 'tapas spread',
+      caption: 'Spanien am Tisch'
+    },
+    small1: {
+      src: '/images/timorossi-tapas-ingelheim-tischrunde.webp',
+      alt: 'Eine Gruppe von Freunden teilt sich Tapas und Getränke',
+      hint: 'friends sharing food',
+      caption: 'Gesellige Runden'
+    },
+    small2: {
+      src: '/images/timorossi-tapas-ingelheim-spanische-drinks.webp',
+      alt: 'Erfrischende spanische Getränke',
+      hint: 'spanish drinks',
+      caption: 'Drinks & Wein'
+    }
+  };
+
 
   const recommendationsData = [
     {
@@ -61,10 +75,7 @@ export default function Home() {
     setLightboxOpen(true);
   };
   
-  const collageImageArray: (ImagePlaceholder & { caption: string })[] = [];
-  if (collageImages.large) collageImageArray.push({ ...collageImages.large, caption: 'Paella' });
-  if (collageImages.small1) collageImageArray.push({ ...collageImages.small1, caption: 'Garnelen' });
-  if (collageImages.small2) collageImageArray.push({ ...collageImages.small2, caption: 'Burrata' });
+  const allCollageImages = [collageImages.large, collageImages.small1, collageImages.small2];
 
   return (
     <>
@@ -105,61 +116,54 @@ export default function Home() {
               </Button>
             </div>
 
-            {collageImages.large && collageImages.small1 && collageImages.small2 && (
-              <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[450px] lg:h-[500px]">
-                <div 
-                  className="col-span-2 row-span-1 relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer"
-                  style={{borderRadius: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)'}}
-                  onClick={() => openLightbox(0)}
-                >
-                  <Image
-                      src={collageImages.large.imageUrl}
-                      alt={collageImages.large.description}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width: 1023px) 90vw, 50vw"
-                      data-ai-hint={collageImages.large.imageHint}
-                      placeholder="blur"
-                      blurDataURL={collageImages.large.blurDataURL}
-                    />
-                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-                <div 
-                  className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer"
-                  style={{borderRadius: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)'}}
-                  onClick={() => openLightbox(1)}
-                >
-                  <Image
-                      src={collageImages.small1.imageUrl}
-                      alt={collageImages.small1.description}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width: 1023px) 45vw, 25vw"
-                      data-ai-hint={collageImages.small1.imageHint}
-                      placeholder="blur"
-                      blurDataURL={collageImages.small1.blurDataURL}
-                    />
-                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-                <div 
-                  className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer"
-                  style={{borderRadius: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)'}}
-                  onClick={() => openLightbox(2)}
-                >
-                  <Image
-                      src={collageImages.small2.imageUrl}
-                      alt={collageImages.small2.description}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width: 1023px) 45vw, 25vw"
-                      data-ai-hint={collageImages.small2.imageHint}
-                      placeholder="blur"
-                      blurDataURL={collageImages.small2.blurDataURL}
-                    />
-                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
+            <div className="grid grid-cols-2 grid-rows-2 gap-4 h-[450px] lg:h-[500px]">
+              <div 
+                className="col-span-2 row-span-1 relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer"
+                style={{borderRadius: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)'}}
+                onClick={() => openLightbox(0)}
+              >
+                <Image
+                    src={collageImages.large.src}
+                    alt={collageImages.large.alt}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 1023px) 90vw, 50vw"
+                    data-ai-hint={collageImages.large.hint}
+                  />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
-            )}
+              <div 
+                className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer"
+                style={{borderRadius: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)'}}
+                onClick={() => openLightbox(1)}
+              >
+                <Image
+                    src={collageImages.small1.src}
+                    alt={collageImages.small1.alt}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 1023px) 45vw, 25vw"
+                    data-ai-hint={collageImages.small1.hint}
+                  />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+              <div 
+                className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer"
+                style={{borderRadius: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.08)'}}
+                onClick={() => openLightbox(2)}
+              >
+                <Image
+                    src={collageImages.small2.src}
+                    alt={collageImages.small2.alt}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 1023px) 45vw, 25vw"
+                    data-ai-hint={collageImages.small2.hint}
+                  />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -214,7 +218,7 @@ export default function Home() {
       
       {lightboxOpen && (
         <Lightbox
-          images={collageImageArray.map(img => ({ src: img.imageUrl, alt: img.description, caption: img.caption }))}
+          images={allCollageImages.map(img => ({ src: img.src, alt: img.alt, caption: img.caption }))}
           selectedIndex={selectedIndex}
           onClose={() => setLightboxOpen(false)}
         />
