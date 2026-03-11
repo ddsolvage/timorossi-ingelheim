@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 export default function HeroSection() {
 
   return (
-    <section className="relative h-[80vh] w-full text-white">
+    <section className="relative h-screen w-full text-white">
       <Image
         src="/images/timorossi-tapas-restaurant-ingelheim-mainz-bingen.webp"
         alt="Eine Auswahl an köstlichen Tapas, serviert im Timorossi in Ingelheim"

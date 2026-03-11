@@ -117,7 +117,7 @@ export default function Home() {
                           width={960}
                           height={540}
                           alt={image.alt}
-                          className="w-full aspect-[16/9] object-cover rounded-xl shadow-lg"
+                          className="w-full aspect-[16/9] object-cover"
                       />
                   </CarouselItem>
                   ))}
