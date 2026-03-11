@@ -10,6 +10,13 @@ import { Wine, Cake, Leaf } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const SubNav = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -51,10 +58,33 @@ const SubNav = () => {
     };
   }, []);
 
+  const handleSelectChange = (value: string) => {
+    document.getElementById(value)?.scrollIntoView({
+        behavior: 'smooth'
+    });
+  };
+
   return (
     <div className="sticky top-20 z-40 bg-background/95 backdrop-blur-sm border-b">
       <nav className="container flex items-center justify-center">
-        <div className="flex gap-4 overflow-x-auto py-3 no-scrollbar md:gap-8 snap-x snap-mandatory">
+        {/* Mobile Dropdown */}
+        <div className="md:hidden w-full py-2">
+            <Select onValueChange={handleSelectChange} value={activeSection || undefined}>
+                <SelectTrigger className="w-full font-medium">
+                    <SelectValue placeholder="Menü-Navigation" />
+                </SelectTrigger>
+                <SelectContent>
+                    {sections.map((section) => (
+                        <SelectItem key={section.id} value={section.id}>
+                            {section.label}
+                        </SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+        </div>
+        
+        {/* Desktop Links */}
+        <div className="hidden md:flex gap-4 overflow-x-auto py-3 no-scrollbar md:gap-8 snap-x snap-mandatory">
           {sections.map((section) => (
             <a
               key={section.id}
