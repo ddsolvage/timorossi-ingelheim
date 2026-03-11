@@ -99,31 +99,29 @@ export default function Home() {
       <HeroSection />
 
       <section className="py-10 bg-background">
-        <div className="container">
-            <Carousel
-              plugins={[plugin.current]}
-              className="w-full"
-              opts={{
-                  loop: true,
-              }}
-              onMouseEnter={plugin.current.stop}
-              onMouseLeave={plugin.current.reset}
-            >
-              <CarouselContent className="-ml-4">
-                  {carouselImages.map((image, index) => (
-                  <CarouselItem key={index} className="pl-4 basis-full md:basis-1/2">
-                      <Image
-                          src={image.src}
-                          width={960}
-                          height={540}
-                          alt={image.alt}
-                          className="w-full aspect-[16/9] object-cover"
-                      />
-                  </CarouselItem>
-                  ))}
-              </CarouselContent>
-            </Carousel>
-        </div>
+        <Carousel
+          plugins={[plugin.current]}
+          className="w-full"
+          opts={{
+              loop: true,
+          }}
+          onMouseEnter={plugin.current.stop}
+          onMouseLeave={plugin.current.reset}
+        >
+          <CarouselContent className="-ml-4">
+              {carouselImages.map((image, index) => (
+              <CarouselItem key={index} className="pl-4 basis-full md:basis-1/2">
+                  <Image
+                      src={image.src}
+                      width={960}
+                      height={540}
+                      alt={image.alt}
+                      className="w-full aspect-[16/9] object-cover"
+                  />
+              </CarouselItem>
+              ))}
+          </CarouselContent>
+        </Carousel>
       </section>
       
       <CulinaryTeaser />
