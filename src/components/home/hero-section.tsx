@@ -14,7 +14,7 @@ import {
 
 export default function HeroSection() {
   const plugin = React.useRef(
-    Autoplay({ delay: 3000, stopOnInteraction: true })
+    Autoplay({ delay: 3000, stopOnInteraction: false })
   )
 
   const carouselImages = [
