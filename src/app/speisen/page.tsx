@@ -185,7 +185,7 @@ export default function SpeisenPage() {
         </div>
         <div className="space-y-24 md:space-y-32 max-w-3xl mx-auto">
           {kalteBlocks.map((block) => (
-              <div key={block.id}>
+              <div key={block.id} id={block.id} className="scroll-mt-48">
                 <MenuBlockDisplay block={block} />
               </div>
             )
@@ -202,7 +202,7 @@ export default function SpeisenPage() {
         </div>
         <div className="space-y-24 md:space-y-32 max-w-3xl mx-auto">
           {warmeBlocks.map((block) => (
-              <div key={block.id}>
+              <div key={block.id} id={block.id} className="scroll-mt-48">
                  <MenuBlockDisplay block={block} />
               </div>
             )
