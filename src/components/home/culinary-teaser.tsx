@@ -1,4 +1,3 @@
-
 'use client';
 import Link from 'next/link';
 import {
@@ -51,10 +50,14 @@ export default function CulinaryTeaser() {
   ];
 
   return (
-    <section className="py-16 md:py-24">
-      <div className="container">
-        <div className="text-center">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold">
+    <section 
+      className="relative py-16 md:py-24 bg-cover bg-center"
+      style={{ backgroundImage: "url('/images/timorossi-tapas-steinwand.webp')" }}
+    >
+      <div className="absolute inset-0 bg-stone-900/70" />
+      <div className="container relative">
+        <div className="text-center text-white">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold [text-shadow:1px_1px_2px_rgba(0,0,0,0.5)]">
             So schmeckt ein Abend bei Timorossi
           </h2>
         </div>
@@ -70,7 +73,7 @@ export default function CulinaryTeaser() {
               <div
                 className={cn(
                   'absolute top-0 left-1/2 -translate-x-1/2 flex h-16 w-16 items-center justify-center rounded-full',
-                  'bg-background'
+                  'bg-transparent'
                 )}
               >
                 <div
